@@ -5,7 +5,6 @@ import { motion } from 'framer-motion';
 import { 
   Github, 
   GitCommit, 
-  GitFork, 
   ExternalLink, 
   Activity, 
   FolderGit2, 
@@ -14,10 +13,6 @@ import {
   Layers, 
   Code2, 
   PieChart, 
-  Terminal,
-  Smartphone,
-  Server,
-  Star,
   Sparkles
 } from 'lucide-react';
 import { cn } from '../lib/utils';
@@ -251,22 +246,14 @@ export default function GithubActivity() {
   useEffect(() => {
     async function fetchGitHubData() {
       try {
-        const [userRes, eventsRes] = await Promise.all([
-          fetch('https://api.github.com/users/mazkev').catch(() => null),
-          fetch('https://api.github.com/users/mazkev/events/public?per_page=6').catch(() => null)
-        ]);
-
-        if (userRes && userRes.ok) {
-          const userData = await userRes.json();
-          if (userData.public_repos) {
-            setPublicReposCount(userData.public_repos);
+        const res = await fetch('/api/github').catch(() => null);
+        if (res && res.ok) {
+          const data = await res.json();
+          if (typeof data.publicRepos === 'number') {
+            setPublicReposCount(data.publicRepos);
           }
-        }
-
-        if (eventsRes && eventsRes.ok) {
-          const eventsData = await eventsRes.json();
-          if (Array.isArray(eventsData) && eventsData.length > 0) {
-            setEvents(eventsData.slice(0, 5));
+          if (Array.isArray(data.events) && data.events.length > 0) {
+            setEvents(data.events);
           }
         }
       } catch (err) {

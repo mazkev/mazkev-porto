@@ -14,10 +14,8 @@ const navItems = [
 
 export default function MobileNav() {
   const [active, setActive] = useState('Home');
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
     
     const handleScroll = () => {
       const sections = navItems.map(item => item.href.replace('#', ''));

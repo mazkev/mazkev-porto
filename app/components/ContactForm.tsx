@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Send, Mail, MapPin, Phone, Github, Linkedin, Twitter, MessageSquare, Globe } from 'lucide-react';
+import { Send, Mail, MapPin, Phone, Github, Linkedin, MessageSquare, Globe } from 'lucide-react';
 import { cn } from '@/app/lib/utils';
 
 const Confetti = () => {

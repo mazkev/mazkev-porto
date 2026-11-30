@@ -86,7 +86,10 @@ export default function CodingChallengeFeature({
 
   // Load submissions from localStorage
   useEffect(() => {
-    setSubmissions(getStoredSubmissions());
+    const frame = requestAnimationFrame(() => {
+      setSubmissions(getStoredSubmissions());
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   // Current active challenge
@@ -97,14 +100,16 @@ export default function CodingChallengeFeature({
 
   // Sync starter code when challenge or language changes
   useEffect(() => {
-    if (activeChallenge) {
+    if (!activeChallenge) return;
+    const frame = requestAnimationFrame(() => {
       const code = activeChallenge.starterCode[selectedLanguage] || activeChallenge.starterCode['go'];
       setUserCode(code);
       setTestResults([]);
       setRunVerdict('IDLE');
       setActiveTestTab(0);
       setActiveLeftTab('problem');
-    }
+    });
+    return () => cancelAnimationFrame(frame);
   }, [activeChallenge, selectedLanguage]);
 
   // Solved challenges set

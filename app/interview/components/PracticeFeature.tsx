@@ -40,6 +40,26 @@ import {
   ActivityItem
 } from '../../lib/data/dashboardData';
 
+interface SpeechRecognitionResultEvent {
+  results: ArrayLike<ArrayLike<{ transcript: string }>>;
+}
+
+interface SpeechRecognitionInstance {
+  continuous: boolean;
+  interimResults: boolean;
+  lang: string;
+  onresult: ((event: SpeechRecognitionResultEvent) => void) | null;
+  onerror: (() => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+}
+
+interface WindowWithSpeechRecognition extends Window {
+  SpeechRecognition?: new () => SpeechRecognitionInstance;
+  webkitSpeechRecognition?: new () => SpeechRecognitionInstance;
+}
+
 interface PracticeFeatureProps {
   lang: 'id' | 'en';
   onSaveResult: (newActivity: ActivityItem, score: number, topic: string, questionCount: number, durationMinutes: number) => void;
@@ -101,7 +121,7 @@ export default function PracticeFeature({
   const [isSaved, setIsSaved] = useState<boolean>(false);
   const [activeReviewTab, setActiveReviewTab] = useState<number>(0);
 
-  const recognitionRef = useRef<any>(null);
+  const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
 
   // Timer Effect
   useEffect(() => {
@@ -119,15 +139,16 @@ export default function PracticeFeature({
   // Web Speech Recognition setup
   useEffect(() => {
     if (typeof window !== 'undefined') {
+      const speechWindow = window as WindowWithSpeechRecognition;
       const SpeechRecognition =
-        (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+        speechWindow.SpeechRecognition || speechWindow.webkitSpeechRecognition;
       if (SpeechRecognition) {
         const recognition = new SpeechRecognition();
         recognition.continuous = true;
         recognition.interimResults = true;
         recognition.lang = lang === 'id' ? 'id-ID' : 'en-US';
 
-        recognition.onresult = (event: any) => {
+        recognition.onresult = (event: SpeechRecognitionResultEvent) => {
           let transcript = '';
           for (let i = 0; i < event.results.length; i++) {
             transcript += event.results[i][0].transcript + ' ';

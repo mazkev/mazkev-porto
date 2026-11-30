@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { X, Printer, Download, Mail, Phone, MapPin, Globe, Github, Building, Briefcase } from 'lucide-react';
+import { X, Printer, Mail, Phone, Globe, Github, Building, Briefcase } from 'lucide-react';
 
 interface CoverLetterViewerProps {
   isOpen: boolean;

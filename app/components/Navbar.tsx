@@ -1,10 +1,13 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { useTheme } from 'next-themes';
 import { Moon, Sun, Menu, X, Terminal } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { usePortfolioModals } from './PortfolioModalContext';
+
+const emptySubscribe = () => () => {};
 
 const navLinks = [
   { name: 'About', href: '#about' },
@@ -15,13 +18,10 @@ const navLinks = [
 ];
 
 export default function Navbar() {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const { setTheme, resolvedTheme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
-  
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const { openResume } = usePortfolioModals();
 
   const toggleTheme = (e: React.MouseEvent) => {
     const nextTheme = resolvedTheme === 'dark' ? 'light' : 'dark';
@@ -98,7 +98,7 @@ export default function Navbar() {
           <button
             onMouseMove={handleMagneticMove}
             onMouseLeave={handleMagneticLeave}
-            onClick={() => window.dispatchEvent(new CustomEvent('open-resume'))}
+            onClick={openResume}
             className="m-btn border-2 border-primary/20 hover:border-primary text-primary px-6 py-2 rounded-full text-xs font-black uppercase transition-all cursor-pointer"
           >
             Resume
@@ -109,9 +109,11 @@ export default function Navbar() {
         <div className="md:hidden flex items-center gap-4">
           <button
             onClick={toggleTheme}
+            suppressHydrationWarning
+            aria-label="Toggle theme"
             className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/10 transition-all cursor-pointer"
           >
-            {resolvedTheme === 'dark' ? <Sun size={20} className="text-gray-300"/> : <Moon size={20} className="text-gray-500"/>}
+            {mounted && resolvedTheme === 'dark' ? <Sun size={20} className="text-gray-300"/> : <Moon size={20} className="text-gray-500"/>}
           </button>
           <button
             onClick={() => setIsOpen(!isOpen)}
@@ -153,7 +155,7 @@ export default function Navbar() {
               <button
                 onClick={() => {
                   setIsOpen(false);
-                  window.dispatchEvent(new CustomEvent('open-resume'));
+                  openResume();
                 }}
                 className="text-sm font-bold uppercase tracking-widest py-2 text-primary text-left"
               >

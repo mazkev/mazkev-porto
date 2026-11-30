@@ -65,7 +65,10 @@ export default function HistoryFeature({
 
   // Load History Items on Mount
   useEffect(() => {
-    setHistoryItems(getAggregatedHistory());
+    const frame = requestAnimationFrame(() => {
+      setHistoryItems(getAggregatedHistory());
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   // Filtered History Items

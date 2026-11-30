@@ -1,13 +1,10 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useMemo } from 'react';
+import { motion } from 'framer-motion';
 import { MessageSquare, Cpu, Layers, Server, Database, Cloud, Code, Sparkles, Brain, Wrench, Terminal, Zap } from 'lucide-react';
-import dynamic from 'next/dynamic';
 import { cn } from '@/app/lib/utils';
-
-const ResumeViewer = dynamic(() => import('./ResumeViewer'), { ssr: false });
-const CoverLetterViewer = dynamic(() => import('./CoverLetterViewer'), { ssr: false });
+import { usePortfolioModals } from './PortfolioModalContext';
 
 interface SkillItem {
   name: string;
@@ -39,20 +36,8 @@ const skills: SkillItem[] = [
 ];
 
 export default function Hero() {
-  const [isResumeOpen, setIsResumeOpen] = useState(false);
-  const [isCoverLetterOpen, setIsCoverLetterOpen] = useState(false);
+  const { openResume, openCoverLetter } = usePortfolioModals();
   const [activeTab, setActiveTab] = useState<'all' | 'frontend' | 'backend' | 'devops'>('all');
-
-  useEffect(() => {
-    const handleOpenResume = () => setIsResumeOpen(true);
-    const handleOpenLetter = () => setIsCoverLetterOpen(true);
-    window.addEventListener('open-resume', handleOpenResume);
-    window.addEventListener('open-cover-letter', handleOpenLetter);
-    return () => {
-      window.removeEventListener('open-resume', handleOpenResume);
-      window.removeEventListener('open-cover-letter', handleOpenLetter);
-    };
-  }, []);
 
   const filteredSkills = useMemo(() => {
     return activeTab === 'all' 
@@ -113,13 +98,13 @@ export default function Hero() {
               View Projects <MessageSquare size={14} />
             </a>
             <button 
-              onClick={() => setIsResumeOpen(true)}
+              onClick={openResume}
               className="w-full sm:w-auto justify-center border-2 border-slate-200 dark:border-slate-800 px-7 py-4 rounded-2xl font-black uppercase tracking-widest text-[10px] hover:bg-slate-50 dark:hover:bg-slate-900 transition-all text-slate-700 dark:text-slate-300 cursor-pointer"
             >
               View Resume
             </button>
             <button 
-              onClick={() => setIsCoverLetterOpen(true)}
+              onClick={openCoverLetter}
               className="w-full sm:w-auto justify-center bg-emerald-600 text-white px-7 py-4 rounded-2xl font-black uppercase tracking-widest text-[10px] hover:bg-emerald-500 transition-all cursor-pointer shadow-md shadow-emerald-600/20"
             >
               Surat Lamaran
@@ -198,12 +183,6 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {isResumeOpen && (
-        <ResumeViewer isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
-      )}
-      {isCoverLetterOpen && (
-        <CoverLetterViewer isOpen={isCoverLetterOpen} onClose={() => setIsCoverLetterOpen(false)} />
-      )}
     </section>
   );
 }

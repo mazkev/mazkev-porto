@@ -306,7 +306,7 @@ export const getAggregatedHistory = (): HistoryItem[] => {
     }
 
     // Merge persisted items with detailed mock items if matching, or create structured items
-    const merged: HistoryItem[] = acts.map((act: any, idx: number) => {
+    const merged: HistoryItem[] = acts.map((act: { id?: string; title?: string; score?: number; date?: string; type?: HistoryItem['type']; topic?: string; status?: string; durationMinutes?: number }, idx: number) => {
       const matchSample = sampleHistoryItems.find((s) => s.title === act.title || s.id === act.id);
       if (matchSample) {
         return {
@@ -326,8 +326,8 @@ export const getAggregatedHistory = (): HistoryItem[] => {
         topic: act.topic || 'Golang',
         date: act.date || 'Hari ini',
         rawDate: isoDate,
-        score: act.score || 85,
-        status: (act.status as ActivityStatus) || (act.score >= 85 ? 'Excellent' : 'Completed'),
+        score: act.score ?? 85,
+        status: (act.status as ActivityStatus) || ((act.score ?? 85) >= 85 ? 'Excellent' : 'Completed'),
         durationMinutes: act.durationMinutes || 10,
         details: {
           kind: 'practice',

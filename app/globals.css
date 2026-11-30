@@ -84,7 +84,7 @@
     z-index: 9999; 
     opacity: 0.04; 
     pointer-events: none; 
-    background-image: url("https://grainy-gradients.vercel.app/noise.svg"); 
+    background-image: url("/noise.svg"); 
   }
 
   @media (max-width: 768px), (pointer: coarse) {

@@ -3,6 +3,7 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import LogoMarquee from "./components/LogoMarquee";
 import MobileNav from "./components/MobileNav";
+import { PortfolioModalProvider } from "./components/PortfolioModalContext";
 
 const About = dynamic(() => import("./components/About"));
 const Projects = dynamic(() => import("./components/Projects"));
@@ -11,7 +12,7 @@ const ContactForm = dynamic(() => import("./components/ContactForm"));
 
 export default function Home() {
   return (
-    <>
+    <PortfolioModalProvider>
       <Navbar />
       <MobileNav />
       <main>
@@ -38,7 +39,7 @@ export default function Home() {
           <a href="#" className="hover:text-primary transition-all cursor-pointer">Terms</a>
         </div>
       </footer>
-    </>
+    </PortfolioModalProvider>
   );
 }
 

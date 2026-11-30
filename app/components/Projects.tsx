@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const ProjectDrawer = dynamic(() => import('./ProjectDrawer'), { ssr: false });
 import { cn } from '@/app/lib/utils';
-import { Search, X, Layers, Code } from 'lucide-react';
+import { Search, X, Layers } from 'lucide-react';
 
 const CATEGORIES: ('All' | ProjectCategory)[] = ['All', 'Front End', 'Back End', 'Full Stack'];
 
@@ -25,7 +25,6 @@ const QUICK_TAGS = [
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<ProjectData | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const [activeCategory, setActiveCategory] = useState<'All' | ProjectCategory>('All');
   const [selectedTag, setSelectedTag] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState('');
@@ -35,7 +34,6 @@ export default function Projects() {
   const projectsPerPage = 6;
 
   useEffect(() => {
-    setMounted(true);
     const handleOpenProject = (e: Event) => {
       const customEvent = e as CustomEvent<string>;
       const projectTitle = customEvent.detail;

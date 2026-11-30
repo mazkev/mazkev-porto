@@ -41,6 +41,26 @@ import {
 } from '../../lib/data/mockInterviewData';
 import { ActivityItem } from '../../lib/data/dashboardData';
 
+interface SpeechRecognitionResultEvent {
+  results: ArrayLike<ArrayLike<{ transcript: string }>>;
+}
+
+interface SpeechRecognitionInstance {
+  continuous: boolean;
+  interimResults: boolean;
+  lang: string;
+  onresult: ((event: SpeechRecognitionResultEvent) => void) | null;
+  onerror: (() => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+}
+
+interface WindowWithSpeechRecognition extends Window {
+  SpeechRecognition?: new () => SpeechRecognitionInstance;
+  webkitSpeechRecognition?: new () => SpeechRecognitionInstance;
+}
+
 interface MockInterviewFeatureProps {
   lang: 'id' | 'en';
   onSaveMockResult: (newActivity: ActivityItem, score: number, topicLabel: string, durationMinutes: number) => void;
@@ -91,7 +111,8 @@ export default function MockInterviewFeature({
   const [isSaved, setIsSaved] = useState<boolean>(false);
   const [activeReviewIndex, setActiveReviewIndex] = useState<number>(0);
 
-  const recognitionRef = useRef<any>(null);
+  const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
+  const finishInterviewRef = useRef<() => void>(() => {});
 
   const activePersona = interviewerPersonas[selectedType];
 
@@ -103,7 +124,7 @@ export default function MockInterviewFeature({
         setRemainingSeconds((prev) => {
           if (prev <= 1) {
             clearInterval(timer!);
-            handleFinishInterview();
+            queueMicrotask(() => finishInterviewRef.current());
             return 0;
           }
           return prev - 1;
@@ -118,15 +139,16 @@ export default function MockInterviewFeature({
   // Speech Recognition
   useEffect(() => {
     if (typeof window !== 'undefined') {
+      const speechWindow = window as WindowWithSpeechRecognition;
       const SpeechRecognition =
-        (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+        speechWindow.SpeechRecognition || speechWindow.webkitSpeechRecognition;
       if (SpeechRecognition) {
         const recognition = new SpeechRecognition();
         recognition.continuous = true;
         recognition.interimResults = true;
         recognition.lang = lang === 'id' ? 'id-ID' : 'en-US';
 
-        recognition.onresult = (event: any) => {
+        recognition.onresult = (event: SpeechRecognitionResultEvent) => {
           let transcript = '';
           for (let i = 0; i < event.results.length; i++) {
             transcript += event.results[i][0].transcript + ' ';
@@ -322,6 +344,10 @@ export default function MockInterviewFeature({
     setActiveReviewIndex(0);
     setStep('report');
   };
+
+  useEffect(() => {
+    finishInterviewRef.current = handleFinishInterview;
+  });
 
   // 3. SAVE RESULT TO DASHBOARD & HISTORY
   const handleSaveScorecard = () => {
