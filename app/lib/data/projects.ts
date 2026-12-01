@@ -923,9 +923,208 @@ export const useCanvasStore = create<CanvasStore>((set) => ({
 }));`,
     codeLang: 'typescript',
   },
+  'Distributed Microservices Ecosystem (Go & gRPC)': {
+    architectureFlow: 'REST / gRPC Client ➔ gRPC-Gateway (HTTP/JSON + Swagger) ➔ Go 1.26 gRPC Server ➔ Redis / RabbitMQ / Kafka KRaft ➔ Prometheus + Jaeger',
+    specs: {
+      architecture: 'Distributed Microservices (gRPC + Protobuf v3 + gRPC-Gateway)',
+      database: 'Redis Cache + RabbitMQ AMQP + Apache Kafka KRaft Streaming',
+      auth: 'Interceptor Token Injection & TLS-Ready gRPC Transport',
+      devopsOrTesting: 'OpenTelemetry, Jaeger, Prometheus, Grafana, Docker & K8s/Helm',
+    },
+    features: [
+      'Unary & Bidirectional Streaming gRPC services using Protocol Buffers v3',
+      'gRPC-Gateway reverse proxy exposing REST HTTP/JSON & Swagger OpenAPI docs',
+      'Asynchronous background workers powered by RabbitMQ and Apache Kafka KRaft',
+      'Full observability stack with OpenTelemetry, Jaeger tracing, Prometheus & Grafana',
+      'Kubernetes & Helm manifests with GitHub Actions CI/CD workflow',
+    ],
+    challenge: 'Coordinating low-latency binary RPC calls alongside asynchronous event streaming while keeping distributed traces and metrics visible across services.',
+    solution: 'Built a unified Go 1.26 workspace combining gRPC-Gateway, Redis caching, RabbitMQ/Kafka consumers, and OpenTelemetry instrumentation exporting traces to Jaeger and metrics to Prometheus.',
+    contributions: [
+      'Designed Protobuf v3 contracts and gRPC-Gateway HTTP/JSON reverse proxy.',
+      'Implemented RabbitMQ & Kafka KRaft event consumers with Go worker pools.',
+      'Configured Docker Compose, Kubernetes/Helm manifests, and Prometheus/Grafana observability.',
+    ],
+    codeLang: 'go',
+    codeSnippet: `// OpenTelemetry + gRPC server initialization
+srv := grpc.NewServer(
+	grpc.StatsHandler(otelgrpc.NewServerHandler()),
+)
+pb.RegisterProductServiceServer(srv, productHandler)
+log.Println("gRPC server listening on :50051")`,
+  },
+  'Enterprise Marketplace Backend (Java 21 & Spring Boot 3.3)': {
+    architectureFlow: 'Client ➔ Token Bucket Rate Limiter ➔ Correlation ID & JWT Filter ➔ Spring Boot 3.3 (Virtual Threads) ➔ Oracle 23ai + Redis + RabbitMQ',
+    specs: {
+      architecture: 'Distributed Spring Boot 3.3.4 Backend with Java 21 Virtual Threads',
+      database: 'Oracle 23ai Free + Redis 7 Distributed Cache',
+      auth: 'Spring Security 6 + JWT RBAC + Correlation ID MDC Logging',
+      devopsOrTesting: 'OpenZipkin APM Distributed Tracing, Docker Compose & GitHub Actions',
+    },
+    features: [
+      'Java 21 Virtual Threads for high-concurrency non-blocking request handling',
+      'Token Bucket rate limiting and Correlation ID MDC request tracing',
+      'Oracle 23ai relational persistence paired with Redis 7 caching',
+      'Asynchronous order event processing via RabbitMQ message broker',
+      'OpenZipkin distributed tracing and containerized Docker Compose setup',
+    ],
+    challenge: 'Handling high-concurrency checkout requests without exhausting platform threads or losing end-to-end request traceability.',
+    solution: 'Enabled Java 21 Virtual Threads in Spring Boot 3.3.4, added a Correlation ID filter with MDC logging and OpenZipkin APM, and offloaded async workflows to RabbitMQ.',
+    contributions: [
+      'Built Spring Security 6 JWT authentication with RBAC and Token Bucket rate limiting.',
+      'Configured Oracle 23ai persistence, Redis 7 caching, and RabbitMQ async consumers.',
+      'Integrated OpenZipkin tracing and automated CI/CD pipeline with Docker.',
+    ],
+    codeLang: 'java',
+    codeSnippet: `// Java 21 Virtual Threads + Spring Security JWT Filter
+@Bean
+public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    return http.csrf(AbstractHttpConfigurer::disable)
+        .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+        .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
+        .build();
+}`,
+  },
+  'Go-Pro Enterprise REST API & Kanban Engine': {
+    architectureFlow: 'HTTP Request ➔ Gin Router + JWT/CORS Middleware ➔ Usecase Layer ➔ Repository Layer ➔ GORM + SQLite (Soft Deletes)',
+    specs: {
+      architecture: '4-Layer Clean Architecture (Domain, Repository, Usecase, Delivery)',
+      database: 'SQLite (Pure Go glebarez/sqlite) with GORM Nested Preloading',
+      auth: 'JWT (golang-jwt/v5) Middleware & Bcrypt Password Hashing',
+      devopsOrTesting: 'Table-Driven Unit Tests, Multi-Stage Dockerfile (~15MB) & GitHub Actions',
+    },
+    features: [
+      'Strict 4-layer Clean Architecture with interface-based dependency injection',
+      'Hierarchical Kanban engine (User -> Board -> List -> Card -> ChecklistItem)',
+      'Non-blocking background tasks using Go goroutines',
+      'Soft deletes via gorm.DeletedAt and cascading relational integrity',
+      'Automated table-driven unit tests with interface mocking',
+    ],
+    challenge: 'Maintaining clean decoupling between HTTP handlers, business rules, and nested Kanban relational queries while keeping the container image minimal.',
+    solution: 'Separated Domain, Repository, Usecase, and Delivery layers behind Go interfaces, enabling fast table-driven mock tests and a ~15MB Alpine multi-stage Docker image.',
+    contributions: [
+      'Implemented 4-layer Clean Architecture with Gin, GORM, and JWT/Bcrypt auth.',
+      'Built relational Kanban board/list/card endpoints with drag-and-drop ordering.',
+      'Added table-driven unit tests and multi-stage Docker CI/CD workflow.',
+    ],
+    codeLang: 'go',
+    codeSnippet: `// 4-Layer Clean Architecture Usecase Interface
+type BoardUsecase interface {
+	CreateBoard(ctx context.Context, userID uint, req CreateBoardReq) (*domain.Board, error)
+	GetBoardDetail(ctx context.Context, userID, boardID uint) (*domain.Board, error)
+}`,
+  },
+  'OpenEditPro — In-Browser Web Video Editor': {
+    architectureFlow: 'Media Import (MP4/WebM/MOV) ➔ Multi-Clip Timeline State ➔ HTML5 Canvas + Web Audio API ➔ MediaRecorder Export',
+    specs: {
+      architecture: 'Client-Side Media Workstation (React 19 + TypeScript + Vite)',
+      database: 'In-Browser Client State & Object URL Media Buffers',
+      auth: '100% Client-Side Processing (Zero Server Upload Required)',
+      devopsOrTesting: 'Vite Production Build & Oxlint Static Checks',
+    },
+    features: [
+      'Multi-clip timeline with precision split, trim-in/trim-out, reorder, and per-clip volume',
+      'Instant demo clip generator for zero-setup testing in browser',
+      'CapCut-inspired styled subtitle & typography presets (TikTok, YouTube, Cyber Glow, Cinematic)',
+      'Real-time HTML5 Canvas compositing synchronized with Web Audio API',
+      'In-browser video export powered by MediaRecorder API',
+    ],
+    challenge: 'Synchronizing multi-clip video playback, audio mixing, and animated text overlays smoothly in the browser without a backend transcoding server.',
+    solution: 'Engineered a client-side rendering pipeline using HTML5 Canvas for frame compositing, Web Audio API for audio routing, and MediaRecorder for final video capture.',
+    contributions: [
+      'Built timeline split, trim, sequence reordering, and clip duplication controls.',
+      'Implemented styled subtitle presets and real-time canvas overlay rendering.',
+      'Integrated Web Audio API and MediaRecorder export pipeline in TypeScript.',
+    ],
+    codeLang: 'typescript',
+    codeSnippet: `// Timeline clip model for in-browser Canvas + Web Audio compositing
+export interface TimelineClip {
+  id: string;
+  src: string;
+  duration: number;
+  trimStart: number;
+  trimEnd: number;
+  volume: number;
+}`,
+  },
+  'PsikoTes — Psychometric Assessment Platform': {
+    architectureFlow: 'Test Selection (6 Modules) ➔ Timed Session & Auto-Save (localStorage) ➔ Scoring Engine ➔ Career Match & PDF/JSON Report',
+    specs: {
+      architecture: 'Modular React + Vite Assessment Engine (6 Psychometric Tests)',
+      database: 'Client-Side localStorage Persistence (Progress, Timer & History)',
+      auth: 'Client-Side Evaluation & Report Export (Print/PDF & JSON)',
+      devopsOrTesting: 'Automated Sanity Verification Script (scripts/sanity.mjs)',
+    },
+    features: [
+      '6 structured psychometric modules: IST, DISC, PAPI Kostick, MSDT, BDI, and Figural & Spatial SVG',
+      'Automated scoring engine estimating IQ categories, DISC profiles, and 20 PAPI Kostick aspects',
+      'SVG-based Figural & Spatial matrix puzzles (3x3 XOR/set logic & 4-rule sequences)',
+      'Integrated Career Match recommendations and historical result comparison',
+      'Auto-saved timer state with Print/PDF and JSON export',
+    ],
+    challenge: 'Implementing accurate scoring rules across 6 distinct psychometric methodologies and rendering crisp geometric/figural puzzles without external image assets.',
+    solution: 'Built a dedicated scoring engine (`scoring.js`) paired with programmatic SVG figural generators and persistent `localStorage` session recovery.',
+    contributions: [
+      'Implemented scoring & profile interpretation logic for IST, DISC, PAPI Kostick, MSDT, and BDI.',
+      'Created programmatic SVG figural & spatial test items and radar/profile charts.',
+      'Added history tracking, career recommendations, and PDF/JSON report export.',
+    ],
+    codeLang: 'javascript',
+    codeSnippet: `// Multi-module psychometric scoring pipeline
+export function evaluateAssessment(moduleId, answers) {
+  const raw = computeRawScores(moduleId, answers);
+  const profile = interpretProfile(moduleId, raw);
+  return { raw, profile, careerMatches: matchCareers(profile) };
+}`,
+  },
 };
 
 export const projects: ProjectData[] = [
+  {
+    title: 'Distributed Microservices Ecosystem (Go & gRPC)',
+    description: 'Enterprise microservices ecosystem built from scratch in Go 1.26 combining gRPC/Protobuf v3, gRPC-Gateway REST/Swagger, Redis, RabbitMQ, Apache Kafka KRaft, OpenTelemetry, Jaeger, Prometheus, Grafana, and K8s/Helm.',
+    tech: ['Go 1.26', 'gRPC', 'Kafka KRaft', 'RabbitMQ', 'Redis', 'OpenTelemetry', 'K8s/Helm'],
+    image: '/projects/goclean.png',
+    live: 'https://github.com/mazkev/grpc',
+    github: 'https://github.com/mazkev/grpc',
+    category: 'Back End',
+  },
+  {
+    title: 'Enterprise Marketplace Backend (Java 21 & Spring Boot 3.3)',
+    description: 'High-concurrency marketplace REST API built with Java 21 Virtual Threads and Spring Boot 3.3.4, featuring Spring Security 6 JWT, Token Bucket rate limiting, Oracle 23ai, Redis 7, RabbitMQ, and OpenZipkin APM.',
+    tech: ['Java 21', 'Spring Boot 3.3', 'Oracle 23ai', 'Redis 7', 'RabbitMQ', 'OpenZipkin'],
+    image: '/projects/swagger-go.png',
+    live: 'https://github.com/mazkev/test-java',
+    github: 'https://github.com/mazkev/test-java',
+    category: 'Back End',
+  },
+  {
+    title: 'Go-Pro Enterprise REST API & Kanban Engine',
+    description: '4-layer Clean Architecture REST API in Go 1.26 with Gin, GORM, relational Kanban engine, JWT & Bcrypt auth, goroutine workers, table-driven unit tests, and ~15MB multi-stage Docker build.',
+    tech: ['Go 1.26', 'Clean Architecture', 'Gin', 'GORM', 'JWT', 'Docker'],
+    image: '/projects/trello.png',
+    live: 'https://github.com/mazkev/go-pro',
+    github: 'https://github.com/mazkev/go-pro',
+    category: 'Back End',
+  },
+  {
+    title: 'OpenEditPro — In-Browser Web Video Editor',
+    description: 'CapCut-inspired in-browser video editor built with React 19, TypeScript, HTML5 Canvas, Web Audio API, and MediaRecorder featuring multi-clip timeline trim/split and styled subtitle presets.',
+    tech: ['React 19', 'TypeScript', 'HTML5 Canvas', 'Web Audio API', 'MediaRecorder'],
+    image: '/projects/canvass.png',
+    live: 'https://github.com/mazkev/openeditpro',
+    github: 'https://github.com/mazkev/openeditpro',
+    category: 'Front End',
+  },
+  {
+    title: 'PsikoTes — Psychometric Assessment Platform',
+    description: 'Web-based psychometric assessment suite featuring 6 structured tests (IST, DISC, PAPI Kostick, MSDT, BDI, Figural & Spatial SVG), automated scoring, career match recommendations, and PDF/JSON export.',
+    tech: ['React', 'Vite', 'JavaScript', 'SVG', 'localStorage'],
+    image: '/projects/nexus.png',
+    live: 'https://github.com/mazkev/react-psiko-app',
+    github: 'https://github.com/mazkev/react-psiko-app',
+    category: 'Front End',
+  },
   {
     title: 'Tokopedia Marketplace (Fullstack Go & React)',
     description: 'Fullstack e-commerce marketplace inspired by Tokopedia. Combines a responsive React 19 frontend (catalog search, category filters, interactive cart) with a modular Go REST API backend and transactional PostgreSQL database.',

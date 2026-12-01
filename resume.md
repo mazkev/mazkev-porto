@@ -5,7 +5,7 @@
 > **Primary Specialization**: High-Performance Backend Systems, Modern Fullstack Platforms & AI-Assisted Engineering (Go, Java Spring Boot, React 19, Next.js 16, TypeScript, Gemini/Claude/OpenAI APIs, PostgreSQL)  
 > **Location**: Jakarta, Indonesia  
 > **Contact**: kevinekapratama@gmail.com | +62 (813) 2661-2344  
-> **Profiles**: [GitHub: github.com/mazkev](https://github.com/mazkev) | [Portfolio: mazkev.vercel.app](https://mazkev.vercel.app) | [LinkedIn: linkedin.com/in/kevin-pratama-a704252b8](https://linkedin.com/in/kevin-pratama-a704252b8)  
+> **Profiles**: [GitHub: github.com/mazkev](https://github.com/mazkev) | [Portfolio: mazkev.vercel.app](https://mazkev.vercel.app) | [LinkedIn: linkedin.com/in/kevin-ep](https://www.linkedin.com/in/kevin-ep)  
 > **Curated Portfolio**: 82 Verified Repositories (19 Backend • 22 Fullstack & Mobile • 41 Frontend) | 12 Live Deployments  
 > **Last Updated**: September 2026  
 
@@ -13,9 +13,7 @@
 
 ## 📌 Executive Summary (Ringkasan Eksekutif)
 
-Software Engineer dengan 2+ tahun pengalaman profesional di bidang **Application Support Sistem Enterprise pada PT PLN Icon+**. Memiliki keahlian teruji dalam investigasi insiden teknis dan anomali operasional dengan konsistensi pencapaian target **SLA di atas 98%**, perancangan query SQL analitis (**PostgreSQL, Oracle, MySQL**) untuk validasi integritas transaksi dan pelaporan, observabilitas log telemetri saat insiden, serta analisis Root Cause Analysis (RCA) bersama tim core developers.
-
-Di luar peran korporat, memiliki rekam jejak dedikasi rekayasa mandiri dengan merancang, membangun, dan men-deploy **20+ repositori terkurasi** mencakup arsitektur *microservices* terdistribusi (**Go, Java Spring Boot 3.3, Bun/Hono**), platform web modern (**Next.js 16, React 19, TypeScript**), serta aplikasi *mobile cross-platform* (**React Native Expo, Flutter**). Menerapkan prinsip **Clean Architecture (DDD)**, simulasi transaksi atomik **ACID & row-level locks**, *caching* Redis, *message broker* RabbitMQ, dan kontainerisasi **Docker**.
+Software Engineer dengan 2+ tahun pengalaman profesional di bidang **Application Support Sistem Enterprise pada PT PLN Icon+**, menjaga pencapaian **SLA di atas 98%** serta merancang query SQL analitis (**PostgreSQL, Oracle, MySQL**) untuk validasi integritas transaksi dan Root Cause Analysis (RCA). Menggabungkan pengalaman operasional produksi dengan rekayasa perangkat lunak mandiri pada **82 repositori terkurasi** (12 di antaranya live di Vercel) menggunakan **Go, Java Spring Boot 3.3, Next.js 16, React 19, TypeScript**, dan **PostgreSQL**.
 
 ---
 
@@ -51,10 +49,10 @@ Di luar peran korporat, memiliki rekam jejak dedikasi rekayasa mandiri dengan me
 
 ---
 
-### **AI-Assisted Software Engineering & Open Source Research** — *Self-Directed AI-Assisted Software Engineer*
+### **Software Engineer (Independent & Open Source Projects)**
 **Periode**: 2023 – Sekarang | **Lokasi**: Yogyakarta / Jakarta, Indonesia  
 
-* **Penerapan Alur Kerja Rekayasa Berbasis AI**: Memelopori alur kerja modern bersama agen AI (*Gemini 2.5, Claude 3.7, OpenAI, agentic coding tools*) untuk akselerasi perancangan arsitektur, pemodelan skema transaksional, *rapid prototyping*, dan generasi *automated test suite*.
+* **Pengembangan Layanan Backend & Microservices**: Membangun 19 layanan backend (**Go, Java Spring Boot 3.3, Bun/Hono, Express**) dengan pemisahan layer Clean Architecture (*handler, service, repository*), komunikasi gRPC/RabbitMQ, dan kontainerisasi Docker.
 * **Pembangunan 82 Repositori Terkurasi**: Merancang, membangun, dan mengaudit **82 repositori perangkat lunak terverifikasi** mencakup sistem backend terdistribusi (**19 repositori Go, Java Spring Boot 3.3, Bun/Hono**), platform web fullstack & mobile (**22 repositori Next.js 16, React 19, React Native Expo**), dan aplikasi web frontend (**41 repositori**).
 * **Perancangan Skema Basis Data & Pemisahan Logika Bersih**: Merancang skema database relasional ternormalisasi dengan *foreign keys* terstruktur, validasi skema input ketat di sisi server untuk pencegahan data anomali, serta pemisahan lapisan arsitektur modular (*controller, usecase service, repository*) demi kemudahan *maintenance* dan pengujian.
 * **Audit Ketat Arsitektur & Keamanan**: Melakukan verifikasi manual mendalam terhadap kode yang dihasilkan AI untuk menjamin kepatuhan standar enterprise: pencegahan *race condition* dan *double-spending* via *row-level locks* PostgreSQL, integritas transaksi atomik **ACID**, pola *Redis cache-aside*, dan *decoupled RabbitMQ message broker*.

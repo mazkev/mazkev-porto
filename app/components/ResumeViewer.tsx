@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   X, Printer, Download, Mail, Phone, MapPin, Code, Briefcase,
-  GraduationCap, LayoutGrid, Globe, Github, Layers, Server, Cpu,
+  GraduationCap, LayoutGrid, Globe, Github, Linkedin, Layers, Server, Cpu,
   FileText, User, ExternalLink
 } from 'lucide-react';
 import Image from 'next/image';
@@ -28,7 +28,7 @@ const roleData = {
       roleTitle: 'Backend & Cloud Systems Engineer',
       roleSubtitle: 'Distributed Microservices • High-Concurrency Go & Java Spring Boot • ACID Ledgers',
       executiveSummaryTitle: 'Executive Summary',
-      executiveSummary: 'Backend & Cloud Systems Engineer with 2+ years of enterprise Application Support experience at PT PLN Icon+. Proven track record maintaining over 98% SLA compliance for production operational tickets, authoring structured SQL queries (PostgreSQL, Oracle, MySQL) for transaction verification and data reporting, and monitoring high-availability system workflows in on-call rotations. Strong background in modular systems engineering, Clean Architecture, and automated test coverage. Independently architected and deployed 20+ production-grade backend microservices using Go (Golang), Java Spring Boot 3.3, Bun/Hono, and Express.js, with mastery in Clean Architecture (DDD), ACID transactional ledgers with row-level locks, Redis caching, RabbitMQ message brokers, gRPC, and Docker containerization.',
+      executiveSummary: 'Backend & Cloud Systems Engineer with 2+ years of enterprise Application Support experience at PT PLN Icon+, maintaining >98% SLA compliance and authoring analytical SQL (PostgreSQL, Oracle, MySQL) for production reconciliation. Specializing in Go (Golang), Java Spring Boot 3.3, and Bun/Hono microservices built with Clean Architecture (DDD), ACID row-level locks, Redis caching, RabbitMQ, gRPC, and Docker across 20+ open-source repositories.',
       skillsLanguages: 'Go (Golang 1.25/1.26), SQL (PostgreSQL, Oracle, MySQL), TypeScript, JavaScript (Node.js/Bun), Bash • Familiar: Java 17, Python 3',
       skillsFrameworks: 'Go Clean Architecture (DDD), Gin, Echo, Fiber, gRPC (Protobuf), RESTful APIs, Express.js, Bun + Hono • Familiar: Java Spring Boot 3.3, FastAPI',
       skillsDatabases: 'PostgreSQL (ACID Transactions, Row-Level Locks, Connection Pooling, GORM/Prisma), Redis (Cache-Aside, Distributed Rate Limiting), RabbitMQ, MySQL, MongoDB',
@@ -43,7 +43,7 @@ const roleData = {
       roleTitle: 'Backend & Cloud Systems Engineer',
       roleSubtitle: 'Sistem Terdistribusi • Microservices Go & Java Spring Boot • Transaksi ACID',
       executiveSummaryTitle: 'Ringkasan Eksekutif',
-      executiveSummary: 'Backend & Cloud Systems Engineer dengan 2+ tahun pengalaman profesional di bidang Application Support Sistem Enterprise pada PT PLN Icon+. Memiliki keahlian teruji dalam penanganan tiket operasional produksi dengan kepatuhan SLA di atas 98%, penulisan query SQL terstruktur (PostgreSQL, Oracle, MySQL) untuk validasi data transaksi dan pelaporan, serta pemantauan kestabilan sistem dalam rotasi on-call. Memiliki keahlian mendalam dalam rekayasa sistem modular, Clean Architecture, dan automated test coverage untuk menjamin keandalan sistem. Secara mandiri merancang dan membangun 20+ repositori sistem backend dan microservices menggunakan Go (Golang), Java Spring Boot 3.3, Bun/Hono, dan Express.js berstandar Clean Architecture (DDD), transaksi atomik ACID, Redis cache-aside, RabbitMQ, gRPC, dan Docker.',
+      executiveSummary: 'Backend & Cloud Systems Engineer dengan 2+ tahun pengalaman Application Support Enterprise di PT PLN Icon+, menjaga kepatuhan SLA >98% serta menulis query SQL analitis (PostgreSQL, Oracle, MySQL) untuk rekonsiliasi data produksi. Berfokus pada layanan mikro Go (Golang), Java Spring Boot 3.3, dan Bun/Hono berbasis Clean Architecture (DDD), transaksi ACID, Redis, RabbitMQ, gRPC, dan Docker di 20+ repositori.',
       skillsLanguages: 'Go (Golang 1.25/1.26), SQL (PostgreSQL, Oracle, MySQL), TypeScript, JavaScript (Node.js/Bun), Bash • Terbiasa: Java 17, Python 3',
       skillsFrameworks: 'Go Clean Architecture (DDD), Gin, Echo, Fiber, gRPC (Protobuf), RESTful APIs, Express.js, Bun + Hono • Terbiasa: Java Spring Boot 3.3, FastAPI',
       skillsDatabases: 'PostgreSQL (Transaksi Atomik ACID, Row-Level Locks, Connection Pooling, GORM/Prisma), Redis (Cache-Aside, Rate Limiting Terdistribusi), RabbitMQ, MySQL, MongoDB',
@@ -69,14 +69,14 @@ const roleData = {
         descId: 'Simulasi REST API dompet digital untuk eksplorasi transfer saldo atomik berstandar ACID, Redis cache-aside, dan message broker RabbitMQ.',
         img: '/projects/gofinance.png',
         link: 'https://github.com/mazkev/go-banking-core-system',
-        label: 'github.com/mazkev/go-digital-wallet-lab'
+        label: 'github.com/mazkev/go-banking-core-system'
       },
       {
         title: '2. Swagger Go API Gateway Engine',
         cat: 'Backend',
         tech: 'Go 1.26 • Gin • GORM • PostgreSQL • Swagger OpenAPI 3.0',
-        descEn: 'Production API gateway with interactive Swagger OpenAPI contract documentation, connection pooling, and JWT authorization.',
-        descId: 'API gateway produksi dengan dokumentasi kontrak OpenAPI Swagger interaktif, connection pooling, dan otorisasi JWT.',
+        descEn: 'Modular API gateway with interactive Swagger OpenAPI contract documentation, connection pooling, and JWT authorization.',
+        descId: 'API gateway modular dengan dokumentasi kontrak OpenAPI Swagger interaktif, connection pooling, dan otorisasi JWT.',
         img: '/projects/swagger-go.png',
         link: 'https://github.com/mazkev/go-ecommerce-gateway-engine',
         label: 'github.com/mazkev/go-ecommerce-gateway-engine'
@@ -109,7 +109,7 @@ const roleData = {
         descId: 'Suite pengujian API interaktif untuk verifikasi cek saldo, transaksi debit/kredit atomik, dan mutasi buku besar pada simulasi dompet digital.',
         img: '/projects/swagger-banking.png',
         link: 'https://github.com/mazkev/go-banking-core-system',
-        label: 'github.com/mazkev/go-digital-wallet-lab'
+        label: 'github.com/mazkev/go-banking-core-system'
       },
       {
         title: '6. Distributed Microservices Concurrency Lab',
@@ -192,7 +192,7 @@ const roleData = {
       roleTitle: 'Frontend & Mobile Engineer',
       roleSubtitle: 'Next.js 16 • React 19 • React Native (Expo) • Angular 19 • 60 FPS Canvas',
       executiveSummaryTitle: 'Executive Summary',
-      executiveSummary: 'Frontend & Mobile Engineer with 2+ years of enterprise Application Support experience at PT PLN Icon+. Proven track record maintaining over 98% SLA compliance for production operational tickets, user workflow issue resolution, and system stability within on-call rotations. Proficient in modern component architecture, state management, and accessibility standards. Creator of 20+ production-grade frontend web and mobile applications specializing in modern component architecture (Next.js 16 App Router, React 19, Angular 19 Signals, Vue 3 Pinia), reactive client state management (Zustand, Redux Toolkit, RxJS), dual-layer 60 FPS canvas graphics (React-Konva), and cross-platform mobile apps (React Native Expo SDK 56, Flutter). Strong foundation in responsive performance optimization, WebSockets, and Vercel edge deployment.',
+      executiveSummary: 'Frontend & Mobile Engineer with 2+ years of enterprise Application Support experience at PT PLN Icon+, maintaining >98% SLA compliance and resolving production UI/workflow issues. Specializing in Next.js 16, React 19, TypeScript, Angular 19, Vue 3, 60 FPS Canvas (React-Konva), and cross-platform mobile (React Native Expo, Flutter) across 20+ web/mobile apps and 12 live Vercel deployments.',
       skillsLanguages: 'TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS v4 • Familiar: Dart, SQL',
       skillsFrameworks: 'Next.js 16 (App Router), React 19, Tailwind CSS v4, Vue 3 (Pinia), Angular 19 (Signals) • Mobile: React Native (Expo SDK 56), Flutter (Riverpod 3)',
       skillsDatabases: 'Zustand, TanStack Query/Table, React-Konva (60 FPS Canvas), Web Audio API, Recharts, Responsive UI & A11y',
@@ -207,7 +207,7 @@ const roleData = {
       roleTitle: 'Frontend & Mobile Engineer',
       roleSubtitle: 'Next.js 16 • React 19 • React Native (Expo) • Angular 19 • Kanvas 60 FPS',
       executiveSummaryTitle: 'Ringkasan Eksekutif',
-      executiveSummary: 'Frontend & Mobile Engineer dengan 2+ tahun pengalaman profesional di bidang Application Support Sistem Enterprise pada PT PLN Icon+. Memiliki keahlian teruji dalam penanganan tiket operasional produksi dengan kepatuhan SLA di atas 98%, penyelesaian kendala antarmuka pengguna, dan kestabilan sistem dalam rotasi on-call. Memiliki keahlian mendalam dalam perancangan arsitektur antarmuka modern, state management reaktif, dan standar aksesibilitas web. Membangun 20+ aplikasi frontend web dan mobile dengan spesialisasi arsitektur komponen modern (Next.js 16 App Router, React 19, Angular 19 Signals, Vue 3 Pinia), state management reaktif (Zustand, Redux Toolkit, RxJS), kanvas grafis dual-layer 60 FPS (React-Konva), dan mobile cross-platform (React Native Expo SDK 56, Flutter). Menguasai optimasi performa responsif, WebSockets, dan deployment Vercel.',
+      executiveSummary: 'Frontend & Mobile Engineer dengan 2+ tahun pengalaman Application Support Enterprise di PT PLN Icon+, menjaga kepatuhan SLA >98% serta menangani stabilitas antarmuka dan alur kerja pengguna produksi. Berfokus pada Next.js 16, React 19, TypeScript, Angular 19, Vue 3, kanvas 60 FPS (React-Konva), serta mobile cross-platform (React Native Expo, Flutter) pada 20+ aplikasi dan 12 live deployment Vercel.',
       skillsLanguages: 'TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS v4 • Terbiasa: Dart, SQL',
       skillsFrameworks: 'Next.js 16 (App Router), React 19, Tailwind CSS v4, Vue 3 (Pinia), Angular 19 (Signals) • Mobile: React Native (Expo SDK 56), Flutter (Riverpod 3)',
       skillsDatabases: 'Zustand, TanStack Query/Table, React-Konva (Kanvas 60 FPS), Web Audio API, Recharts, Desain UI Responsif & Aksesibilitas',
@@ -356,7 +356,7 @@ const roleData = {
       roleTitle: 'Fullstack Software Engineer',
       roleSubtitle: 'Backend Systems • Fullstack Platforms • Cloud Architecture',
       executiveSummaryTitle: 'Executive Summary',
-      executiveSummary: 'Fullstack Software Engineer with 2+ years of enterprise Application Support experience at PT PLN Icon+. Proven track record maintaining over 98% SLA compliance for production operational tickets, authoring structured SQL queries (PostgreSQL, Oracle, MySQL) for transaction verification and data reporting, and monitoring high-availability system workflows in on-call rotations. Strong proficiency in full-cycle software engineering, clean architecture, and automated test coverage. Independently architected and deployed 20+ verified production-grade repositories spanning distributed Go microservices, modern Next.js 16 & React 19 web platforms, and mobile apps, with strong mastery in Clean Architecture (DDD), ACID transactional ledgers, Redis caching, responsive REST APIs, WebSockets, and Docker containerization.',
+      executiveSummary: 'Fullstack Software Engineer with 2+ years of enterprise Application Support experience at PT PLN Icon+, maintaining >98% SLA compliance and authoring analytical SQL (PostgreSQL, Oracle, MySQL) in production environments. Combining operational reliability with full-cycle engineering in Go, TypeScript, Next.js 16, React 19, and PostgreSQL across 20+ repositories and 12 live Vercel applications.',
       skillsLanguages: 'Go (Golang), TypeScript, JavaScript (Node.js), SQL (PostgreSQL, Oracle, MySQL), HTML5/CSS3 • Familiar: Java 17, Python 3, PHP 8',
       skillsFrameworks: 'Next.js 16 (App Router), React 19, Go (Gin/Echo, Clean Architecture), Tailwind CSS v4, RESTful APIs, WebSocket • Familiar: Java Spring Boot 3.3, Vue 3, Bun/Hono',
       skillsDatabases: 'PostgreSQL (ACID Transactions, Connection Pooling, Row Locks, Prisma/GORM), MySQL, Redis (Cache-Aside), MongoDB, SQLite',
@@ -371,7 +371,7 @@ const roleData = {
       roleTitle: 'Fullstack Software Engineer',
       roleSubtitle: 'Sistem Backend • Platform Fullstack • Arsitektur Cloud',
       executiveSummaryTitle: 'Ringkasan Eksekutif',
-      executiveSummary: 'Fullstack Software Engineer dengan 2+ tahun pengalaman profesional di bidang Application Support Sistem Enterprise pada PT PLN Icon+. Memiliki keahlian teruji dalam penanganan tiket operasional produksi dengan kepatuhan SLA di atas 98%, penulisan query SQL terstruktur (PostgreSQL, Oracle, MySQL) untuk validasi data transaksi dan pelaporan, serta pemantauan kestabilan sistem dalam rotasi on-call. Memiliki keahlian rekayasa perangkat lunak menyeluruh (full-cycle), Clean Architecture, dan automated test coverage untuk menjamin keandalan sistem. Secara mandiri merancang dan membangun 20+ repositori perangkat lunak unggulan mencakup microservices Go, platform web modern Next.js 16 & React 19, serta aplikasi mobile berstandar Clean Architecture (DDD), transaksi atomik ACID, caching Redis, integrasi RESTful API, WebSocket, dan kontainerisasi Docker.',
+      executiveSummary: 'Fullstack Software Engineer dengan 2+ tahun pengalaman Application Support Enterprise di PT PLN Icon+, menjaga kepatuhan SLA >98% serta menulis query SQL analitis (PostgreSQL, Oracle, MySQL) di lingkungan produksi. Menggabungkan keandalan operasional dengan rekayasa full-cycle menggunakan Go, TypeScript, Next.js 16, React 19, dan PostgreSQL pada 20+ repositori serta 12 aplikasi aktif di Vercel.',
       skillsLanguages: 'Go (Golang), TypeScript, JavaScript (Node.js), SQL (PostgreSQL, Oracle, MySQL), HTML5/CSS3 • Terbiasa: Java 17, Python 3, PHP 8',
       skillsFrameworks: 'Next.js 16 (App Router), React 19, Go (Gin/Echo, Clean Architecture), Tailwind CSS v4, RESTful APIs, WebSocket • Terbiasa: Java Spring Boot 3.3, Vue 3, Bun/Hono',
       skillsDatabases: 'PostgreSQL (Transaksi Atomik ACID, Connection Pooling, Row Locks, Prisma/GORM), MySQL, Redis (Cache-Aside), MongoDB, SQLite',
@@ -554,41 +554,41 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
     : (activeRole === 'backend' ? 'Backend Systems Engineer (Proyek Rekayasa Mandiri)' : activeRole === 'frontend' ? 'Frontend & Mobile Engineer (Proyek Mandiri)' : 'Software Engineer (Proyek Rekayasa Mandiri)');
 
   const job2Bullets = lang === 'en' ? [
-    'Independently architected, developed, and tested modular software systems, establishing robust engineering standards, clean code practices, and comprehensive automated test suites.',
+    'Independently architected, developed, and tested modular software systems, establishing clean code practices and automated test suites.',
     activeRole === 'backend'
-      ? 'Independently architected, developed, and audited 20+ production-grade backend microservices applying Clean Architecture (DDD) and Docker containerization.'
+      ? 'Independently architected and built 20+ open-source backend microservices applying Clean Architecture (DDD) and Docker containerization.'
       : activeRole === 'frontend'
-      ? 'Independently architected, developed, and audited 20+ frontend web and mobile applications with responsive state management, dual-layer 60 FPS canvas graphics, and mobile navigation.'
-      : 'Independently architected, developed, and audited 20+ production-grade software repositories applying Clean Architecture (DDD) and Docker containerization.',
+      ? 'Independently architected and built 20+ open-source frontend web and mobile applications with reactive state management and 60 FPS canvas graphics.'
+      : 'Independently architected and built 20+ open-source software repositories applying Clean Architecture (DDD) and Docker containerization.',
     'Architected normalized relational database schemas with structured foreign keys, strict server-side schema validation, and decoupled domain layers (handler, service, repository) for long-term maintainability.',
     activeRole === 'backend'
       ? 'Developed a digital wallet simulation lab exploring concurrency safety and preventing double-spending via PostgreSQL row-level locks (SELECT FOR UPDATE) and Redis caching.'
       : activeRole === 'frontend'
-      ? 'Engineered interactive user interfaces featuring dual-layer 60 FPS graphics (React-Konva), responsive state machines (Zustand, Signals), and cross-platform mobile apps (React Native Expo, Flutter).'
+      ? 'Engineered interactive user interfaces featuring dual-layer 60 FPS graphics (React-Konva), video editing timelines (Canvas/Web Audio), and cross-platform mobile apps (React Native Expo, Flutter).'
       : 'Engineered responsive fullstack architectures with PostgreSQL ACID transactions, Redis cache-aside caching, and real-time WebSocket communication.',
     activeRole === 'backend'
-      ? 'Audited microservice security contracts, implemented Token Bucket distributed rate limiting, and maintained containerized orchestration environments.'
+      ? 'Implemented microservice security contracts, Token Bucket distributed rate limiting, OpenTelemetry/Jaeger tracing, and containerized orchestration.'
       : activeRole === 'frontend'
-      ? 'Deployed and maintained 12 production applications live on Vercel with mobile-first responsiveness, accessible design systems, and instantaneous page hydrations.'
-      : 'Deployed and maintained 12 production applications live on Vercel with serverless database connectivity, reactive Next.js 16 Server Components, and zero-downtime deployment pipelines.'
+      ? 'Deployed and maintained 26 interactive web applications live on Vercel with mobile-first responsiveness and accessible UI patterns.'
+      : 'Deployed and maintained 26 interactive web applications live on Vercel with serverless database connectivity, Next.js 16 Server Components, and automated CI/CD pipelines.'
   ] : [
-    'Merancang, membangun, dan menguji modul perangkat lunak secara mandiri dengan fokus pada arsitektur modular, clean code, serta pembuatan automated test suite untuk menjamin keandalan sistem.',
+    'Merancang, membangun, dan menguji modul perangkat lunak secara mandiri dengan fokus pada arsitektur modular, clean code, serta automated test suite.',
     activeRole === 'backend'
-      ? 'Secara mandiri merancang, membangun, dan mengaudit 20+ layanan backend microservices berstandar Clean Architecture (DDD) dan kontainerisasi Docker.'
+      ? 'Secara mandiri merancang dan membangun 20+ layanan backend microservices open-source berstandar Clean Architecture (DDD) dan kontainerisasi Docker.'
       : activeRole === 'frontend'
-      ? 'Secara mandiri merancang, membangun, dan mengaudit 20+ aplikasi frontend web dan mobile dengan state management reaktif, kanvas grafis dual-layer 60 FPS, dan navigasi mobile.'
-      : 'Secara mandiri merancang, membangun, dan mengaudit 20+ repositori proyek perangkat lunak unggulan berstandar Clean Architecture (DDD) dan kontainerisasi Docker.',
+      ? 'Secara mandiri merancang dan membangun 20+ aplikasi frontend web dan mobile dengan state management reaktif dan kanvas grafis 60 FPS.'
+      : 'Secara mandiri merancang dan membangun 20+ repositori perangkat lunak open-source berstandar Clean Architecture (DDD) dan kontainerisasi Docker.',
     'Merancang skema database relasional ternormalisasi, validasi skema input ketat di sisi API, dan pemisahan lapisan logika bisnis (handler, service, repository) untuk kemudahan pemeliharaan kode jangka panjang.',
     activeRole === 'backend'
       ? 'Membangun simulasi dompet digital sebagai proyek mandiri untuk mempelajari penanganan konkurensi dan pencegahan double-spending via row-level locks PostgreSQL (SELECT FOR UPDATE) dan caching Redis.'
       : activeRole === 'frontend'
-      ? 'Membangun antarmuka pengguna interaktif berperforma tinggi dengan kanvas grafis dual-layer 60 FPS (React-Konva), state reaktif (Zustand, Signals), dan mobile cross-platform (React Native Expo, Flutter).'
+      ? 'Membangun antarmuka interaktif berperforma tinggi dengan kanvas grafis 60 FPS (React-Konva), video editor in-browser (Canvas/Web Audio), dan mobile cross-platform (React Native Expo, Flutter).'
       : 'Merancang arsitektur aplikasi fullstack responsif dengan transaksi atomik ACID PostgreSQL, caching performa Redis cache-aside, dan komunikasi real-time WebSocket.',
     activeRole === 'backend'
-      ? 'Melakukan audit keamanan endpoint API, menerapkan rate limiting terdistribusi Token Bucket, serta mengelola orkestrasi kontainer Docker Compose.'
+      ? 'Menerapkan keamanan endpoint API, rate limiting terdistribusi Token Bucket, distributed tracing OpenTelemetry/Jaeger, dan orkestrasi Docker Compose.'
       : activeRole === 'frontend'
-      ? 'Men-deploy dan mengelola 12 aplikasi produksi aktif di cloud Vercel dengan tampilan antarmuka responsif mobile-first, waktu muat instan, dan standar aksesibilitas.'
-      : 'Men-deploy dan mengelola 12 aplikasi produksi aktif di cloud Vercel dengan integrasi database serverless, Server Components Next.js 16, dan pipeline deployment otomatis.'
+      ? 'Men-deploy dan mengelola 26 aplikasi web live demo di cloud Vercel dengan tampilan responsif mobile-first dan waktu muat cepat.'
+      : 'Men-deploy dan mengelola 26 aplikasi web live demo di cloud Vercel dengan integrasi database serverless, Server Components Next.js 16, dan pipeline deployment otomatis.'
   ];
 
   return (
@@ -804,6 +804,10 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                         <Github size={11} className="text-slate-900 print:w-2.5 print:h-2.5" /> github.com/mazkev
                       </a>
                       <span className="hidden sm:inline print:inline">•</span>
+                      <a href="https://www.linkedin.com/in/kevin-ep" target="_blank" rel="noreferrer" className="flex items-center gap-1 font-mono text-slate-900 hover:underline">
+                        <Linkedin size={11} className="text-slate-900 print:w-2.5 print:h-2.5" /> linkedin.com/in/kevin-ep
+                      </a>
+                      <span className="hidden sm:inline print:inline">•</span>
                       <span className="flex items-center gap-1 font-mono">
                         <MapPin size={11} className="text-slate-900 print:w-2.5 print:h-2.5" /> Jakarta, Indonesia
                       </span>
@@ -818,7 +822,7 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                       <User size={14} className="text-slate-900 print:w-3 print:h-3" /> {currentRole.executiveSummaryTitle}
                     </h2>
                     <span className="text-[10px] print:text-[7.5px] font-mono font-bold text-slate-500 uppercase">
-                      {lang === 'en' ? `Target: ${activeRole.toUpperCase()} (Page 1 of ${activeRole === 'fullstack' ? '2' : '3'})` : `Target: ${activeRole.toUpperCase()} (Halaman 1 dari ${activeRole === 'fullstack' ? '2' : '3'})`}
+                      {lang === 'en' ? `Target: ${activeRole.toUpperCase()} (Page 1 of 3)` : `Target: ${activeRole.toUpperCase()} (Halaman 1 dari 3)`}
                     </span>
                   </div>
                   <p className="text-slate-800 text-xs sm:text-sm print:text-[9.5px] leading-relaxed print:leading-normal font-medium text-justify">
@@ -939,12 +943,12 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                       </span>
                     </div>
                     <div className="space-y-1.5 print:space-y-0.5 text-slate-700">
-                      <RepoItem name="go-digital-wallet-lab" url="https://github.com/mazkev/go-banking-core-system" tech="Go, Echo, PostgreSQL, ACID Row Locks, Bcrypt PIN, Swagger UI" lang={lang} />
-                      <RepoItem name="go-distributed-microservices-lab" url="https://github.com/mazkev/go-distributed-microservices-lab" tech="Go, gRPC, Protobuf, RabbitMQ, Redis, Worker Pools, Docker" lang={lang} />
-                      <RepoItem name="spring-boot-enterprise-platform" url="https://github.com/mazkev/spring-boot-enterprise-platform" tech="Java 17, Spring Boot 3.3, Bucket4j, Docker" lang={lang} />
+                      <RepoItem name="grpc" url="https://github.com/mazkev/grpc" tech="Go 1.26, gRPC/Protobuf, Kafka KRaft, RabbitMQ, Redis, OTel, Jaeger, K8s/Helm" lang={lang} />
+                      <RepoItem name="test-java" url="https://github.com/mazkev/test-java" tech="Java 21 Virtual Threads, Spring Boot 3.3, Oracle 23ai, Redis, RabbitMQ, Zipkin" lang={lang} />
+                      <RepoItem name="go-pro" url="https://github.com/mazkev/go-pro" tech="Go 1.26, Gin, GORM, 4-Layer Clean Arch, JWT, Table-Driven Tests, Docker" lang={lang} />
+                      <RepoItem name="go-banking-core-system" url="https://github.com/mazkev/go-banking-core-system" tech="Go, Echo, PostgreSQL, ACID Row Locks, Bcrypt PIN, Swagger UI" lang={lang} />
                       <RepoItem name="go-ecommerce-gateway-engine" url="https://github.com/mazkev/go-ecommerce-gateway-engine" tech="Go 1.26, Gin, MongoDB, Reverse Proxy, Swagger OpenAPI" lang={lang} />
                       <RepoItem name="hono-ecommerce-engine" url="https://github.com/mazkev/hono-ecommerce-engine" tech="Bun Runtime, Hono v4, Drizzle ORM, WebSocket Live Chat, SQLite" lang={lang} />
-                      <RepoItem name="go-clean-arch" url="https://github.com/mazkev/go-clean-arch" tech="Go, Clean Architecture (DDD), Domain/Usecase/Repository, PostgreSQL" lang={lang} />
                     </div>
                   </div>
                 )}
@@ -1016,12 +1020,12 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                         </h3>
                       </div>
                       <div className="space-y-1.5 print:space-y-0.5 text-slate-700">
-                        <RepoItem name="go-distributed-microservices-lab" url="https://github.com/mazkev/go-distributed-microservices-lab" tech="Go, gRPC, Protobuf, RabbitMQ, Redis, Worker Pools, Docker" lang={lang} />
+                        <RepoItem name="grpc" url="https://github.com/mazkev/grpc" tech="Go 1.26, gRPC/Protobuf, Kafka KRaft, RabbitMQ, Redis, OTel, Jaeger, K8s/Helm" lang={lang} />
+                        <RepoItem name="test-java" url="https://github.com/mazkev/test-java" tech="Java 21 Virtual Threads, Spring Boot 3.3, Oracle 23ai, Redis, RabbitMQ, Zipkin" lang={lang} />
+                        <RepoItem name="go-pro" url="https://github.com/mazkev/go-pro" tech="Go 1.26, Gin, GORM, 4-Layer Clean Arch, JWT, Table-Driven Tests, Docker" lang={lang} />
+                        <RepoItem name="go-banking-core-system" url="https://github.com/mazkev/go-banking-core-system" tech="Go, Echo, PostgreSQL, ACID Row-Level Locks, Bcrypt PIN, Swagger UI" lang={lang} />
                         <RepoItem name="go-ecommerce-gateway-engine" url="https://github.com/mazkev/go-ecommerce-gateway-engine" tech="Go 1.26, Gin, MongoDB, Reverse Proxy, Swagger OpenAPI" lang={lang} />
-                        <RepoItem name="go-digital-wallet-lab" url="https://github.com/mazkev/go-banking-core-system" tech="Go, Echo, PostgreSQL, ACID Row-Level Locks, Bcrypt PIN, Swagger UI" lang={lang} />
                         <RepoItem name="go-clean-arch" url="https://github.com/mazkev/go-clean-arch" tech="Go, Clean Architecture (DDD), Domain/Usecase/Repository, PostgreSQL" lang={lang} />
-                        <RepoItem name="go-rest-api-enterprise" url="https://github.com/mazkev/go-rest-api-enterprise" tech="Go, Gin, GORM, Redis Cache-Aside, Zap Structured Logging, Docker" lang={lang} />
-                        <RepoItem name="spring-boot-enterprise-platform" url="https://github.com/mazkev/spring-boot-enterprise-platform" tech="Java 17, Spring Boot 3.3, Spring Security JWT, Bucket4j Rate Limiter, Docker" lang={lang} />
                       </div>
                     </div>
 
@@ -1071,11 +1075,11 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                         </h3>
                       </div>
                       <div className="space-y-1.5 print:space-y-0.5 text-slate-700">
+                        <RepoItem name="openeditpro" url="https://github.com/mazkev/openeditpro" tech="React 19, TypeScript, HTML5 Canvas, Web Audio API, MediaRecorder" lang={lang} />
                         <RepoItem name="react-canva-design-studio" url="https://github.com/mazkev/react-canva-design-studio" tech="React 19, TypeScript, React-Konva (60 FPS Infinite Canvas), Tailwind CSS" lang={lang} />
+                        <RepoItem name="react-psiko-app" url="https://github.com/mazkev/react-psiko-app" tech="React, Vite, JavaScript, SVG Figural Tests, Auto Scoring & PDF/JSON Export" lang={lang} />
                         <RepoItem name="angular-marketplace-storefront" url="https://github.com/mazkev/angular-marketplace-storefront" tech="Angular 19, TypeScript, Reactive Signals, RxJS Event Streams, Tailwind CSS" lang={lang} />
                         <RepoItem name="nextjs-spotify-music-player" url="https://github.com/mazkev/nextjs-spotify-music-player" tech="Next.js 16, TypeScript, Web Audio API, Canvas Visualizer, Tailwind CSS" lang={lang} />
-                        <RepoItem name="react-trello-kanban-suite" url="https://github.com/mazkev/react-trello-kanban-suite" tech="React 19, TypeScript, Zustand, Multi-axis Drag & Drop, Glassmorphism UI" lang={lang} />
-                        <RepoItem name="baye-ecommerce-marketplace" url="https://github.com/mazkev/baye-ecommerce-marketplace" tech="Next.js 16, React 19, TypeScript, LibSQL Serverless, Tailwind CSS" lang={lang} />
                         <RepoItem name="nextjs-nexus-workspace-studio" url="https://github.com/mazkev/nextjs-nexus-workspace-studio" tech="Next.js 16, React 19, dnd-kit Kanban, TanStack Table, Konva 2D" lang={lang} />
                       </div>
                     </div>
@@ -1191,12 +1195,12 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                             <span className="text-[9px] print:text-[7px] font-mono font-bold text-slate-700 uppercase bg-slate-200 px-1 py-0.2 rounded border border-slate-300">6 Repos</span>
                           </div>
                           <div className="space-y-1 print:space-y-0.5 text-slate-800">
+                            <RepoItem name="openeditpro" url="https://github.com/mazkev/openeditpro" tech="React 19, TypeScript, HTML5 Canvas, Web Audio API, MediaRecorder" lang={lang} />
                             <RepoItem name="react-canva-design-studio" url="https://github.com/mazkev/react-canva-design-studio" tech="React 19, TypeScript, React-Konva 60 FPS, Canvas Export" lang={lang} />
+                            <RepoItem name="react-psiko-app" url="https://github.com/mazkev/react-psiko-app" tech="React, Vite, SVG Figural Tests, Auto Scoring, PDF/JSON Export" lang={lang} />
                             <RepoItem name="angular-marketplace-storefront" url="https://github.com/mazkev/angular-marketplace-storefront" tech="Angular 19, TypeScript, Signals, RxJS Event Streams" lang={lang} />
                             <RepoItem name="nextjs-spotify-music-player" url="https://github.com/mazkev/nextjs-spotify-music-player" tech="Next.js 16, TypeScript, Web Audio API Canvas Visualizer" lang={lang} />
                             <RepoItem name="react-trello-kanban-suite" url="https://github.com/mazkev/react-trello-kanban-suite" tech="React 19, TypeScript, Zustand, Multi-axis Drag & Drop" lang={lang} />
-                            <RepoItem name="tiktok-clone-react-native-expo" url="https://github.com/mazkev/tiktok-clone-react-native-expo" tech="React Native, Expo Video Feed, Camera Recording" lang={lang} />
-                            <RepoItem name="nextjs-football-sport-portal" url="https://github.com/mazkev/nextjs-football-sport-portal" tech="Next.js 16, Tailwind CSS v4, Live Match Center, Sports API" lang={lang} />
                           </div>
                         </div>
                       </div>

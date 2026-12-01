@@ -21,7 +21,7 @@ const timelineData = [
     icon: Code,
   },
   {
-    date: '2017 — 2022',
+    date: '2017 — 2023',
     role: 'Bachelor of Computer Science / IT',
     company: 'Universitas AMIKOM',
     description: 'Studied algorithms, relational databases, software engineering, and web development fundamentals. GPA: 3.42 / 4.00.',

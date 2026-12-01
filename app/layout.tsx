@@ -88,6 +88,7 @@ export default function RootLayout({
               jobTitle: "Fullstack Developer",
               sameAs: [
                 "https://github.com/mazkev",
+                "https://www.linkedin.com/in/kevin-ep",
                 "https://mazkev.vercel.app"
               ],
               knowsAbout: [

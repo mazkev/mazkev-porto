@@ -146,7 +146,7 @@ export default function ContactForm() {
   <a href="https://github.com/mazkev" target="_blank" rel="noopener noreferrer" title="GitHub Profile" className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-900 flex items-center justify-center hover:bg-brand-600 hover:text-white transition-all">
     <Github size={20} />
   </a>
-  <a href="https://www.linkedin.com/in/kevin-eka-pratama-a75024166/" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile" className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-900 flex items-center justify-center hover:bg-brand-600 hover:text-white transition-all">
+  <a href="https://www.linkedin.com/in/kevin-ep" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile" className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-900 flex items-center justify-center hover:bg-brand-600 hover:text-white transition-all">
     <Linkedin size={20} />
   </a>
   <a href="https://mazkev.vercel.app" target="_blank" rel="noopener noreferrer" title="Portfolio Website" className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-900 flex items-center justify-center hover:bg-brand-600 hover:text-white transition-all">

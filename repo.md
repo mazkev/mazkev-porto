@@ -1,10 +1,10 @@
-# 📂 Katalog Komprehensif 82 Repositori Rekayasa Perangkat Lunak
+# 📂 Katalog Komprehensif 87 Repositori Rekayasa Perangkat Lunak
 
 > **Developer**: Kevin Eka Pratama  
-> **Status Portofolio**: 82 Repositori Terkurasi (100% Kredibel, 0 Repo Arsip/Placeholder)  
-> **Live Deployments**: 12 Aplikasi Aktif di Cloud Vercel  
-> **Pilar Rekayasa**: **Backend & Cloud Systems** (19), **Fullstack & Mobile Platforms** (22), **Frontend Web Applications** (41)  
-> **Terakhir Diperbarui**: September 2026  
+> **Status Portofolio**: 87 Repositori Terkurasi (100% Kredibel, 0 Repo Arsip/Placeholder)  
+> **Live Deployments**: 26 Aplikasi Aktif di Cloud Vercel  
+> **Pilar Rekayasa**: **Backend & Cloud Systems** (22), **Fullstack & Mobile Platforms** (22), **Frontend Web Applications** (43)  
+> **Terakhir Diperbarui**: November 2026  
 
 ---
 
@@ -12,16 +12,16 @@
 
 | Kategori Rekayasa | Total Repositori | Tier 1 (Unggulan) | Fokus Arsitektur & Teknologi Utama |
 | :--- | :---: | :---: | :--- |
-| **🛡️ 1. Backend & Cloud Systems** | **19** | 14 | Go (Clean Arch, gRPC, Protobuf), Java Spring Boot 3.3, Bun/Hono, Node.js Express, PostgreSQL ACID, Redis, RabbitMQ, Docker |
+| **🛡️ 1. Backend & Cloud Systems** | **22** | 17 | Go (Clean Arch, gRPC, Protobuf, Kafka, OTel), Java 21 Spring Boot 3.3, Bun/Hono, Node.js Express, PostgreSQL/Oracle, Redis, RabbitMQ, Docker |
 | **🌐 2. Fullstack & Mobile Platforms** | **22** | 22 | Next.js 16, React 19, Laravel 12, FastAPI, React Native Expo SDK 56, Flutter Riverpod 3, Prisma 7, WebSocket |
-| **⚛️ 3. Frontend Web Applications** | **41** | 26 | React 19, Vue 3, Angular 19, TypeScript, Zustand, Three.js, React-Konva, Canvas 60 FPS, TanStack Query |
-| **TOTAL KESELURUHAN** | **82** | **62** | **12 Aplikasi Terverifikasi Live Cloud (Vercel)** |
+| **⚛️ 3. Frontend Web Applications** | **43** | 28 | React 19, Vue 3, Angular 19, TypeScript, Zustand, Three.js, React-Konva, Canvas 60 FPS, Web Audio & MediaRecorder |
+| **TOTAL KESELURUHAN** | **87** | **67** | **26 Aplikasi Terverifikasi Live Cloud (Vercel)** |
 
 ---
 
-## 🌐 12 Aplikasi Aktif Terverifikasi (Live Cloud Deployments)
+## 🌐 26 Aplikasi Aktif Terverifikasi (Live Cloud Deployments)
 
-Seluruh aplikasi berikut telah terverifikasi aktif (*HTTP 200 OK*) dan dapat diakses langsung oleh rekruter secara instan:
+Seluruh aplikasi berikut telah ter-deploy di cloud Vercel dan dapat diakses langsung secara instan:
 
 1. **SE Marketplace C2C**: [https://semarketplace.vercel.app](https://semarketplace.vercel.app)
 2. **Nexus Workspace Studio**: [https://nexus-project-mu.vercel.app](https://nexus-project-mu.vercel.app)
@@ -35,10 +35,24 @@ Seluruh aplikasi berikut telah terverifikasi aktif (*HTTP 200 OK*) dan dapat dia
 10. **Vue 3 Luxury E-Commerce**: [https://aplikasi-vue.vercel.app](https://aplikasi-vue.vercel.app)
 11. **Learn Go Code Sandbox**: [https://learn-go-app-swart.vercel.app](https://learn-go-app-swart.vercel.app)
 12. **Developer Portfolio Portal**: [https://mazkev.vercel.app](https://mazkev.vercel.app)
+13. **Miro Konva Whiteboard Canvas**: [https://miro-clone-kappa-livid.vercel.app](https://miro-clone-kappa-livid.vercel.app)
+14. **Grab Superapp Web Simulator**: [https://grab-clone-three.vercel.app](https://grab-clone-three.vercel.app)
+15. **Crypto Analytics Dashboard**: [https://crypto-dashboard-eight-rouge.vercel.app](https://crypto-dashboard-eight-rouge.vercel.app)
+16. **WhatsApp Web Client**: [https://whats-app-clone-lake.vercel.app](https://whats-app-clone-lake.vercel.app)
+17. **MazTube Video Streaming**: [https://maztube.vercel.app](https://maztube.vercel.app)
+18. **Airbnb Booking Platform**: [https://airbnb-clone-two-swart.vercel.app](https://airbnb-clone-two-swart.vercel.app)
+19. **Twitter/X Social Platform**: [https://twitter-clonex-rouge.vercel.app](https://twitter-clonex-rouge.vercel.app)
+20. **Instagram Social Platform**: [https://instgram-clone-five.vercel.app](https://instgram-clone-five.vercel.app)
+21. **Netflix Streaming Platform**: [https://netflix-asli.vercel.app](https://netflix-asli.vercel.app)
+22. **Vue 3 Gojek Superapp Prototype**: [https://gojek-clone-vue.vercel.app](https://gojek-clone-vue.vercel.app)
+23. **Belajar Excel AI Tutor**: [https://belajar-excel-app.vercel.app](https://belajar-excel-app.vercel.app)
+24. **MazCloud Console Simulator**: [https://mazcloud.vercel.app](https://mazcloud.vercel.app)
+25. **Vue Inventory Management**: [https://testmegagiga.vercel.app](https://testmegagiga.vercel.app)
+26. **AI Resume Tailor & CV Maker**: [https://cv-makerz.vercel.app](https://cv-makerz.vercel.app)
 
 ---
 
-## 🛡️ 1. Backend & Cloud Systems (19 Repositori)
+## 🛡️ 1. Backend & Cloud Systems (22 Repositori)
 
 Daftar sistem backend, microservices, transactional ledger, dan RESTful/gRPC API:
 
@@ -63,6 +77,9 @@ Daftar sistem backend, microservices, transactional ledger, dan RESTful/gRPC API
 | 17 | **[express-redis-url-shortener](https://github.com/mazkev/express-redis-url-shortener)** | Express v5, MongoDB, Redis Cache-Aside | Backend pemendek tautan URL dengan pola Redis cache-aside untuk pengalihan sub-milidetik, didukung persistensi MongoDB dan unit test Jest. | 63 | ⚡ Tier 2 |
 | 18 | **[express-mongo-content-api](https://github.com/mazkev/express-mongo-content-api)** | Express, MongoDB, Redis Caching | REST API manajemen konten dengan Express, MongoDB, Redis caching, broadcast real-time Socket.IO, penjadwalan cron job, dan orkestrasi Docker Compose. | 111 | ⚡ Tier 2 |
 | 19 | **[express-mongodb-starter-api](https://github.com/mazkev/express-mongodb-starter-api)** | Express, MongoDB Mongoose, JWT Auth | Boilerplate RESTful CRUD API modular dengan Express, MongoDB Mongoose, autentikasi JWT, lapisan Redis cache, tugas terjadwal, dan Docker container. | 36 | ⚡ Tier 2 |
+| 20 | **[grpc](https://github.com/mazkev/grpc)** | Go 1.26, gRPC, Kafka, OTel | Ekosistem microservices terdistribusi dengan gRPC & Protobuf v3, gRPC-Gateway REST/Swagger, Redis, RabbitMQ, Apache Kafka KRaft, OpenTelemetry, Jaeger, Prometheus, Grafana, dan Kubernetes/Helm. | 180 | 🌟 Tier 1 |
+| 21 | **[test-java](https://github.com/mazkev/test-java)** | Java 21, Spring Boot 3.3, Oracle 23ai | Backend REST API marketplace enterprise dengan Java 21 Virtual Threads, Spring Security 6 JWT, Token Bucket rate limiting, Oracle 23ai, Redis 7, RabbitMQ, dan OpenZipkin tracing. | 202 | 🌟 Tier 1 |
+| 22 | **[go-pro](https://github.com/mazkev/go-pro)** | Go 1.26, Gin, GORM, SQLite | Backend REST API 4-layer Clean Architecture dengan engine Kanban relasional multi-board, JWT & Bcrypt, goroutines worker asinkron, table-driven unit tests, dan Docker multi-stage build. | 112 | 🌟 Tier 1 |
 
 ---
 
@@ -97,7 +114,7 @@ Platform monorepo web fullstack dan aplikasi mobile cross-platform (React Native
 
 ---
 
-## ⚛️ 3. Frontend Web Applications (41 Repositori)
+## ⚛️ 3. Frontend Web Applications (43 Repositori)
 
 Aplikasi antarmuka web modern, sistem desain grafis interaktif, dashboard data, dan lab eksperimen pengembang:
 
@@ -109,38 +126,40 @@ Aplikasi antarmuka web modern, sistem desain grafis interaktif, dashboard data, 
 | 4 | **[react-ecommerce-storefront](https://github.com/mazkev/react-ecommerce-storefront)** | React 19, Tailwind CSS v4, Axios | Aplikasi e-commerce modern dengan React 19, Tailwind CSS v4, integrasi FakeStore API, hak akses berbasis peran, keranjang belanja, dan manajemen katalog admin. | - | 66 | 🌟 Tier 1 |
 | 5 | **[react-inventory-workspace](https://github.com/mazkev/react-inventory-workspace)** | React 19, Tailwind CSS v4, Zustand | Workstation operasional gudang dan inventaris dengan React 19, Zustand, kartu analitik KPI, peringatan stok menipis, dan skeleton loader responsif. | - | 215 | 🌟 Tier 1 |
 | 6 | **[react-inventory-admin-dashboard](https://github.com/mazkev/react-inventory-admin-dashboard)** | React 19, Tailwind CSS, Product CRUD | Dashboard manajemen inventaris ritel dengan alur CRUD produk lengkap, penyesuaian stok barang, pengaturan hak akses pengguna, dan filter data tabel. | - | 74 | 🌟 Tier 1 |
-| 7 | **[react-ai-resume-tailor](https://github.com/mazkev/react-ai-resume-tailor)** | TypeScript, React 19, Tailwind CSS v4 | Aplikasi analisis dan optimasi CV ATS berbasis AI dengan Google Gemini API, simulator wawancara suara interaktif, dan papan Kanban pelacakan lamaran kerja. | - | 53 | 🌟 Tier 1 |
+| 7 | **[react-ai-resume-tailor](https://github.com/mazkev/react-ai-resume-tailor)** | TypeScript, React 19, Tailwind CSS v4 | Aplikasi analisis dan optimasi CV ATS berbasis AI dengan Google Gemini API, simulator wawancara suara interaktif, dan papan Kanban pelacakan lamaran kerja. | [Live Demo](https://cv-makerz.vercel.app) | 53 | 🌟 Tier 1 |
 | 8 | **[react-hubspot-crm-platform](https://github.com/mazkev/react-hubspot-crm-platform)** | TypeScript, React 19, TanStack Table | Platform CRM penjualan enterprise dengan grid data TanStack Table, TanStack Query v5, visualisasi corong penjualan SVG interaktif, dialer kontak, dan pipeline deal. | [Live Demo](https://hub-spot-clone-five.vercel.app) | 85 | 🌟 Tier 1 |
 | 9 | **[react-3d-configurator](https://github.com/mazkev/react-3d-configurator)** | React 19, Three.js, React Three Fiber | Studio kustomisasi produk 3D interaktif dengan React 19, Three.js, React Three Fiber, material shader PBR, tekstur stiker decal, teks 3D, dan efek audio. | - | 25053 | 🌟 Tier 1 |
 | 10 | **[react-english-learning-platform](https://github.com/mazkev/react-english-learning-platform)** | React 19, Mistral AI, Web Speech STT/TTS | Platform pembelajaran bahasa Inggris interaktif dengan Mistral AI, Web Speech STT/TTS untuk evaluasi pengucapan, pemeriksa tata bahasa, dan simulasi tes TOEFL. | - | 65 | 🌟 Tier 1 |
 | 11 | **[gitstory-repo-visualizer](https://github.com/mazkev/gitstory-repo-visualizer)** | React 19, Recharts, SVG Git Graphs | Workstation analitik repositori GitHub dengan visualisasi grafik commit branch SVG, grafik kontribusi Recharts, komparasi dua repositori, dan generator changelog otomatis. | - | 81 | 🌟 Tier 1 |
 | 12 | **[youtube-creator-assistant](https://github.com/mazkev/youtube-creator-assistant)** | React 19, YouTube Data API v3, Live Teleprompter | Aplikasi pendukung kreator konten dengan integrasi YouTube Data API v3, teleprompter kecepatan variabel, pemotong transkrip video, dan analisis kata kunci SEO. | - | 77 | 🌟 Tier 1 |
 | 13 | **[react-contract-document-analyzer](https://github.com/mazkev/react-contract-document-analyzer)** | React 19, PDF.js, Mammoth.js | Aplikasi analisis risiko kontrak hukum dengan PDF.js dan Mammoth.js, identifikasi klausul berisiko tinggi menggunakan AI, dan penyimpanan riwayat aman di IndexedDB. | - | 76 | 🌟 Tier 1 |
-| 14 | **[react-konva-whiteboard-canvas](https://github.com/mazkev/react-konva-whiteboard-canvas)** | React 19, React-Konva, Dual-Layer 60 FPS | Kanvas whiteboard tak terbatas performa tinggi dengan React-Konva, rendering dual-layer 60 FPS, pena gambar halus, snapping bentuk otomatis, dan ekspor PNG/SVG. | - | 57 | 🌟 Tier 1 |
-| 15 | **[react-grab-superapp-simulator](https://github.com/mazkev/react-grab-superapp-simulator)** | React 19, Leaflet Map, OSRM Routing | Simulator web Grab superapp menggunakan Leaflet peta interaktif, kalkulasi rute jalan OSRM, warna polyline kondisi macet lalu lintas, dan simulasi tarif cuaca hujan. | - | 83 | 🌟 Tier 1 |
+| 14 | **[react-konva-whiteboard-canvas](https://github.com/mazkev/react-konva-whiteboard-canvas)** | React 19, React-Konva, Dual-Layer 60 FPS | Kanvas whiteboard tak terbatas performa tinggi dengan React-Konva, rendering dual-layer 60 FPS, pena gambar halus, snapping bentuk otomatis, dan ekspor PNG/SVG. | [Live Demo](https://miro-clone-kappa-livid.vercel.app) | 57 | 🌟 Tier 1 |
+| 15 | **[react-grab-superapp-simulator](https://github.com/mazkev/react-grab-superapp-simulator)** | React 19, Leaflet Map, OSRM Routing | Simulator web Grab superapp menggunakan Leaflet peta interaktif, kalkulasi rute jalan OSRM, warna polyline kondisi macet lalu lintas, dan simulasi tarif cuaca hujan. | [Live Demo](https://grab-clone-three.vercel.app) | 83 | 🌟 Tier 1 |
 | 16 | **[react-canva-design-studio](https://github.com/mazkev/react-canva-design-studio)** | React 19, Zustand, Tailwind CSS v4 | Studio editor desain grafis berbasis web dengan React 19, Zustand, tipografi teks melengkung, manajemen layer z-index, pemilih warna, dan ekspor gambar PNG/JPEG. | [Live Demo](https://canva-clone-fawn.vercel.app) | 88 | 🌟 Tier 1 |
 | 17 | **[react-trello-kanban-suite](https://github.com/mazkev/react-trello-kanban-suite)** | React 19, Zustand, @hello-pangea/dnd | Dashboard manajemen proyek Kanban dengan React 19, drag-and-drop multi-axis @hello-pangea/dnd, editor modal kartu tugas, otomasi alur kerja, dan tampilan kalender. | [Live Demo](https://trello-azure-five.vercel.app) | 97 | 🌟 Tier 1 |
-| 18 | **[react-crypto-analytics-dashboard](https://github.com/mazkev/react-crypto-analytics-dashboard)** | React 19, Recharts, Framer Motion | Dashboard analitik cryptocurrency dan portofolio dengan grafik Recharts, animasi Framer Motion, data pasar live CoinGecko v3, dan pemantau transaksi besar whale. | - | 78 | 🌟 Tier 1 |
-| 19 | **[react-whatsapp-web-client](https://github.com/mazkev/react-whatsapp-web-client)** | React 19, BroadcastChannel API, Cross-Tab Sync | Aplikasi pesan web terinspirasi WhatsApp dengan React 19, sinkronisasi pesan multi-tab langsung via BroadcastChannel API, penampil status cerita, dan kanal komunitas. | - | 91 | 🌟 Tier 1 |
-| 20 | **[react-youtube-streaming-platform](https://github.com/mazkev/react-youtube-streaming-platform)** | React 19, React Router v7, Zustand | Platform streaming video dengan React 19 dan React Router v7, pemutar mini Picture-in-Picture melayang, feed Shorts vertikal putar otomatis, dan integrasi YouTube Data API. | - | 89 | 🌟 Tier 1 |
-| 21 | **[react-airbnb-booking-platform](https://github.com/mazkev/react-airbnb-booking-platform)** | React 19, Leaflet Clusters, Date-Range Picker | Platform sewa penginapan terinspirasi Airbnb dengan React 19, klaster peta interaktif Leaflet, kalkulasi harga menginap kalender dinamis, kuitansi digital, dan manajemen trip. | - | 93 | 🌟 Tier 1 |
-| 22 | **[react-twitter-x-social-platform](https://github.com/mazkev/react-twitter-x-social-platform)** | React 19, Tailwind CSS v4, Zustand | Platform jejaring sosial terinspirasi X/Twitter dengan React 19, Tailwind CSS v4, Zustand, asisten chat X-Bot AI terintegrasi, bookmark, daftar kurasi, dan kanal komunitas. | - | 87 | 🌟 Tier 1 |
-| 23 | **[react-instagram-social-platform](https://github.com/mazkev/react-instagram-social-platform)** | React 19, Reels Feed, Stories Viewer | Klien web Instagram dengan React 19, feed Reels putar otomatis vertikal, penampil story layar penuh dengan bar countdown, filter foto, dan pesan langsung DM dengan AI auto-reply. | - | 5614 | 🌟 Tier 1 |
-| 24 | **[react-netflix-streaming-platform](https://github.com/mazkev/react-netflix-streaming-platform)** | React 18, TypeScript, Redux Toolkit | Platform streaming bioskop dengan React 18, TypeScript, Redux Toolkit, konfigurasi Webpack 5 kustom, katalog film TMDB, autentikasi Firebase, dan design system Storybook. | - | 39319 | 🌟 Tier 1 |
+| 18 | **[react-crypto-analytics-dashboard](https://github.com/mazkev/react-crypto-analytics-dashboard)** | React 19, Recharts, Framer Motion | Dashboard analitik cryptocurrency dan portofolio dengan grafik Recharts, animasi Framer Motion, data pasar live CoinGecko v3, dan pemantau transaksi besar whale. | [Live Demo](https://crypto-dashboard-eight-rouge.vercel.app) | 78 | 🌟 Tier 1 |
+| 19 | **[react-whatsapp-web-client](https://github.com/mazkev/react-whatsapp-web-client)** | React 19, BroadcastChannel API, Cross-Tab Sync | Aplikasi pesan web terinspirasi WhatsApp dengan React 19, sinkronisasi pesan multi-tab langsung via BroadcastChannel API, penampil status cerita, dan kanal komunitas. | [Live Demo](https://whats-app-clone-lake.vercel.app) | 91 | 🌟 Tier 1 |
+| 20 | **[react-youtube-streaming-platform](https://github.com/mazkev/react-youtube-streaming-platform)** | React 19, React Router v7, Zustand | Platform streaming video dengan React 19 dan React Router v7, pemutar mini Picture-in-Picture melayang, feed Shorts vertikal putar otomatis, dan integrasi YouTube Data API. | [Live Demo](https://maztube.vercel.app) | 89 | 🌟 Tier 1 |
+| 21 | **[react-airbnb-booking-platform](https://github.com/mazkev/react-airbnb-booking-platform)** | React 19, Leaflet Clusters, Date-Range Picker | Platform sewa penginapan terinspirasi Airbnb dengan React 19, klaster peta interaktif Leaflet, kalkulasi harga menginap kalender dinamis, kuitansi digital, dan manajemen trip. | [Live Demo](https://airbnb-clone-two-swart.vercel.app) | 93 | 🌟 Tier 1 |
+| 22 | **[react-twitter-x-social-platform](https://github.com/mazkev/react-twitter-x-social-platform)** | React 19, Tailwind CSS v4, Zustand | Platform jejaring sosial terinspirasi X/Twitter dengan React 19, Tailwind CSS v4, Zustand, asisten chat X-Bot AI terintegrasi, bookmark, daftar kurasi, dan kanal komunitas. | [Live Demo](https://twitter-clonex-rouge.vercel.app) | 87 | 🌟 Tier 1 |
+| 23 | **[react-instagram-social-platform](https://github.com/mazkev/react-instagram-social-platform)** | React 19, Reels Feed, Stories Viewer | Klien web Instagram dengan React 19, feed Reels putar otomatis vertikal, penampil story layar penuh dengan bar countdown, filter foto, dan pesan langsung DM dengan AI auto-reply. | [Live Demo](https://instgram-clone-five.vercel.app) | 5614 | 🌟 Tier 1 |
+| 24 | **[react-netflix-streaming-platform](https://github.com/mazkev/react-netflix-streaming-platform)** | React 18, TypeScript, Redux Toolkit | Platform streaming bioskop dengan React 18, TypeScript, Redux Toolkit, konfigurasi Webpack 5 kustom, katalog film TMDB, autentikasi Firebase, dan design system Storybook. | [Live Demo](https://netflix-asli.vercel.app) | 39319 | 🌟 Tier 1 |
 | 25 | **[angular-marketplace-storefront](https://github.com/mazkev/angular-marketplace-storefront)** | Angular 19, TypeScript, Angular Signals | Storefront e-commerce enterprise dengan Angular 19, Angular Signals reaktif, alur event RxJS, pelacak perkembangan status pesanan langsung, dan dashboard toko penjual. | [Live Demo](https://market-x-angular.vercel.app) | 171 | 🌟 Tier 1 |
-| 26 | **[vue-gojek-superapp-prototype](https://github.com/mazkev/vue-gojek-superapp-prototype)** | Vue 3 Composition API, GoRide & GoFood, GoPay Wallet | Prototipe web super-app dengan Vue 3 Composition API, alur pemesanan GoRide dan GoFood, dompet digital interaktif GoPay, obrolan dengan driver, dan pengujian Vitest. | - | 76 | 🌟 Tier 1 |
+| 26 | **[vue-gojek-superapp-prototype](https://github.com/mazkev/vue-gojek-superapp-prototype)** | Vue 3 Composition API, GoRide & GoFood, GoPay Wallet | Prototipe web super-app dengan Vue 3 Composition API, alur pemesanan GoRide dan GoFood, dompet digital interaktif GoPay, obrolan dengan driver, dan pengujian Vitest. | [Live Demo](https://gojek-clone-vue.vercel.app) | 76 | 🌟 Tier 1 |
 | 27 | **[react-shopping-cart](https://github.com/mazkev/react-shopping-cart)** | React, TypeScript, Redux | Aplikasi keranjang belanja type-safe dengan React, TypeScript, manajemen state Redux, dan sinkronisasi penyimpanan lokal persisten. | - | 55612 | ⚡ Tier 2 |
-| 28 | **[belajar-excel-app](https://github.com/mazkev/belajar-excel-app)** | React 19, Spreadsheet Simulator, Groq AI Tutor | Platform pembelajaran spreadsheet interaktif dengan simulator rumus Excel, tutor rumus cerdas Groq AI, parser SheetJS, dan tantangan latihan gamifikasi berlevel. | - | 126 | ⚡ Tier 2 |
+| 28 | **[belajar-excel-app](https://github.com/mazkev/belajar-excel-app)** | React 19, Spreadsheet Simulator, Groq AI Tutor | Platform pembelajaran spreadsheet interaktif dengan simulator rumus Excel, tutor rumus cerdas Groq AI, parser SheetJS, dan tantangan latihan gamifikasi berlevel. | [Live Demo](https://belajar-excel-app.vercel.app) | 126 | ⚡ Tier 2 |
 | 29 | **[crypto-market-cap-dashboard](https://github.com/mazkev/crypto-market-cap-dashboard)** | React 19, CoinGecko API v3, ApexCharts | Papan pemantau pasar cryptocurrency dengan integrasi CoinGecko API v3 langsung, grafik pergerakan harga ApexCharts dan Recharts multi-timeframe, dan ranking koin. | - | 88 | ⚡ Tier 2 |
 | 30 | **[react-snake-ai-pathfinding](https://github.com/mazkev/react-snake-ai-pathfinding)** | React 19, HTML5 Canvas 60 FPS, BFS Pathfinding | Game Snake klasik berbasis kanvas HTML5 60 FPS dengan algoritma bot auto-play BFS shortest-path, manajemen state Zustand, dan ulasan taktik Gemini AI coach. | - | 52 | ⚡ Tier 2 |
 | 31 | **[react-ai-component-wireframer](https://github.com/mazkev/react-ai-component-wireframer)** | React 19, Tailwind CSS v4, CodeSandbox Sandpack | Aplikasi pembuat komponen UI berbasis AI menggunakan Google Gemini dengan eksekusi langsung dalam lingkungan sandbox peramban aman CodeSandbox Sandpack. | - | 771 | ⚡ Tier 2 |
-| 32 | **[ai-code-reviewer](https://github.com/mazkev/ai-code-reviewer)** | React 19, Prism Highlighter, JSZip Unpacker | Workstation review kode otomatis menggunakan JSZip untuk membaca berkas proyek, penyorot sintaks Prism.js, dan deteksi celah keamanan menggunakan model AI. | - | 66 | ⚡ Tier 2 |
+| 32 | **[aI-code-reviewer](https://github.com/mazkev/aI-code-reviewer)** | React 19, Prism Highlighter, JSZip Unpacker | Workstation review kode otomatis menggunakan JSZip untuk membaca berkas proyek, penyorot sintaks Prism.js, dan deteksi celah keamanan menggunakan model AI. | - | 66 | ⚡ Tier 2 |
 | 33 | **[react-umrah-travel-landing](https://github.com/mazkev/react-umrah-travel-landing)** | React 19, Cost Calculator, Daily Itineraries | Portal travel haji dan umrah dengan kalkulator perkiraan biaya paket, jadwal perjalanan hari demi hari, testimoni jamaah, dan integrasi konsultasi WhatsApp langsung. | - | 3498 | ⚡ Tier 2 |
-| 34 | **[react-cloud-console-simulator](https://github.com/mazkev/react-cloud-console-simulator)** | React 19, Terminal Stream Logs, DNS Domains | Simulator konsol cloud PaaS terinspirasi Vercel/Heroku dengan streaming log terminal build, konfigurasi domain DNS kustom, dan brankas rahasia environment variables. | - | 45 | ⚡ Tier 2 |
-| 35 | **[vue-inventory-management-system](https://github.com/mazkev/vue-inventory-management-system)** | Vue.js, Tailwind CSS, ApexCharts | Platform inventaris bisnis dengan Vue.js, direktori supplier, grafik tren stok barang ApexCharts, ekspor laporan format PDF/Excel, dan riwayat audit log. | - | 409 | ⚡ Tier 2 |
+| 34 | **[react-cloud-console-simulator](https://github.com/mazkev/react-cloud-console-simulator)** | React 19, Terminal Stream Logs, DNS Domains | Simulator konsol cloud PaaS terinspirasi Vercel/Heroku dengan streaming log terminal build, konfigurasi domain DNS kustom, dan brankas rahasia environment variables. | [Live Demo](https://mazcloud.vercel.app) | 45 | ⚡ Tier 2 |
+| 35 | **[vue-inventory-management-system](https://github.com/mazkev/vue-inventory-management-system)** | Vue.js, Tailwind CSS, ApexCharts | Platform inventaris bisnis dengan Vue.js, direktori supplier, grafik tren stok barang ApexCharts, ekspor laporan format PDF/Excel, dan riwayat audit log. | [Live Demo](https://testmegagiga.vercel.app) | 409 | ⚡ Tier 2 |
 | 36 | **[medium-clone-bootstrap](https://github.com/mazkev/medium-clone-bootstrap)** | HTML5, Bootstrap 5, Bootstrap Icons | Slicing antarmuka web Medium dengan HTML5 dan Bootstrap 5, menampilkan artikel trending bernomor urut, kategori topik artikel, dan tata letak tipografi responsif. | - | 1918 | ⚡ Tier 2 |
 | 37 | **[codequest-app](https://github.com/mazkev/codequest-app)** | JavaScript, React, LeetCode-Style Sandbox | Platform latihan algoritma bergaya LeetCode dengan eksekutor kode client-side, efek suara synthesizer, dan level pengalaman XP. | - | 61 | 🧪 Tier 3 |
 | 38 | **[omnidesk](https://github.com/mazkev/omnidesk)** | JavaScript, React, Kanban Queue | Prototipe manajemen tiket bantuan pelanggan dengan antrean Kanban berprioritas, notifikasi suara, dan template pesan cepat. | - | 63 | 🧪 Tier 3 |
 | 39 | **[syntax-translator](https://github.com/mazkev/syntax-translator)** | JavaScript, React, AI Code Conversion | Konverter sintaks kode multi-bahasa menggunakan API AI untuk mengonversi potongan kode antar JavaScript, Python, Go, dan Java. | - | 52 | 🧪 Tier 3 |
 | 40 | **[vibe-coding-assistant](https://github.com/mazkev/vibe-coding-assistant)** | JavaScript, React, Prompt Engineering | Antarmuka asisten pair programming AI untuk eksperimen prompt streaming dan pembuatan prototipe kode secara cepat. | - | 56 | 🧪 Tier 3 |
 | 41 | **[AI-SaaS-Image-Generator](https://github.com/mazkev/AI-SaaS-Image-Generator)** | JavaScript, React, AI Image API | Prototipe studio pembuat gambar berbasis AI dengan preset prompt, pemilih rasio aspek gambar, dan galeri riwayat. | - | 2591 | 🧪 Tier 3 |
+| 42 | **[openeditpro](https://github.com/mazkev/openeditpro)** | React 19, TypeScript, Canvas, Web Audio | Aplikasi web video editor in-browser terinspirasi CapCut dengan multi-clip timeline trim & split, preset gaya subtitle dinamis, HTML5 Canvas, Web Audio API, dan MediaRecorder. | - | 1707 | 🌟 Tier 1 |
+| 43 | **[react-psiko-app](https://github.com/mazkev/react-psiko-app)** | React, Vite, JavaScript, SVG | Aplikasi asesmen psikotes berbasis web dengan 6 alat tes terstruktur (IST, DISC, PAPI Kostick, MSDT, BDI, Figural & Spasial SVG), skoring otomatis, rekomendasi karier, dan ekspor PDF/JSON. | - | 295 | 🌟 Tier 1 |

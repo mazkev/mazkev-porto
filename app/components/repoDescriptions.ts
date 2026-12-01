@@ -1,4 +1,24 @@
 export const repoDescriptions: Record<string, { en: string; id: string }> = {
+  'grpc': {
+    en: 'Distributed Go 1.26 microservices ecosystem with gRPC/Protobuf, Kafka KRaft, RabbitMQ, Redis, OTel, Jaeger & K8s/Helm.',
+    id: 'Ekosistem microservices Go 1.26 dengan gRPC/Protobuf, Kafka KRaft, RabbitMQ, Redis, OTel, Jaeger & K8s/Helm.'
+  },
+  'test-java': {
+    en: 'Enterprise marketplace REST API using Java 21 Virtual Threads, Spring Boot 3.3, Oracle 23ai, Redis, RabbitMQ & Zipkin.',
+    id: 'REST API marketplace enterprise dengan Java 21 Virtual Threads, Spring Boot 3.3, Oracle 23ai, Redis, RabbitMQ & Zipkin.'
+  },
+  'go-pro': {
+    en: '4-layer Clean Architecture Go 1.26 REST API with relational Kanban engine, JWT/Bcrypt, goroutine workers & table-driven tests.',
+    id: 'REST API Go 1.26 Clean Architecture 4-layer dengan engine Kanban relasional, JWT/Bcrypt, goroutines & unit test.'
+  },
+  'openeditpro': {
+    en: 'In-browser CapCut-style video editor with React 19, TypeScript, HTML5 Canvas, Web Audio API & MediaRecorder.',
+    id: 'Video editor in-browser bergaya CapCut dengan React 19, TypeScript, HTML5 Canvas, Web Audio API & MediaRecorder.'
+  },
+  'react-psiko-app': {
+    en: 'Psychometric assessment web app featuring 6 structured tests (IST, DISC, PAPI Kostick, MSDT, BDI, Figural SVG) & PDF/JSON export.',
+    id: 'Aplikasi asesmen psikotes 6 alat tes (IST, DISC, PAPI Kostick, MSDT, BDI, Figural SVG) dengan skoring & ekspor PDF/JSON.'
+  },
   'go-distributed-microservices-lab': {
     en: 'Distributed microservices architecture with binary gRPC, RabbitMQ message brokers, and Redis cache-aside.',
     id: 'Arsitektur microservices terdistribusi dengan gRPC biner, message broker RabbitMQ, dan Redis cache-aside.'
