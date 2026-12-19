@@ -68,6 +68,39 @@ Software Engineer dengan 2+ tahun pengalaman profesional di bidang **Application
 
 ---
 
+## 🏆 Certifications & Verified Credentials (36 Sertifikat Terverifikasi)
+
+> Galeri lengkap beserta verifikasi langsung: **[mazkev.vercel.app/certificates](https://mazkev.vercel.app/certificates)**
+
+### 🛡️ Backend, Systems & Problem Solving
+* **Software Engineer** — HackerRank (Des 2026) | ID: `57e503236728`
+* **Go (Intermediate)** & **Go (Basic)** — HackerRank (Des 2026) | ID: `136f3b1976ff` / `5e5b89c7dfef`
+* **Java (Basic)** — HackerRank (Des 2026) | ID: `e84c1b60744a`
+* **REST API (Intermediate)** — HackerRank (Des 2026) | ID: `69826377f002`
+* **Node.js (Intermediate)** & **Node.js (Basic)** — HackerRank (Des 2026) | ID: `f7bfddce74d6` / `b585e6056f6d`
+* **Problem Solving (Intermediate)** — HackerRank (Des 2026) | ID: `1dbf9cda9202`
+* **Python (Basic)** & **C# (Basic)** — HackerRank (Des 2026) | ID: `abd59fb1dcda` / `676367b9a2c8`
+
+### 🗄️ Database & SQL
+* **SQL (Advanced)** — HackerRank (Des 2026) | ID: `d186def48e16`
+* **SQL (Intermediate)** & **SQL (Basic)** — HackerRank (Des 2026) | ID: `8f0742bad718` / `fb65e0555bae`
+* **Belajar MySQL** — Always Ngoding (Agt 2024) | ID: `c2VydGlmaWthdC0yMjg5`
+
+### ⚛️ Frontend & Web Development
+* **Frontend Developer (React.js)** — HackerRank (Des 2026) | ID: `dbc2c5428ca2`
+* **Angular (Intermediate)** — HackerRank (Des 2026) | ID: `cd466d50d476`
+* **React.js (Basic)**, **JavaScript (Intermediate & Basic)**, **CSS (Basic)** — HackerRank (Des 2026)
+* **Belajar Membuat Aplikasi Web dengan React** & **Front-End Web untuk Pemula** — Dicoding Indonesia (Sep 2024)
+* **React Dasar (Gold)** — Skilvul (Agt 2024)
+
+### ☁️ Cloud, AI & Modern Engineering
+* **Belajar Dasar Cloud dan Gen AI di AWS** — Dicoding Indonesia (Jun 2026) | ID: `QLZ99W6R9Z5D`
+* **Spec-Driven Development dengan Kiro** — Dicoding Indonesia (Jun 2026) | ID: `N9ZO09DJYXG5`
+* **Memulai Pemrograman dengan Python** — Dicoding Indonesia (Jun 2026) | ID: `98XW078RWXM3`
+* **Belajar Dasar AI** — Dicoding Indonesia (Sep 2024) | ID: `NVP74GQ3GPR0`
+
+---
+
 ## 🌟 4 Featured Engineering Case Studies (Studi Kasus Arsitektur Unggulan)
 
 Sebelum meninjau katalog lengkap 82 repositori, berikut adalah **4 studi kasus rekayasa utama** yang merepresentasikan kedalaman arsitektur backend, fullstack, dan frontend:

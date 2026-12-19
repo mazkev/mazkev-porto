@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import {
   X, Printer, Download, Mail, Phone, MapPin, Code, Briefcase,
   GraduationCap, LayoutGrid, Globe, Github, Linkedin, Layers, Server, Cpu,
-  FileText, User, ExternalLink
+  FileText, User, ExternalLink, Award
 } from 'lucide-react';
 import Image from 'next/image';
 import { repoDescriptions } from './repoDescriptions';
@@ -1028,6 +1028,69 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                     <span className="text-[10px] print:text-[8px] font-mono font-bold text-slate-900 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-300">
                       {t.eduDate}
                     </span>
+                  </div>
+                </div>
+
+                {/* VERIFIED CERTIFICATIONS (ROLE-SPECIFIC) */}
+                <div className="space-y-1 print:space-y-0.5 print:break-inside-avoid">
+                  <div className="flex items-center justify-between border-b border-slate-800 pb-0.5">
+                    <h2 className="text-xs sm:text-sm print:text-[10px] font-extrabold uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
+                      <Award size={14} className="text-slate-900 print:w-3 print:h-3" />{' '}
+                      {lang === 'en' ? 'Certifications & Verified Credentials' : 'Sertifikasi & Kredensial Terverifikasi'}
+                    </h2>
+                    <a
+                      href="https://mazkev.vercel.app/certificates"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-[9.5px] print:text-[7.5px] font-mono font-bold text-sky-700 hover:underline uppercase"
+                    >
+                      {lang === 'en' ? 'All 36 Certs ↗' : 'Lihat 36 Sertifikat ↗'}
+                    </a>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-0.5 text-[11px] print:text-[8pt] text-slate-800 leading-tight font-medium">
+                    {(activeRole === 'backend-go'
+                      ? [
+                          { label: 'Software Engineer', issuer: 'HackerRank (Des 2026)' },
+                          { label: 'Go (Intermediate) & Go (Basic)', issuer: 'HackerRank (Des 2026)' },
+                          { label: 'SQL (Advanced) & REST API (Intermediate)', issuer: 'HackerRank (Des 2026)' },
+                          { label: 'Problem Solving (Intermediate)', issuer: 'HackerRank (Des 2026)' },
+                          { label: 'Belajar Dasar Cloud dan Gen AI di AWS', issuer: 'Dicoding (Jun 2026)' },
+                          { label: 'Spec-Driven Development dengan Kiro', issuer: 'Dicoding (Jun 2026)' },
+                        ]
+                      : activeRole === 'backend-java'
+                      ? [
+                          { label: 'Software Engineer', issuer: 'HackerRank (Des 2026)' },
+                          { label: 'Java (Basic)', issuer: 'HackerRank (Des 2026)' },
+                          { label: 'SQL (Advanced) & SQL (Intermediate)', issuer: 'HackerRank (Des 2026)' },
+                          { label: 'REST API (Intermediate)', issuer: 'HackerRank (Des 2026)' },
+                          { label: 'Problem Solving (Intermediate)', issuer: 'HackerRank (Des 2026)' },
+                          { label: 'Belajar Dasar Cloud dan Gen AI di AWS', issuer: 'Dicoding (Jun 2026)' },
+                        ]
+                      : activeRole === 'frontend'
+                      ? [
+                          { label: 'Frontend Developer (React.js)', issuer: 'HackerRank (Des 2026)' },
+                          { label: 'Angular (Intermediate) & React.js (Basic)', issuer: 'HackerRank (Des 2026)' },
+                          { label: 'JavaScript (Intermediate) & CSS (Basic)', issuer: 'HackerRank (Des 2026)' },
+                          { label: 'Belajar Membuat Aplikasi Web dengan React', issuer: 'Dicoding (Sep 2024)' },
+                          { label: 'Belajar Membuat Front-End Web untuk Pemula', issuer: 'Dicoding (Sep 2024)' },
+                          { label: 'React Dasar (Gold)', issuer: 'Skilvul (Agt 2024)' },
+                        ]
+                      : [
+                          { label: 'Software Engineer', issuer: 'HackerRank (Des 2026)' },
+                          { label: 'Go (Intermediate) & REST API (Intermediate)', issuer: 'HackerRank (Des 2026)' },
+                          { label: 'Frontend Developer (React.js)', issuer: 'HackerRank (Des 2026)' },
+                          { label: 'SQL (Advanced) & Node.js (Intermediate)', issuer: 'HackerRank (Des 2026)' },
+                          { label: 'Angular (Intermediate) & Problem Solving', issuer: 'HackerRank (Des 2026)' },
+                          { label: 'Belajar Dasar Cloud dan Gen AI di AWS', issuer: 'Dicoding (Jun 2026)' },
+                        ]
+                    ).map((cert) => (
+                      <div key={cert.label} className="truncate">
+                        <span className="font-bold text-slate-900">• {cert.label}</span>{' '}
+                        <span className="text-slate-600 font-mono text-[9.5px] print:text-[7pt]">
+                          — {cert.issuer}
+                        </span>
+                      </div>
+                    ))}
                   </div>
                 </div>
 
