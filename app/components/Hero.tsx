@@ -72,7 +72,7 @@ export default function Hero() {
             </span>
           </h1>
           <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-lg mb-6 leading-relaxed font-medium">
-            Backend & Fullstack Developer with <strong>2+ years of professional experience in Application Support at PT PLN Icon+</strong>, transitioning into Software Development. Focused on modern React/TypeScript frontends and clean, modular Go backend services.
+            Backend & Fullstack Developer with <strong>3+ years of professional experience in Application Support at PT PLN Icon+</strong>, transitioning into Software Development. Focused on modern React/TypeScript frontends and clean, modular Go backend services.
           </p>
 
           <div className="flex flex-wrap items-center gap-2 mb-8 text-xs font-mono">
@@ -86,7 +86,7 @@ export default function Hero() {
               Go (Golang)
             </span>
             <span className="px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-500/20">
-              2+ Yrs Application Support
+              3+ Yrs Application Support
             </span>
           </div>
           

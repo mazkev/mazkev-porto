@@ -13,7 +13,7 @@
 
 ## 📌 Executive Summary (Ringkasan Eksekutif)
 
-Software Engineer dengan 2+ tahun pengalaman profesional di bidang **Application Support Sistem Enterprise pada PT PLN Icon+**, menjaga pencapaian **SLA di atas 98%** serta merancang query SQL analitis (**PostgreSQL, Oracle, MySQL**) untuk validasi integritas transaksi dan Root Cause Analysis (RCA). Menggabungkan pengalaman operasional produksi dengan rekayasa perangkat lunak mandiri pada **82 repositori terkurasi** (12 di antaranya live di Vercel) menggunakan **Go, Java Spring Boot 3.3, Next.js 16, React 19, TypeScript**, dan **PostgreSQL**.
+Software Engineer dengan 3+ tahun pengalaman profesional di bidang **Application Support Sistem Enterprise pada PT PLN Icon+**, menjaga pencapaian **SLA di atas 98%** serta merancang query SQL analitis (**PostgreSQL, Oracle, MySQL**) untuk validasi integritas transaksi dan Root Cause Analysis (RCA). Menggabungkan pengalaman operasional produksi dengan rekayasa perangkat lunak mandiri pada **82 repositori terkurasi** (12 di antaranya live di Vercel) menggunakan **Go, Java Spring Boot 3.3, Next.js 16, React 19, TypeScript**, dan **PostgreSQL**.
 
 ---
 
@@ -38,7 +38,7 @@ Software Engineer dengan 2+ tahun pengalaman profesional di bidang **Application
 ## 💼 Professional Experience (Pengalaman Profesional Berdampak Nyata)
 
 ### **PT PLN Icon+** — *Application Support Engineer*
-**Periode**: 2023 – Sekarang (2+ Tahun) | **Lokasi**: Indonesia  
+**Periode**: 2023 – Sekarang (3+ Tahun) | **Lokasi**: Indonesia  
 *PT PLN Icon+ adalah anak perusahaan utilitas ketenagalistrikan terkemuka di Indonesia yang mengelola infrastruktur digital dan layanan kelistrikan nasional.*
 
 * **Penyelesaian Insiden & Kepatuhan SLA Realistis**: Menginvestigasi dan menyelesaikan insiden teknis serta anomali operasional pada sistem enterprise berskala nasional dengan konsistensi pencapaian target **SLA di atas 98%**.
@@ -499,7 +499,7 @@ Seluruh aplikasi berikut telah aktif (*HTTP 200 OK*) dan dapat diuji langsung ol
 Gunakan prompt di bawah ini saat menyalin isi dokumen ini ke AI lain (ChatGPT / Claude / DeepSeek):
 
 ### Prompt 1: Audit Tingkat Senioritas & Gap Analysis
-> *"Berdasarkan resume teknis dan portofolio 82 repositori di atas, lakukan evaluasi komprehensif terhadap tingkat senioritas teknis Kevin Eka Pratama. Analisis pengalaman 2+ tahun Application Support enterprise di PT PLN Icon+ (optimasi query SQL, pemantauan 24/7, SLA 100%), 4 Featured Engineering Case Studies (Go microservices, ACID transaction ledger, Next.js 16 live e-commerce, Canvas 60 FPS), dan kematangan 82 repositori. Berikan rekomendasi area teknis yang perlu diperdalam untuk mencapai posisi Senior Software Engineer di industri tech tier-1."*
+> *"Berdasarkan resume teknis dan portofolio 82 repositori di atas, lakukan evaluasi komprehensif terhadap tingkat senioritas teknis Kevin Eka Pratama. Analisis pengalaman 3+ tahun Application Support enterprise di PT PLN Icon+ (optimasi query SQL, pemantauan 24/7, SLA 100%), 4 Featured Engineering Case Studies (Go microservices, ACID transaction ledger, Next.js 16 live e-commerce, Canvas 60 FPS), dan kematangan 82 repositori. Berikan rekomendasi area teknis yang perlu diperdalam untuk mencapai posisi Senior Software Engineer di industri tech tier-1."*
 
 ### Prompt 2: Penilaian Kecocokan Posisi (Job Match)
 > *"Saya ingin melamar posisi [SEBUTKAN NAMA POSISI, misal: Go Backend Engineer / Fullstack Software Engineer]. Evaluasi kecocokan profil, skill matrix, pengalaman enterprise PLN Icon+, dan 4 Featured Case Studies di atas dengan kualifikasi standar posisi tersebut. Sebutkan kelebihan utama yang harus saya tekankan pada wawancara teknis."*

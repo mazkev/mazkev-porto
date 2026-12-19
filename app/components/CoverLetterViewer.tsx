@@ -208,7 +208,7 @@ export default function CoverLetterViewer({ isOpen, onClose }: CoverLetterViewer
                 </p>
 
                 <p>
-                  Saya merupakan lulusan Sarjana Ilmu Komputer / Teknologi Informasi dari Universitas AMIKOM dengan pengalaman kerja 2+ tahun di bidang pengembangan perangkat lunak dan operasional sistem. Saat ini saya bertugas di PT PLN Icon+ sebagai <em>Application Support</em>, di mana saya terbiasa menangani alur operasional aplikasi, menganalisis query SQL untuk investigasi database, serta berkoordinasi dengan tim developer untuk pelaporan dan verifikasi bug.
+                  Saya merupakan lulusan Sarjana Ilmu Komputer / Teknologi Informasi dari Universitas AMIKOM dengan pengalaman kerja 3+ tahun di bidang pengembangan perangkat lunak dan operasional sistem. Saat ini saya bertugas di PT PLN Icon+ sebagai <em>Application Support</em>, di mana saya terbiasa menangani alur operasional aplikasi, menganalisis query SQL untuk investigasi database, serta berkoordinasi dengan tim developer untuk pelaporan dan verifikasi bug.
                 </p>
 
                 <p>
