@@ -1031,15 +1031,15 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                   </div>
                 </div>
 
-                {/* VERIFIED CERTIFICATIONS (ROLE-SPECIFIC) */}
-                <div className="space-y-1 print:space-y-0.5 print:break-inside-avoid">
+                {/* VERIFIED CERTIFICATIONS (ROLE-SPECIFIC VISUAL GRID) */}
+                <div className="space-y-1.5 print:space-y-0.5 print:break-inside-avoid">
                   <div className="flex items-center justify-between border-b border-slate-800 pb-0.5">
                     <h2 className="text-xs sm:text-sm print:text-[10px] font-extrabold uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
                       <Award size={14} className="text-slate-900 print:w-3 print:h-3" />{' '}
                       {lang === 'en' ? 'Certifications & Verified Credentials' : 'Sertifikasi & Kredensial Terverifikasi'}
                     </h2>
                     <a
-                      href="https://mazkev.vercel.app/certificates"
+                      href="/certificates"
                       target="_blank"
                       rel="noreferrer"
                       className="text-[9.5px] print:text-[7.5px] font-mono font-bold text-sky-700 hover:underline uppercase"
@@ -1047,49 +1047,59 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                       {lang === 'en' ? 'All 36 Certs ↗' : 'Lihat 36 Sertifikat ↗'}
                     </a>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-0.5 text-[11px] print:text-[8pt] text-slate-800 leading-tight font-medium">
+                  <div className="grid grid-cols-2 sm:grid-cols-5 print:grid-cols-5 gap-2 print:gap-1">
                     {(activeRole === 'backend-go'
                       ? [
-                          { label: 'Software Engineer', issuer: 'HackerRank (Des 2026)' },
-                          { label: 'Go (Intermediate) & Go (Basic)', issuer: 'HackerRank (Des 2026)' },
-                          { label: 'SQL (Advanced) & REST API (Intermediate)', issuer: 'HackerRank (Des 2026)' },
-                          { label: 'Problem Solving (Intermediate)', issuer: 'HackerRank (Des 2026)' },
-                          { label: 'Belajar Dasar Cloud dan Gen AI di AWS', issuer: 'Dicoding (Jun 2026)' },
-                          { label: 'Spec-Driven Development dengan Kiro', issuer: 'Dicoding (Jun 2026)' },
+                          { label: 'Software Engineer', img: '/certificates/soft-eng.png', href: 'https://www.hackerrank.com/certificates/57e503236728' },
+                          { label: 'Go (Intermediate)', img: '/certificates/go-int.png', href: 'https://www.hackerrank.com/certificates/136f3b1976ff' },
+                          { label: 'SQL (Advanced)', img: '/certificates/sql-adv.png', href: 'https://www.hackerrank.com/certificates/d186def48e16' },
+                          { label: 'REST API (Int.)', img: '/certificates/rest-int.png', href: 'https://www.hackerrank.com/certificates/69826377f002' },
+                          { label: 'Problem Solving', img: '/certificates/prb-int.png', href: 'https://www.hackerrank.com/certificates/1dbf9cda9202' },
                         ]
                       : activeRole === 'backend-java'
                       ? [
-                          { label: 'Software Engineer', issuer: 'HackerRank (Des 2026)' },
-                          { label: 'Java (Basic)', issuer: 'HackerRank (Des 2026)' },
-                          { label: 'SQL (Advanced) & SQL (Intermediate)', issuer: 'HackerRank (Des 2026)' },
-                          { label: 'REST API (Intermediate)', issuer: 'HackerRank (Des 2026)' },
-                          { label: 'Problem Solving (Intermediate)', issuer: 'HackerRank (Des 2026)' },
-                          { label: 'Belajar Dasar Cloud dan Gen AI di AWS', issuer: 'Dicoding (Jun 2026)' },
+                          { label: 'Software Engineer', img: '/certificates/soft-eng.png', href: 'https://www.hackerrank.com/certificates/57e503236728' },
+                          { label: 'Java (Basic)', img: '/certificates/java-bsc.png', href: 'https://www.hackerrank.com/certificates/e84c1b60744a' },
+                          { label: 'SQL (Advanced)', img: '/certificates/sql-adv.png', href: 'https://www.hackerrank.com/certificates/d186def48e16' },
+                          { label: 'REST API (Int.)', img: '/certificates/rest-int.png', href: 'https://www.hackerrank.com/certificates/69826377f002' },
+                          { label: 'Problem Solving', img: '/certificates/prb-int.png', href: 'https://www.hackerrank.com/certificates/1dbf9cda9202' },
                         ]
                       : activeRole === 'frontend'
                       ? [
-                          { label: 'Frontend Developer (React.js)', issuer: 'HackerRank (Des 2026)' },
-                          { label: 'Angular (Intermediate) & React.js (Basic)', issuer: 'HackerRank (Des 2026)' },
-                          { label: 'JavaScript (Intermediate) & CSS (Basic)', issuer: 'HackerRank (Des 2026)' },
-                          { label: 'Belajar Membuat Aplikasi Web dengan React', issuer: 'Dicoding (Sep 2024)' },
-                          { label: 'Belajar Membuat Front-End Web untuk Pemula', issuer: 'Dicoding (Sep 2024)' },
-                          { label: 'React Dasar (Gold)', issuer: 'Skilvul (Agt 2024)' },
+                          { label: 'Frontend (React.js)', img: '/certificates/frt-reac.png', href: 'https://www.hackerrank.com/certificates/dbc2c5428ca2' },
+                          { label: 'Angular (Int.)', img: '/certificates/ang-int.png', href: 'https://www.hackerrank.com/certificates/cd466d50d476' },
+                          { label: 'Node.js (Int.)', img: '/certificates/node-int.png', href: 'https://www.hackerrank.com/certificates/f7bfddce74d6' },
+                          { label: 'REST API (Int.)', img: '/certificates/rest-int.png', href: 'https://www.hackerrank.com/certificates/69826377f002' },
+                          { label: 'Software Engineer', img: '/certificates/soft-eng.png', href: 'https://www.hackerrank.com/certificates/57e503236728' },
                         ]
                       : [
-                          { label: 'Software Engineer', issuer: 'HackerRank (Des 2026)' },
-                          { label: 'Go (Intermediate) & REST API (Intermediate)', issuer: 'HackerRank (Des 2026)' },
-                          { label: 'Frontend Developer (React.js)', issuer: 'HackerRank (Des 2026)' },
-                          { label: 'SQL (Advanced) & Node.js (Intermediate)', issuer: 'HackerRank (Des 2026)' },
-                          { label: 'Angular (Intermediate) & Problem Solving', issuer: 'HackerRank (Des 2026)' },
-                          { label: 'Belajar Dasar Cloud dan Gen AI di AWS', issuer: 'Dicoding (Jun 2026)' },
+                          { label: 'Software Engineer', img: '/certificates/soft-eng.png', href: 'https://www.hackerrank.com/certificates/57e503236728' },
+                          { label: 'Go (Intermediate)', img: '/certificates/go-int.png', href: 'https://www.hackerrank.com/certificates/136f3b1976ff' },
+                          { label: 'Frontend (React.js)', img: '/certificates/frt-reac.png', href: 'https://www.hackerrank.com/certificates/dbc2c5428ca2' },
+                          { label: 'SQL (Advanced)', img: '/certificates/sql-adv.png', href: 'https://www.hackerrank.com/certificates/d186def48e16' },
+                          { label: 'Node.js (Int.)', img: '/certificates/node-int.png', href: 'https://www.hackerrank.com/certificates/f7bfddce74d6' },
                         ]
                     ).map((cert) => (
-                      <div key={cert.label} className="truncate">
-                        <span className="font-bold text-slate-900">• {cert.label}</span>{' '}
-                        <span className="text-slate-600 font-mono text-[9.5px] print:text-[7pt]">
-                          — {cert.issuer}
+                      <a
+                        key={cert.label}
+                        href={cert.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group rounded-md border border-slate-300 bg-white overflow-hidden hover:border-sky-600 transition-colors flex flex-col"
+                      >
+                        <div className="relative aspect-[4/3] w-full bg-slate-50 overflow-hidden">
+                          <Image
+                            src={cert.img}
+                            alt={cert.label}
+                            width={240}
+                            height={180}
+                            className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                          />
+                        </div>
+                        <span className="px-1 py-0.5 text-[9px] print:text-[6.2pt] font-bold text-slate-800 text-center truncate border-t border-slate-200 bg-slate-50">
+                          {cert.label}
                         </span>
-                      </div>
+                      </a>
                     ))}
                   </div>
                 </div>
