@@ -116,8 +116,8 @@ export const repoDescriptions: Record<string, { en: string; id: string }> = {
     id: 'Ruang kerja Kanban produktivitas dengan multi-axis drag-and-drop, state Zustand, dan antarmuka glassmorphism.'
   },
   'baye-ecommerce-marketplace': {
-    en: 'Modern bidding & marketplace platform with live auction simulation, product comparisons, and QR invoices.',
-    id: 'Platform marketplace & lelang modern dengan simulasi live bidding, perbandingan produk, dan faktur QR.'
+    en: 'eBay-style e-commerce marketplace with watchlist, product spec comparisons, and QR invoices.',
+    id: 'Platform marketplace e-commerce gaya eBay dengan watchlist, perbandingan produk, dan faktur QR.'
   },
   'nextjs-nexus-workspace-studio': {
     en: 'Developer productivity studio combining dnd-kit Kanban boards, TanStack data tables, and 2D canvas.',
@@ -144,8 +144,8 @@ export const repoDescriptions: Record<string, { en: string; id: string }> = {
     id: 'Platform HRMS & payroll enterprise dengan absensi selfie GPS dan kalkulasi gaji otomatis.'
   },
   'java-spring-commerce-platform': {
-    en: 'Enterprise commerce and inventory platform with Vue 3 Pinia, OpenPDF invoicing, and PostgreSQL.',
-    id: 'Platform e-commerce dan pergudangan enterprise dengan Vue 3 Pinia, faktur OpenPDF, dan PostgreSQL.'
+    en: 'Enterprise commerce and inventory platform with Vue 3 Pinia, OpenPDF invoicing, and SQLite JDBC.',
+    id: 'Platform e-commerce dan pergudangan enterprise dengan Vue 3 Pinia, faktur OpenPDF, dan SQLite JDBC.'
   },
   'nextjs-football-sport-portal': {
     en: 'Real-time sports and live match portal with Tailwind CSS v4, live standings, and admin CMS.',

@@ -101,7 +101,7 @@ const CURATED_REPOS: CuratedRepo[] = [
     categoryLabel: 'Fullstack Next.js',
     language: 'TypeScript',
     langColor: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
-    desc: 'Fullstack auction marketplace with server-rendered product hydration, live bidding, and cart management.',
+    desc: 'eBay-style e-commerce marketplace with watchlist, product spec comparison, and QR invoices.',
     tech: ['Next.js 14', 'React', 'TypeScript', 'Tailwind CSS'],
     githubUrl: 'https://github.com/mazkev/baye-marketplace'
   },
@@ -354,7 +354,7 @@ export default function GithubActivity() {
               <FolderGit2 size={18} className="text-emerald-500" />
             </div>
             <div className="text-xl sm:text-2xl font-black font-geist text-slate-900 dark:text-white">
-              {loading ? '90+' : `${publicReposCount}+`}
+              {loading ? '87+' : `${publicReposCount}+`}
             </div>
             <p className="text-[10px] font-mono text-slate-400 mt-1">
               Active open source codebase
@@ -745,7 +745,7 @@ export default function GithubActivity() {
                 className="w-full py-3 px-4 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-mono font-bold flex items-center justify-center gap-2 hover:bg-black dark:hover:bg-slate-200 transition-all shadow-md cursor-pointer"
               >
                 <Github size={14} />
-                <span>Explore All 90+ Repos on GitHub</span>
+                <span>Explore All {publicReposCount}+ Repos on GitHub</span>
               </a>
             </div>
           </motion.div>

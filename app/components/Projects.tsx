@@ -149,7 +149,7 @@ export default function Projects() {
                 Work<span className="text-primary">.</span>
               </h2>
               <p className="text-slate-400 font-mono text-xs mt-2 uppercase tracking-widest flex items-center gap-2">
-                Selected Projects & Case Studies • <span className="text-primary font-bold">{projects.length} Total Repositories</span>
+                Selected Projects & Case Studies • <span className="text-primary font-bold">{projects.length} Featured Case Studies</span>
               </p>
             </div>
 

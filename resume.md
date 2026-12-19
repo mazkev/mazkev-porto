@@ -6,7 +6,7 @@
 > **Location**: Jakarta, Indonesia  
 > **Contact**: kevinekapratama@gmail.com | +62 (813) 2661-2344  
 > **Profiles**: [GitHub: github.com/mazkev](https://github.com/mazkev) | [Portfolio: mazkev.vercel.app](https://mazkev.vercel.app) | [LinkedIn: linkedin.com/in/kevin-ep](https://www.linkedin.com/in/kevin-ep)  
-> **Curated Portfolio**: 82 Verified Repositories (19 Backend • 22 Fullstack & Mobile • 41 Frontend) | 12 Live Deployments  
+> **Curated Portfolio**: 87 Verified Repositories (22 Backend • 22 Fullstack & Mobile • 43 Frontend) | 26 Live Vercel Deployments  
 > **Last Updated**: September 2026  
 
 ---
@@ -56,7 +56,7 @@ Software Engineer dengan 3+ tahun pengalaman profesional di bidang **Application
 * **Pembangunan 82 Repositori Terkurasi**: Merancang, membangun, dan mengaudit **82 repositori perangkat lunak terverifikasi** mencakup sistem backend terdistribusi (**19 repositori Go, Java Spring Boot 3.3, Bun/Hono**), platform web fullstack & mobile (**22 repositori Next.js 16, React 19, React Native Expo**), dan aplikasi web frontend (**41 repositori**).
 * **Perancangan Skema Basis Data & Pemisahan Logika Bersih**: Merancang skema database relasional ternormalisasi dengan *foreign keys* terstruktur, validasi skema input ketat di sisi server untuk pencegahan data anomali, serta pemisahan lapisan arsitektur modular (*controller, usecase service, repository*) demi kemudahan *maintenance* dan pengujian.
 * **Audit Ketat Arsitektur & Keamanan**: Melakukan verifikasi manual mendalam terhadap kode yang dihasilkan AI untuk menjamin kepatuhan standar enterprise: pencegahan *race condition* dan *double-spending* via *row-level locks* PostgreSQL, integritas transaksi atomik **ACID**, pola *Redis cache-aside*, dan *decoupled RabbitMQ message broker*.
-* **Manajemen 12 Aplikasi Live di Cloud**: Men-deploy dan memelihara **12 aplikasi produksi aktif** di cloud Vercel dengan integrasi database serverless (LibSQL, MongoDB) dan antarmuka reaktif modern.
+* **Manajemen 26 Aplikasi Live di Cloud**: Men-deploy dan memelihara **26 aplikasi live demo** di cloud Vercel dengan integrasi database serverless (LibSQL, MongoDB) dan antarmuka reaktif modern.
 
 ---
 
@@ -117,7 +117,7 @@ Sebelum meninjau katalog lengkap 82 repositori, berikut adalah **4 studi kasus r
 * **Tech Stack**: Next.js 16 (App Router), React 19, TypeScript, Prisma 7, LibSQL, Tailwind CSS
 * **Live Demo**: [https://baye-ecommerce-marketplace.vercel.app](https://baye-ecommerce-marketplace.vercel.app)
 * **Repositori GitHub**: [baye-ecommerce-marketplace](https://github.com/mazkev/baye-ecommerce-marketplace)
-* **Tantangan Rekayasa**: Menyediakan simulasi penawaran lelang (*live bidding*) yang responsif dengan *state hydration* yang mulus dan pencetakan faktur digital tanpa membebani thread utama browser.
+* **Tantangan Rekayasa**: Menyediakan marketplace e-commerce gaya eBay yang responsif dengan fitur *watchlist*, *state hydration* yang mulus, dan pencetakan faktur digital QR tanpa membebani thread utama browser.
 * **Solusi & Hasil**: Mengoptimalkan Server Components Next.js 16 untuk Initial Page Load instan, dipadukan dengan Client Components untuk interaktivitas dinamis, adapter LibSQL serverless untuk efisiensi query, generator invoice QR interaktif, dan komparasi spesifikasi multi-produk.
 
 ### 3. Digital Wallet & Balance Transfer Simulation Lab
