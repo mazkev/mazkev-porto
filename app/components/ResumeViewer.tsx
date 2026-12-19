@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import {
   X, Printer, Download, Mail, Phone, MapPin, Code, Briefcase,
   GraduationCap, LayoutGrid, Globe, Github, Linkedin, Layers, Server, Cpu,
-  User, ExternalLink, Award
+  User, ExternalLink, Award, Terminal
 } from 'lucide-react';
 import Image from 'next/image';
 
@@ -14,7 +14,7 @@ interface ResumeViewerProps {
   onClose: () => void;
 }
 
-export type ResumeRole = 'fullstack' | 'backend-go' | 'backend-java' | 'frontend';
+export type ResumeRole = 'fullstack' | 'backend-go' | 'backend-java' | 'frontend' | 'devops';
 export type CVLang = 'en' | 'id';
 
 // Role configurations for Page 1, Page 2, and Page 3
@@ -533,6 +533,110 @@ const roleData = {
         label: 'github.com/mazkev/hono-ecommerce-engine'
       }
     ]
+  },
+
+  // ==========================================
+  // 4. JUNIOR DEVOPS / SRE ROLE
+  // ==========================================
+  devops: {
+    en: {
+      roleTitle: 'Junior DevOps / SRE Engineer',
+      roleSubtitle: 'Production Support (>98% SLA) • Docker & CI/CD • Kubernetes/Helm • Observability',
+      executiveSummaryTitle: 'Executive Summary',
+      executiveSummary: 'Application Support Engineer with 3+ years of enterprise production operations experience at PT PLN Icon+ (>98% SLA compliance, on-call rotations, ELK/APM log telemetry, RCA, and runbooks), transitioning into Junior DevOps / SRE. Hands-on with Docker multi-stage builds, Docker Compose, GitHub Actions CI/CD, Kubernetes/Helm manifests, OpenTelemetry/Jaeger tracing, Prometheus/Grafana monitoring, and SQL databases.',
+      skillsLanguages: 'Linux Bash, SQL (PostgreSQL, Oracle, MySQL), Go (Golang), YAML/JSON • Familiar: Java 17/21, TypeScript',
+      skillsFrameworks: 'Docker & Docker Compose (Multi-Stage Alpine), GitHub Actions CI/CD, Kubernetes / Helm Manifests, Reverse Proxy API Gateways',
+      skillsDatabases: 'PostgreSQL, Oracle 23ai, MySQL, MongoDB, Redis (Cache & Rate Limiting), RabbitMQ, Apache Kafka KRaft',
+      skillsAi: 'Incident RCA Acceleration, Runbook Documentation, Automated Testing & Prompt Engineering (Claude, Gemini, OpenAI APIs)',
+      skillsDevOps: 'OpenTelemetry, Jaeger, OpenZipkin APM, Prometheus, Grafana, ELK/Log Telemetry, Postman, Vercel Deployments • Coursework: AWS Cloud Fundamentals (Dicoding)',
+      page2Title: 'DevOps, Containerization & Observability Directory',
+      page2Subtitle: 'Dockerized Services, CI/CD Pipelines, Kubernetes/Helm & Distributed Tracing',
+      page3Title: 'DevOps Visual Annex: 6 Infrastructure & Ops Projects',
+      page3Subtitle: 'Observability Stacks, Multi-Stage Containers & API Gateways',
+    },
+    id: {
+      roleTitle: 'Junior DevOps / SRE Engineer',
+      roleSubtitle: 'Operasional Produksi (>98% SLA) • Docker & CI/CD • Kubernetes/Helm • Observabilitas',
+      executiveSummaryTitle: 'Ringkasan Eksekutif',
+      executiveSummary: 'Application Support Engineer dengan 3+ tahun pengalaman operasional produksi enterprise di PT PLN Icon+ (kepatuhan SLA >98%, rotasi on-call, telemetri log ELK/APM, RCA, dan runbook), bertransisi ke Junior DevOps / SRE. Berpengalaman praktik dengan Docker multi-stage build, Docker Compose, CI/CD GitHub Actions, manifest Kubernetes/Helm, tracing OpenTelemetry/Jaeger, Prometheus/Grafana, serta database SQL.',
+      skillsLanguages: 'Linux Bash, SQL (PostgreSQL, Oracle, MySQL), Go (Golang), YAML/JSON • Terbiasa: Java 17/21, TypeScript',
+      skillsFrameworks: 'Docker & Docker Compose (Multi-Stage Alpine), CI/CD GitHub Actions, Manifest Kubernetes / Helm, Reverse Proxy API Gateway',
+      skillsDatabases: 'PostgreSQL, Oracle 23ai, MySQL, MongoDB, Redis (Cache & Rate Limiting), RabbitMQ, Apache Kafka KRaft',
+      skillsAi: 'Akselerasi RCA Insiden, Dokumentasi Runbook, Otomasi Pengujian & Prompt Engineering (Claude, Gemini, OpenAI APIs)',
+      skillsDevOps: 'OpenTelemetry, Jaeger, OpenZipkin APM, Prometheus, Grafana, ELK/Telemetri Log, Postman, Deployment Vercel • Sertifikat: Dasar Cloud AWS (Dicoding)',
+      page2Title: 'Direktori Proyek DevOps, Kontainerisasi & Observabilitas',
+      page2Subtitle: 'Layanan Dockerized, Pipeline CI/CD, Kubernetes/Helm & Distributed Tracing',
+      page3Title: 'Lampiran Visual DevOps: 6 Proyek Infrastruktur & Ops',
+      page3Subtitle: 'Stack Observabilitas, Kontainer Multi-Stage & API Gateway',
+    },
+    metrics: [
+      { num: '>98% SLA', labelEn: 'Enterprise Support', labelId: 'Kepatuhan SLA Produksi' },
+      { num: '3+ Years', labelEn: 'On-Call & Incident RCA', labelId: 'On-Call & RCA Insiden' },
+      { num: 'Docker / K8s', labelEn: 'Containers & Helm Labs', labelId: 'Kontainer & Lab Helm' },
+      { num: 'OTel / APM', labelEn: 'Jaeger, Zipkin & Metrics', labelId: 'Jaeger, Zipkin & Metrik' },
+    ],
+    visualCards: [
+      {
+        title: '1. Distributed Microservices & Observability Stack',
+        cat: 'K8s & OTel',
+        tech: 'Docker Compose • Kubernetes/Helm • Prometheus • Grafana • Jaeger • Kafka',
+        descEn: 'Go 1.26 microservices lab bundled with Kubernetes/Helm manifests, GitHub Actions CI, OpenTelemetry/Jaeger tracing, Prometheus/Grafana metrics, Redis, RabbitMQ & Kafka.',
+        descId: 'Lab microservices Go 1.26 lengkap dengan manifest Kubernetes/Helm, CI GitHub Actions, tracing OpenTelemetry/Jaeger, Prometheus/Grafana, Redis, RabbitMQ & Kafka.',
+        img: '/projects/goclean.png',
+        link: 'https://github.com/mazkev/grpc',
+        label: 'github.com/mazkev/grpc'
+      },
+      {
+        title: '2. Enterprise Java Backend CI/CD & Zipkin APM',
+        cat: 'CI/CD & APM',
+        tech: 'Docker Compose • GitHub Actions • OpenZipkin • Oracle 23ai • Redis 7',
+        descEn: 'Containerized Spring Boot 3.3 backend stack with automated GitHub Actions CI, Correlation ID MDC logging, OpenZipkin APM tracing, RabbitMQ & Oracle 23ai.',
+        descId: 'Stack Spring Boot 3.3 terkontainerisasi dengan CI GitHub Actions otomatis, MDC logging Correlation ID, tracing OpenZipkin APM, RabbitMQ & Oracle 23ai.',
+        img: '/projects/swagger-go.png',
+        link: 'https://github.com/mazkev/test-java',
+        label: 'github.com/mazkev/test-java'
+      },
+      {
+        title: '3. Go-Pro Multi-Stage Docker (~15MB) & CI Pipeline',
+        cat: 'Containerization',
+        tech: 'Dockerfile Multi-Stage Alpine • GitHub Actions • Table-Driven Tests',
+        descEn: 'Clean Architecture Go REST API packaged with a multi-stage Alpine Dockerfile (~15MB final image), automated GitHub Actions CI checks, and unit tests.',
+        descId: 'REST API Go Clean Architecture dikemas dengan Dockerfile multi-stage Alpine (~15MB), pengecekan CI GitHub Actions otomatis, dan unit tests.',
+        img: '/projects/trello.png',
+        link: 'https://github.com/mazkev/go-pro',
+        label: 'github.com/mazkev/go-pro'
+      },
+      {
+        title: '4. AI API Manager & Reverse Proxy Gateway',
+        cat: 'API Gateway',
+        tech: 'Reverse Proxy • Rate Limiting • Token Quotas • Latency Analytics',
+        descEn: 'Reverse proxy gateway implementing API key validation, distributed rate limiting, token quota tracking, and latency monitoring dashboard.',
+        descId: 'Gateway reverse proxy dengan validasi API key, rate limiting terdistribusi, pelacakan kuota token, dan dashboard pemantauan latensi.',
+        img: '/projects/mazcloud.png',
+        link: 'https://github.com/mazkev/AI-api-manager',
+        label: 'github.com/mazkev/AI-api-manager'
+      },
+      {
+        title: '5. Portfolio App Standalone Docker & Security Headers',
+        cat: 'Web Ops',
+        tech: 'Next.js Standalone Dockerfile • Docker Compose • Security Headers',
+        descEn: 'Containerized Next.js 16 application configured with standalone output tracing, non-root runner user, X-Frame/CSP headers, and Vercel CI deploys.',
+        descId: 'Aplikasi Next.js 16 terkontainerisasi dengan output standalone, non-root runner user, security headers, dan auto-deploy Vercel.',
+        img: '/projects/cloudconsole.jpg',
+        link: 'https://github.com/mazkev/mazkev-porto',
+        label: 'github.com/mazkev/mazkev-porto'
+      },
+      {
+        title: '6. Go Structured Logging & Graceful Shutdown API',
+        cat: 'Reliability',
+        tech: 'Uber Zap Logging • Graceful Shutdown • Redis Cache • Docker',
+        descEn: 'Go REST API demonstrating structured JSON logging (Uber Zap), graceful OS signal shutdown, Redis cache-aside, and Docker setup.',
+        descId: 'REST API Go dengan structured JSON logging (Uber Zap), graceful shutdown sinyal OS, Redis cache-aside, dan konfigurasi Docker.',
+        img: '/projects/gofinance.png',
+        link: 'https://github.com/mazkev/go-rest-api-enterprise',
+        label: 'github.com/mazkev/go-rest-api-enterprise'
+      }
+    ]
   }
 };
 
@@ -593,7 +697,7 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
   const t = commonText[lang];
 
   // Dynamic PDF download path matching role and language
-  const pdfRoleSlug = activeRole.startsWith('backend') ? 'backend' : activeRole;
+  const pdfRoleSlug = (activeRole.startsWith('backend') || activeRole === 'devops') ? 'backend' : activeRole;
   const pdfDownloadPath = pdfRoleSlug === 'fullstack'
     ? (lang === 'id' ? '/resume-id.pdf' : '/resume.pdf')
     : (lang === 'id' ? `/resume-${pdfRoleSlug}-id.pdf` : `/resume-${pdfRoleSlug}.pdf`);
@@ -603,6 +707,8 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
       ? 'Backend Engineer — Go / Golang (Independent Projects)'
       : activeRole === 'backend-java'
       ? 'Backend Engineer — Java / Spring Boot (Independent Projects)'
+      : activeRole === 'devops'
+      ? 'DevOps / Reliability Labs (Independent Projects)'
       : activeRole === 'frontend'
       ? 'Frontend & Mobile Engineer (Independent Projects)'
       : 'Software Engineer (Independent Projects)')
@@ -610,6 +716,8 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
       ? 'Backend Engineer — Go / Golang (Proyek Rekayasa Mandiri)'
       : activeRole === 'backend-java'
       ? 'Backend Engineer — Java / Spring Boot (Proyek Rekayasa Mandiri)'
+      : activeRole === 'devops'
+      ? 'Lab DevOps / Reliabilitas (Proyek Mandiri)'
       : activeRole === 'frontend'
       ? 'Frontend & Mobile Engineer (Proyek Mandiri)'
       : 'Software Engineer (Proyek Rekayasa Mandiri)');
@@ -628,6 +736,8 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
       ? 'Developed a digital wallet simulation lab exploring concurrency safety and preventing double-spending via PostgreSQL row-level locks (SELECT FOR UPDATE) and Redis caching.'
       : activeRole === 'backend-java'
       ? 'Integrated Oracle 23ai, PostgreSQL, and MongoDB persistence paired with Redis 7 distributed caching, RabbitMQ async consumers, and OpenPDF/Apache POI reporting.'
+      : activeRole === 'devops'
+      ? 'Packaged Go, Java, and Next.js services with multi-stage Alpine Dockerfiles (~15MB Go image), Docker Compose stacks, and GitHub Actions CI workflows.'
       : activeRole === 'frontend'
       ? 'Engineered interactive user interfaces featuring dual-layer 60 FPS graphics (React-Konva), video editing timelines (Canvas/Web Audio), and cross-platform mobile apps (React Native Expo, Flutter).'
       : 'Engineered responsive fullstack architectures with PostgreSQL ACID transactions, Redis cache-aside caching, and real-time WebSocket communication.',
@@ -635,6 +745,8 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
       ? 'Implemented OpenTelemetry/Jaeger distributed tracing, Prometheus/Grafana metrics, Kafka KRaft streaming, and automated table-driven unit tests.'
       : activeRole === 'backend-java'
       ? 'Implemented Token Bucket (Bucket4j) rate limiting, Correlation ID MDC logging, and OpenZipkin APM distributed tracing across microservice endpoints.'
+      : activeRole === 'devops'
+      ? 'Built local observability labs with Kubernetes/Helm manifests, OpenTelemetry/Jaeger, OpenZipkin APM, Prometheus/Grafana dashboards, and structured logging (Uber Zap).'
       : activeRole === 'frontend'
       ? 'Deployed and maintained 26 interactive web applications live on Vercel with mobile-first responsiveness and accessible UI patterns.'
       : 'Deployed and maintained 26 interactive web applications live on Vercel with serverless database connectivity, Next.js 16 Server Components, and automated CI/CD pipelines.'
@@ -652,6 +764,8 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
       ? 'Membangun simulasi dompet digital sebagai proyek mandiri untuk mempelajari penanganan konkurensi dan pencegahan double-spending via row-level locks PostgreSQL (SELECT FOR UPDATE) dan caching Redis.'
       : activeRole === 'backend-java'
       ? 'Mengintegrasikan persistensi Oracle 23ai, PostgreSQL, dan MongoDB dengan distributed cache Redis 7, antrean asinkron RabbitMQ, serta pelaporan OpenPDF/Apache POI.'
+      : activeRole === 'devops'
+      ? 'Mengemas layanan Go, Java, dan Next.js dengan Dockerfile multi-stage Alpine (image Go ~15MB), Docker Compose, serta workflow CI GitHub Actions.'
       : activeRole === 'frontend'
       ? 'Membangun antarmuka interaktif berperforma tinggi dengan kanvas grafis 60 FPS (React-Konva), video editor in-browser (Canvas/Web Audio), dan mobile cross-platform (React Native Expo, Flutter).'
       : 'Merancang arsitektur aplikasi fullstack responsif dengan transaksi atomik ACID PostgreSQL, caching performa Redis cache-aside, dan komunikasi real-time WebSocket.',
@@ -659,6 +773,8 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
       ? 'Menerapkan distributed tracing OpenTelemetry/Jaeger, metrik Prometheus/Grafana, streaming Kafka KRaft, serta table-driven unit tests.'
       : activeRole === 'backend-java'
       ? 'Menerapkan rate limiting Token Bucket (Bucket4j), Correlation ID MDC logging, serta distributed tracing OpenZipkin APM pada endpoint microservices.'
+      : activeRole === 'devops'
+      ? 'Membangun lab observabilitas dengan manifest Kubernetes/Helm, OpenTelemetry/Jaeger, OpenZipkin APM, dashboard Prometheus/Grafana, dan structured logging (Uber Zap).'
       : activeRole === 'frontend'
       ? 'Men-deploy dan mengelola 26 aplikasi web live demo di cloud Vercel dengan tampilan responsif mobile-first dan waktu muat cepat.'
       : 'Men-deploy dan mengelola 26 aplikasi web live demo di cloud Vercel dengan integrasi database serverless, Server Components Next.js 16, dan pipeline deployment otomatis.'
@@ -784,6 +900,17 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                 title="Tampilkan CV Khusus Frontend & Mobile (2 Halaman)"
               >
                 <Cpu size={13} /> Front End & Mobile
+              </button>
+              <button
+                onClick={() => setActiveRole('devops')}
+                className={`px-3 py-1 text-xs font-bold rounded-lg transition-all flex items-center gap-1 cursor-pointer ${
+                  activeRole === 'devops'
+                    ? 'bg-indigo-600 text-white shadow'
+                    : 'text-slate-700 dark:text-slate-300 hover:text-black dark:hover:text-white'
+                }`}
+                title="Tampilkan CV Khusus Junior DevOps / SRE (2 Halaman)"
+              >
+                <Terminal size={13} /> DevOps / SRE
               </button>
             </div>
 
@@ -1032,6 +1159,13 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                         { label: 'Java (Basic)', issuer: 'HackerRank (Des 2026)', img: '/certificates/java-bsc.png', href: 'https://www.hackerrank.com/certificates/e84c1b60744a' },
                         { label: 'SQL (Advanced)', issuer: 'HackerRank (Des 2026)', img: '/certificates/sql-adv.png', href: 'https://www.hackerrank.com/certificates/d186def48e16' },
                         { label: 'REST API (Intermediate)', issuer: 'HackerRank (Des 2026)', img: '/certificates/rest-int.png', href: 'https://www.hackerrank.com/certificates/69826377f002' },
+                      ]
+                    : activeRole === 'devops'
+                    ? [
+                        { label: 'Software Engineer', issuer: 'HackerRank (Des 2026)', img: '/certificates/soft-eng.png', href: 'https://www.hackerrank.com/certificates/57e503236728' },
+                        { label: 'SQL (Advanced)', issuer: 'HackerRank (Des 2026)', img: '/certificates/sql-adv.png', href: 'https://www.hackerrank.com/certificates/d186def48e16' },
+                        { label: 'REST API (Intermediate)', issuer: 'HackerRank (Des 2026)', img: '/certificates/rest-int.png', href: 'https://www.hackerrank.com/certificates/69826377f002' },
+                        { label: 'Problem Solving (Intermediate)', issuer: 'HackerRank (Des 2026)', img: '/certificates/prb-int.png', href: 'https://www.hackerrank.com/certificates/1dbf9cda9202' },
                       ]
                     : activeRole === 'frontend'
                     ? [
