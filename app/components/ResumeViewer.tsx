@@ -812,9 +812,9 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                     ? 'bg-slate-900 text-white dark:bg-white dark:text-black shadow'
                     : 'text-slate-700 dark:text-slate-300 hover:text-black dark:hover:text-white'
                 }`}
-                title="Versi Bahasa Indonesia (Tepat 3 Halaman ATS)"
+                title="Versi Bahasa Indonesia"
               >
-                🇮🇩 ID (3 Hlm)
+                🇮🇩 ID
               </button>
               <button
                 onClick={() => setLang('en')}
@@ -823,15 +823,16 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                     ? 'bg-slate-900 text-white dark:bg-white dark:text-black shadow'
                     : 'text-slate-700 dark:text-slate-300 hover:text-black dark:hover:text-white'
                 }`}
-                title="English Version (Strict 3-Page ATS)"
+                title="English Version"
               >
-                🇬🇧 EN (3 Pages)
+                🇬🇧 EN
               </button>
             </div>
 
             {/* ACTION BUTTONS */}
             <button
               onClick={handlePrint}
+              title={lang === 'id' ? 'Cetak atau Simpan sebagai PDF terbaru (sesuai tab role aktif)' : 'Print or Save as latest A4 PDF (matches active role tab)'}
               className="px-4 py-2 bg-slate-900 dark:bg-white text-white dark:text-black hover:bg-black text-xs font-bold rounded-xl flex items-center gap-2 transition-all cursor-pointer shadow-md"
             >
               <Printer size={14} /> {t.printBtn}
@@ -840,6 +841,7 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
               href={pdfDownloadPath}
               target="_blank"
               download={`resume-kevin-eka-pratama-${activeRole}${lang === 'id' ? '-id' : ''}.pdf`}
+              title={lang === 'id' ? 'Unduh file PDF arsip statis — gunakan tombol Cetak / PDF untuk versi terbaru' : 'Download archived static PDF — use Print / PDF for the latest version'}
               className="px-3.5 py-2 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-xs font-bold rounded-xl flex items-center gap-1.5 transition-all cursor-pointer border border-slate-400 dark:border-slate-700"
             >
               <Download size={14} /> {t.downloadBtn} ({activeRole.toUpperCase()})
@@ -1031,74 +1033,97 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                   </div>
                 </div>
 
-                {/* VERIFIED CERTIFICATIONS (ROLE-SPECIFIC VISUAL GRID) */}
-                <div className="space-y-1.5 print:space-y-0.5 print:break-inside-avoid">
-                  <div className="flex items-center justify-between border-b border-slate-800 pb-0.5">
-                    <h2 className="text-xs sm:text-sm print:text-[10px] font-extrabold uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
-                      <Award size={14} className="text-slate-900 print:w-3 print:h-3" />{' '}
-                      {lang === 'en' ? 'Certifications & Verified Credentials' : 'Sertifikasi & Kredensial Terverifikasi'}
-                    </h2>
-                    <a
-                      href="/certificates"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-[9.5px] print:text-[7.5px] font-mono font-bold text-sky-700 hover:underline uppercase"
-                    >
-                      {lang === 'en' ? 'All 36 Certs ↗' : 'Lihat 36 Sertifikat ↗'}
-                    </a>
-                  </div>
-                  <div className="grid grid-cols-2 gap-3 print:gap-2">
-                    {(activeRole === 'backend-go'
-                      ? [
-                          { label: 'Software Engineer', img: '/certificates/soft-eng.png', href: 'https://www.hackerrank.com/certificates/57e503236728' },
-                          { label: 'Go (Intermediate)', img: '/certificates/go-int.png', href: 'https://www.hackerrank.com/certificates/136f3b1976ff' },
-                          { label: 'SQL (Advanced)', img: '/certificates/sql-adv.png', href: 'https://www.hackerrank.com/certificates/d186def48e16' },
-                          { label: 'REST API (Intermediate)', img: '/certificates/rest-int.png', href: 'https://www.hackerrank.com/certificates/69826377f002' },
-                        ]
-                      : activeRole === 'backend-java'
-                      ? [
-                          { label: 'Software Engineer', img: '/certificates/soft-eng.png', href: 'https://www.hackerrank.com/certificates/57e503236728' },
-                          { label: 'Java (Basic)', img: '/certificates/java-bsc.png', href: 'https://www.hackerrank.com/certificates/e84c1b60744a' },
-                          { label: 'SQL (Advanced)', img: '/certificates/sql-adv.png', href: 'https://www.hackerrank.com/certificates/d186def48e16' },
-                          { label: 'REST API (Intermediate)', img: '/certificates/rest-int.png', href: 'https://www.hackerrank.com/certificates/69826377f002' },
-                        ]
-                      : activeRole === 'frontend'
-                      ? [
-                          { label: 'Frontend Developer (React.js)', img: '/certificates/frt-reac.png', href: 'https://www.hackerrank.com/certificates/dbc2c5428ca2' },
-                          { label: 'Angular (Intermediate)', img: '/certificates/ang-int.png', href: 'https://www.hackerrank.com/certificates/cd466d50d476' },
-                          { label: 'Node.js (Intermediate)', img: '/certificates/node-int.png', href: 'https://www.hackerrank.com/certificates/f7bfddce74d6' },
-                          { label: 'REST API (Intermediate)', img: '/certificates/rest-int.png', href: 'https://www.hackerrank.com/certificates/69826377f002' },
-                        ]
-                      : [
-                          { label: 'Software Engineer', img: '/certificates/soft-eng.png', href: 'https://www.hackerrank.com/certificates/57e503236728' },
-                          { label: 'Go (Intermediate)', img: '/certificates/go-int.png', href: 'https://www.hackerrank.com/certificates/136f3b1976ff' },
-                          { label: 'Frontend Developer (React.js)', img: '/certificates/frt-reac.png', href: 'https://www.hackerrank.com/certificates/dbc2c5428ca2' },
-                          { label: 'SQL (Advanced)', img: '/certificates/sql-adv.png', href: 'https://www.hackerrank.com/certificates/d186def48e16' },
-                        ]
-                    ).map((cert) => (
-                      <a
-                        key={cert.label}
-                        href={cert.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="group rounded-lg border border-slate-300 bg-white overflow-hidden hover:border-sky-600 transition-colors flex flex-col"
-                      >
-                        <div className="relative aspect-[4/3] w-full bg-slate-50 overflow-hidden">
-                          <Image
-                            src={cert.img}
-                            alt={cert.label}
-                            width={480}
-                            height={360}
-                            className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300"
-                          />
-                        </div>
-                        <span className="px-2 py-1 text-[11px] print:text-[7.5pt] font-bold text-slate-800 text-center truncate border-t border-slate-200 bg-slate-50">
-                          {cert.label}
-                        </span>
-                      </a>
-                    ))}
-                  </div>
-                </div>
+                {/* VERIFIED CERTIFICATIONS (2x2 VISUAL ON SCREEN, COMPACT ATS LIST ON PRINT) */}
+                {(() => {
+                  const roleCerts = activeRole === 'backend-go'
+                    ? [
+                        { label: 'Software Engineer', issuer: 'HackerRank (Des 2026)', img: '/certificates/soft-eng.png', href: 'https://www.hackerrank.com/certificates/57e503236728' },
+                        { label: 'Go (Intermediate)', issuer: 'HackerRank (Des 2026)', img: '/certificates/go-int.png', href: 'https://www.hackerrank.com/certificates/136f3b1976ff' },
+                        { label: 'SQL (Advanced)', issuer: 'HackerRank (Des 2026)', img: '/certificates/sql-adv.png', href: 'https://www.hackerrank.com/certificates/d186def48e16' },
+                        { label: 'REST API (Intermediate)', issuer: 'HackerRank (Des 2026)', img: '/certificates/rest-int.png', href: 'https://www.hackerrank.com/certificates/69826377f002' },
+                      ]
+                    : activeRole === 'backend-java'
+                    ? [
+                        { label: 'Software Engineer', issuer: 'HackerRank (Des 2026)', img: '/certificates/soft-eng.png', href: 'https://www.hackerrank.com/certificates/57e503236728' },
+                        { label: 'Java (Basic)', issuer: 'HackerRank (Des 2026)', img: '/certificates/java-bsc.png', href: 'https://www.hackerrank.com/certificates/e84c1b60744a' },
+                        { label: 'SQL (Advanced)', issuer: 'HackerRank (Des 2026)', img: '/certificates/sql-adv.png', href: 'https://www.hackerrank.com/certificates/d186def48e16' },
+                        { label: 'REST API (Intermediate)', issuer: 'HackerRank (Des 2026)', img: '/certificates/rest-int.png', href: 'https://www.hackerrank.com/certificates/69826377f002' },
+                      ]
+                    : activeRole === 'frontend'
+                    ? [
+                        { label: 'Frontend Developer (React.js)', issuer: 'HackerRank (Des 2026)', img: '/certificates/frt-reac.png', href: 'https://www.hackerrank.com/certificates/dbc2c5428ca2' },
+                        { label: 'Angular (Intermediate)', issuer: 'HackerRank (Des 2026)', img: '/certificates/ang-int.png', href: 'https://www.hackerrank.com/certificates/cd466d50d476' },
+                        { label: 'Node.js (Intermediate)', issuer: 'HackerRank (Des 2026)', img: '/certificates/node-int.png', href: 'https://www.hackerrank.com/certificates/f7bfddce74d6' },
+                        { label: 'REST API (Intermediate)', issuer: 'HackerRank (Des 2026)', img: '/certificates/rest-int.png', href: 'https://www.hackerrank.com/certificates/69826377f002' },
+                      ]
+                    : [
+                        { label: 'Software Engineer', issuer: 'HackerRank (Des 2026)', img: '/certificates/soft-eng.png', href: 'https://www.hackerrank.com/certificates/57e503236728' },
+                        { label: 'Go (Intermediate)', issuer: 'HackerRank (Des 2026)', img: '/certificates/go-int.png', href: 'https://www.hackerrank.com/certificates/136f3b1976ff' },
+                        { label: 'Frontend Developer (React.js)', issuer: 'HackerRank (Des 2026)', img: '/certificates/frt-reac.png', href: 'https://www.hackerrank.com/certificates/dbc2c5428ca2' },
+                        { label: 'SQL (Advanced)', issuer: 'HackerRank (Des 2026)', img: '/certificates/sql-adv.png', href: 'https://www.hackerrank.com/certificates/d186def48e16' },
+                      ];
+
+                  return (
+                    <div className="space-y-1.5 print:space-y-0.5 print:break-inside-avoid">
+                      <div className="flex items-center justify-between border-b border-slate-800 pb-0.5">
+                        <h2 className="text-xs sm:text-sm print:text-[10px] font-extrabold uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
+                          <Award size={14} className="text-slate-900 print:w-3 print:h-3" />{' '}
+                          {lang === 'en' ? 'Certifications & Verified Credentials' : 'Sertifikasi & Kredensial Terverifikasi'}
+                        </h2>
+                        <a
+                          href="https://mazkev.vercel.app/certificates"
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-[9.5px] print:text-[7.5px] font-mono font-bold text-sky-700 hover:underline uppercase"
+                        >
+                          {lang === 'en' ? 'All 36 Certs ↗' : 'Lihat 36 Sertifikat ↗'}
+                        </a>
+                      </div>
+
+                      {/* Screen: Crisp 2x2 Visual Certificate Grid */}
+                      <div className="grid grid-cols-2 gap-3 print:hidden">
+                        {roleCerts.map((cert) => (
+                          <a
+                            key={cert.label}
+                            href={cert.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="group rounded-lg border border-slate-300 bg-white overflow-hidden hover:border-sky-600 transition-colors flex flex-col"
+                          >
+                            <div className="relative aspect-[4/3] w-full bg-slate-50 overflow-hidden">
+                              <Image
+                                src={cert.img}
+                                alt={cert.label}
+                                width={480}
+                                height={360}
+                                className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300"
+                              />
+                            </div>
+                            <span className="px-2 py-1 text-[11px] font-bold text-slate-800 text-center truncate border-t border-slate-200 bg-slate-50">
+                              {cert.label}
+                            </span>
+                          </a>
+                        ))}
+                      </div>
+
+                      {/* Print / A4 PDF: Compact ATS-Friendly 2-Column Text List (Zero Overflow) */}
+                      <div className="hidden print:grid print:grid-cols-2 gap-x-4 gap-y-0.5 text-[7.8pt] text-slate-800 leading-tight font-medium">
+                        {roleCerts.map((cert) => (
+                          <a
+                            key={`print-${cert.label}`}
+                            href={cert.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="truncate hover:underline"
+                          >
+                            <span className="font-bold text-slate-900">• {cert.label}</span>{' '}
+                            <span className="text-slate-600 font-mono text-[6.8pt]">— {cert.issuer}</span>
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })()}
 
                 {/* PILLAR 1 FOR FULLSTACK */}
                 {activeRole === 'fullstack' && (
