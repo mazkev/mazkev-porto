@@ -922,7 +922,7 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                       <User size={14} className="text-slate-900 print:w-3 print:h-3" /> {currentRole.executiveSummaryTitle}
                     </h2>
                     <span className="text-[10px] print:text-[7.5px] font-mono font-bold text-slate-500 uppercase">
-                      {lang === 'en' ? `Target: ${activeRole.toUpperCase()} (Page 1 of 3)` : `Target: ${activeRole.toUpperCase()} (Halaman 1 dari 3)`}
+                      {lang === 'en' ? `Target: ${activeRole.toUpperCase()} (Page 1 of ${activeRole === 'fullstack' ? '2' : '3'})` : `Target: ${activeRole.toUpperCase()} (Halaman 1 dari ${activeRole === 'fullstack' ? '2' : '3'})`}
                     </span>
                   </div>
                   <p className="text-slate-800 text-xs sm:text-sm print:text-[9.5px] leading-relaxed print:leading-normal font-medium text-justify">

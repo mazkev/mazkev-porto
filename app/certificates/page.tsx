@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -41,71 +41,6 @@ function isPdfPath(path?: string): boolean {
 
 function isEmbeddableUrl(url?: string): boolean {
   return Boolean(url && url.includes('hackerrank.com/certificates/iframe/'));
-}
-
-function LazyCertificateIframe({
-  url,
-  title,
-  fallback,
-}: {
-  url: string;
-  title: string;
-  fallback: React.ReactNode;
-}) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [shouldLoad, setShouldLoad] = useState(false);
-  const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el || shouldLoad) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setShouldLoad(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '250px' }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [shouldLoad]);
-
-  return (
-    <div ref={containerRef} className="relative w-full h-full overflow-hidden">
-      {/* Cached fallback card visible until iframe finishes loading */}
-      <div
-        className={cn(
-          'absolute inset-0 transition-opacity duration-500',
-          loaded ? 'opacity-0 pointer-events-none' : 'opacity-100'
-        )}
-      >
-        {fallback}
-      </div>
-
-      {shouldLoad && (
-        <iframe
-          src={url}
-          title={title}
-          loading="lazy"
-          sandbox="allow-scripts allow-same-origin"
-          onLoad={() => setLoaded(true)}
-          className={cn(
-            'absolute top-0 left-0 border-0 bg-white pointer-events-none origin-top-left transition-opacity duration-500',
-            loaded ? 'opacity-100' : 'opacity-0'
-          )}
-          style={{
-            width: '250%',
-            height: '250%',
-            transform: 'scale(0.4)',
-          }}
-        />
-      )}
-    </div>
-  );
 }
 
 function getIssuerTheme(issuer: string): {
@@ -424,12 +359,6 @@ export default function CertificatesPage() {
                             width={600}
                             height={360}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                          />
-                        ) : isEmbed && cert.credentialUrl ? (
-                          <LazyCertificateIframe
-                            url={cert.credentialUrl}
-                            title={cert.title}
-                            fallback={fallbackCard}
                           />
                         ) : (
                           fallbackCard
