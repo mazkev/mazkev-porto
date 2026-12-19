@@ -1080,17 +1080,25 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                         </a>
                       </div>
 
-                      {/* Screen: Crisp 2x2 Visual Certificate Grid */}
-                      <div className="grid grid-cols-2 gap-3 print:hidden">
+                      {/* Screen & Print: Crisp Certificate Image Grid (2x2 for Go/Java/Frontend, compact 4-col on Fullstack print) */}
+                      <div
+                        className={`grid grid-cols-2 gap-3 print:gap-1.5 ${
+                          activeRole === 'fullstack' ? 'print:grid-cols-4' : 'print:grid-cols-2'
+                        }`}
+                      >
                         {roleCerts.map((cert) => (
                           <a
                             key={cert.label}
                             href={cert.href}
                             target="_blank"
                             rel="noreferrer"
-                            className="group rounded-lg border border-slate-300 bg-white overflow-hidden hover:border-sky-600 transition-colors flex flex-col"
+                            className="group rounded-lg border border-slate-300 bg-white overflow-hidden hover:border-sky-600 transition-colors flex flex-col print:break-inside-avoid"
                           >
-                            <div className="relative aspect-[4/3] w-full bg-slate-50 overflow-hidden">
+                            <div
+                              className={`relative aspect-[4/3] w-full bg-slate-50 overflow-hidden ${
+                                activeRole === 'fullstack' ? 'print:h-[64px] print:aspect-auto' : 'print:h-[108px] print:aspect-auto'
+                              }`}
+                            >
                               <Image
                                 src={cert.img}
                                 alt={cert.label}
@@ -1099,25 +1107,9 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                                 className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300"
                               />
                             </div>
-                            <span className="px-2 py-1 text-[11px] font-bold text-slate-800 text-center truncate border-t border-slate-200 bg-slate-50">
+                            <span className="px-2 py-1 print:px-1 print:py-0.5 text-[11px] print:text-[6.8pt] font-bold text-slate-800 text-center truncate border-t border-slate-200 bg-slate-50">
                               {cert.label}
                             </span>
-                          </a>
-                        ))}
-                      </div>
-
-                      {/* Print / A4 PDF: Compact ATS-Friendly 2-Column Text List (Zero Overflow) */}
-                      <div className="hidden print:grid print:grid-cols-2 gap-x-4 gap-y-0.5 text-[7.8pt] text-slate-800 leading-tight font-medium">
-                        {roleCerts.map((cert) => (
-                          <a
-                            key={`print-${cert.label}`}
-                            href={cert.href}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="truncate hover:underline"
-                          >
-                            <span className="font-bold text-slate-900">• {cert.label}</span>{' '}
-                            <span className="text-slate-600 font-mono text-[6.8pt]">— {cert.issuer}</span>
                           </a>
                         ))}
                       </div>
