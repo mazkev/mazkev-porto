@@ -1047,37 +1047,33 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                       {lang === 'en' ? 'All 36 Certs ↗' : 'Lihat 36 Sertifikat ↗'}
                     </a>
                   </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-5 print:grid-cols-5 gap-2 print:gap-1">
+                  <div className="grid grid-cols-2 gap-3 print:gap-2">
                     {(activeRole === 'backend-go'
                       ? [
                           { label: 'Software Engineer', img: '/certificates/soft-eng.png', href: 'https://www.hackerrank.com/certificates/57e503236728' },
                           { label: 'Go (Intermediate)', img: '/certificates/go-int.png', href: 'https://www.hackerrank.com/certificates/136f3b1976ff' },
                           { label: 'SQL (Advanced)', img: '/certificates/sql-adv.png', href: 'https://www.hackerrank.com/certificates/d186def48e16' },
-                          { label: 'REST API (Int.)', img: '/certificates/rest-int.png', href: 'https://www.hackerrank.com/certificates/69826377f002' },
-                          { label: 'Problem Solving', img: '/certificates/prb-int.png', href: 'https://www.hackerrank.com/certificates/1dbf9cda9202' },
+                          { label: 'REST API (Intermediate)', img: '/certificates/rest-int.png', href: 'https://www.hackerrank.com/certificates/69826377f002' },
                         ]
                       : activeRole === 'backend-java'
                       ? [
                           { label: 'Software Engineer', img: '/certificates/soft-eng.png', href: 'https://www.hackerrank.com/certificates/57e503236728' },
                           { label: 'Java (Basic)', img: '/certificates/java-bsc.png', href: 'https://www.hackerrank.com/certificates/e84c1b60744a' },
                           { label: 'SQL (Advanced)', img: '/certificates/sql-adv.png', href: 'https://www.hackerrank.com/certificates/d186def48e16' },
-                          { label: 'REST API (Int.)', img: '/certificates/rest-int.png', href: 'https://www.hackerrank.com/certificates/69826377f002' },
-                          { label: 'Problem Solving', img: '/certificates/prb-int.png', href: 'https://www.hackerrank.com/certificates/1dbf9cda9202' },
+                          { label: 'REST API (Intermediate)', img: '/certificates/rest-int.png', href: 'https://www.hackerrank.com/certificates/69826377f002' },
                         ]
                       : activeRole === 'frontend'
                       ? [
-                          { label: 'Frontend (React.js)', img: '/certificates/frt-reac.png', href: 'https://www.hackerrank.com/certificates/dbc2c5428ca2' },
-                          { label: 'Angular (Int.)', img: '/certificates/ang-int.png', href: 'https://www.hackerrank.com/certificates/cd466d50d476' },
-                          { label: 'Node.js (Int.)', img: '/certificates/node-int.png', href: 'https://www.hackerrank.com/certificates/f7bfddce74d6' },
-                          { label: 'REST API (Int.)', img: '/certificates/rest-int.png', href: 'https://www.hackerrank.com/certificates/69826377f002' },
-                          { label: 'Software Engineer', img: '/certificates/soft-eng.png', href: 'https://www.hackerrank.com/certificates/57e503236728' },
+                          { label: 'Frontend Developer (React.js)', img: '/certificates/frt-reac.png', href: 'https://www.hackerrank.com/certificates/dbc2c5428ca2' },
+                          { label: 'Angular (Intermediate)', img: '/certificates/ang-int.png', href: 'https://www.hackerrank.com/certificates/cd466d50d476' },
+                          { label: 'Node.js (Intermediate)', img: '/certificates/node-int.png', href: 'https://www.hackerrank.com/certificates/f7bfddce74d6' },
+                          { label: 'REST API (Intermediate)', img: '/certificates/rest-int.png', href: 'https://www.hackerrank.com/certificates/69826377f002' },
                         ]
                       : [
                           { label: 'Software Engineer', img: '/certificates/soft-eng.png', href: 'https://www.hackerrank.com/certificates/57e503236728' },
                           { label: 'Go (Intermediate)', img: '/certificates/go-int.png', href: 'https://www.hackerrank.com/certificates/136f3b1976ff' },
-                          { label: 'Frontend (React.js)', img: '/certificates/frt-reac.png', href: 'https://www.hackerrank.com/certificates/dbc2c5428ca2' },
+                          { label: 'Frontend Developer (React.js)', img: '/certificates/frt-reac.png', href: 'https://www.hackerrank.com/certificates/dbc2c5428ca2' },
                           { label: 'SQL (Advanced)', img: '/certificates/sql-adv.png', href: 'https://www.hackerrank.com/certificates/d186def48e16' },
-                          { label: 'Node.js (Int.)', img: '/certificates/node-int.png', href: 'https://www.hackerrank.com/certificates/f7bfddce74d6' },
                         ]
                     ).map((cert) => (
                       <a
@@ -1085,18 +1081,18 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                         href={cert.href}
                         target="_blank"
                         rel="noreferrer"
-                        className="group rounded-md border border-slate-300 bg-white overflow-hidden hover:border-sky-600 transition-colors flex flex-col"
+                        className="group rounded-lg border border-slate-300 bg-white overflow-hidden hover:border-sky-600 transition-colors flex flex-col"
                       >
                         <div className="relative aspect-[4/3] w-full bg-slate-50 overflow-hidden">
                           <Image
                             src={cert.img}
                             alt={cert.label}
-                            width={240}
-                            height={180}
-                            className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                            width={480}
+                            height={360}
+                            className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300"
                           />
                         </div>
-                        <span className="px-1 py-0.5 text-[9px] print:text-[6.2pt] font-bold text-slate-800 text-center truncate border-t border-slate-200 bg-slate-50">
+                        <span className="px-2 py-1 text-[11px] print:text-[7.5pt] font-bold text-slate-800 text-center truncate border-t border-slate-200 bg-slate-50">
                           {cert.label}
                         </span>
                       </a>
