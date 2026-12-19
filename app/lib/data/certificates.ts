@@ -33,6 +33,7 @@ export const certificates: Certificate[] = [
     issuedDate: 'Des 2026',
     credentialId: '57e503236728',
     credentialUrl: 'https://www.hackerrank.com/certificates/iframe/57e503236728',
+    image: '/certificates/soft-eng.png',
     skills: ['Problem Solving', 'SQL', 'REST API'],
   },
   {
@@ -53,6 +54,7 @@ export const certificates: Certificate[] = [
     issuedDate: 'Des 2026',
     credentialId: '1dbf9cda9202',
     credentialUrl: 'https://www.hackerrank.com/certificates/iframe/1dbf9cda9202',
+    image: '/certificates/prb-int.png',
     skills: ['Algorithms', 'Data Structures'],
   },
   {
@@ -63,6 +65,7 @@ export const certificates: Certificate[] = [
     issuedDate: 'Des 2026',
     credentialId: '136f3b1976ff',
     credentialUrl: 'https://www.hackerrank.com/certificates/iframe/136f3b1976ff',
+    image: '/certificates/go-int.png',
     skills: ['Go', 'Concurrency', 'Backend'],
   },
   {
@@ -83,6 +86,7 @@ export const certificates: Certificate[] = [
     issuedDate: 'Des 2026',
     credentialId: 'e84c1b60744a',
     credentialUrl: 'https://www.hackerrank.com/certificates/iframe/e84c1b60744a',
+    image: '/certificates/java-bsc.png',
     skills: ['Java', 'OOP'],
   },
   {
@@ -93,6 +97,7 @@ export const certificates: Certificate[] = [
     issuedDate: 'Des 2026',
     credentialId: '69826377f002',
     credentialUrl: 'https://www.hackerrank.com/certificates/iframe/69826377f002',
+    image: '/certificates/rest-int.png',
     skills: ['REST API', 'HTTP', 'JSON'],
   },
   {
@@ -103,6 +108,7 @@ export const certificates: Certificate[] = [
     issuedDate: 'Des 2026',
     credentialId: 'f7bfddce74d6',
     credentialUrl: 'https://www.hackerrank.com/certificates/iframe/f7bfddce74d6',
+    image: '/certificates/node-int.png',
     skills: ['Node.js', 'JavaScript', 'Backend'],
   },
   {
@@ -143,6 +149,7 @@ export const certificates: Certificate[] = [
     issuedDate: 'Des 2026',
     credentialId: 'd186def48e16',
     credentialUrl: 'https://www.hackerrank.com/certificates/iframe/d186def48e16',
+    image: '/certificates/sql-adv.png',
     skills: ['SQL', 'Query Optimization', 'Database'],
   },
   {
@@ -173,6 +180,7 @@ export const certificates: Certificate[] = [
     issuedDate: 'Des 2026',
     credentialId: 'dbc2c5428ca2',
     credentialUrl: 'https://www.hackerrank.com/certificates/iframe/dbc2c5428ca2',
+    image: '/certificates/frt-reac.png',
     skills: ['React.js', 'JavaScript', 'CSS'],
   },
   {
@@ -193,6 +201,7 @@ export const certificates: Certificate[] = [
     issuedDate: 'Des 2026',
     credentialId: 'cd466d50d476',
     credentialUrl: 'https://www.hackerrank.com/certificates/iframe/cd466d50d476',
+    image: '/certificates/ang-int.png',
     skills: ['Angular', 'TypeScript'],
   },
   {
@@ -238,6 +247,7 @@ export const certificates: Certificate[] = [
     expiryDate: 'Jun 2029',
     credentialId: 'QLZ99W6R9Z5D',
     credentialUrl: 'https://www.dicoding.com/certificates/QLZ99W6R9Z5D',
+    image: '/certificates/sertifikat_cloud-genai.pdf',
     skills: ['AWS', 'Cloud Computing', 'Gen AI'],
   },
   {

@@ -121,6 +121,10 @@ export default function CertificatesPage() {
     return certificates.filter((c) => Boolean(c.credentialUrl)).length;
   }, []);
 
+  const galleryCertificates = useMemo(() => {
+    return certificates.filter((c) => Boolean(c.image && !isPdfPath(c.image)));
+  }, []);
+
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       {/* Top Bar */}
@@ -189,6 +193,60 @@ export default function CertificatesPage() {
             </div>
           ))}
         </div>
+
+        {/* Featured Visual Certificate Gallery Grid */}
+        {galleryCertificates.length > 0 && (
+          <section className="mb-14">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+              <div>
+                <h2 className="text-xl sm:text-2xl font-black font-geist text-slate-900 dark:text-white tracking-tight">
+                  Featured Certificate <span className="text-primary">Gallery.</span>
+                </h2>
+                <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
+                  Click any certificate image to view full resolution
+                </p>
+              </div>
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 w-fit">
+                {galleryCertificates.length} Highlighted Visuals
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {galleryCertificates.map((cert, idx) => (
+                <motion.button
+                  key={`gallery-${cert.id}`}
+                  type="button"
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: idx * 0.03 }}
+                  onClick={() => setPreviewCert(cert)}
+                  className="group relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 hover:border-primary/60 bg-white dark:bg-slate-900 shadow-md hover:shadow-xl transition-all text-left cursor-pointer"
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100 dark:bg-slate-950">
+                    <Image
+                      src={cert.image!}
+                      alt={cert.title}
+                      width={720}
+                      height={540}
+                      className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300"
+                    />
+                  </div>
+                  <div className="px-3.5 py-2.5 border-t border-slate-200/70 dark:border-slate-800/70 flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold font-geist text-slate-900 dark:text-white truncate">
+                        {cert.title}
+                      </p>
+                      <p className="text-[10px] font-mono text-slate-500 dark:text-slate-400 truncate">
+                        {cert.issuer} • {cert.issuedDate}
+                      </p>
+                    </div>
+                    <Eye size={14} className="text-primary flex-shrink-0 opacity-70 group-hover:opacity-100 transition-opacity" />
+                  </div>
+                </motion.button>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Filter & Search Bar */}
         <div className="flex flex-col gap-4 mb-10">
