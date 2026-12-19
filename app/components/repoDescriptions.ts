@@ -150,5 +150,13 @@ export const repoDescriptions: Record<string, { en: string; id: string }> = {
   'nextjs-football-sport-portal': {
     en: 'Real-time sports and live match portal with Tailwind CSS v4, live standings, and admin CMS.',
     id: 'Portal skor langsung & olahraga real-time dengan Tailwind CSS v4, klasemen liga, dan admin CMS.'
+  },
+  'go-react-c2c-marketplace': {
+    en: 'Fullstack C2C escrow marketplace pairing a Go Clean Architecture REST API with PostgreSQL and React 19.',
+    id: 'Platform e-commerce C2C dengan REST API Go Clean Architecture, PostgreSQL, sistem rekening bersama, dan React 19.'
+  },
+  'go-clean-marketplace-fullstack': {
+    en: 'Multi-vendor marketplace pairing a Go 1.25 Gin Clean Architecture backend with MongoDB and React 19.',
+    id: 'Marketplace multi-vendor memadukan backend Go 1.25 Gin Clean Architecture, MongoDB NoSQL, dan React 19.'
   }
 };

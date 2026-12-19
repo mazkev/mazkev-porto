@@ -15,86 +15,96 @@ interface ResumeViewerProps {
   onClose: () => void;
 }
 
-export type ResumeRole = 'fullstack' | 'frontend' | 'backend';
+export type ResumeRole = 'fullstack' | 'backend-go' | 'backend-java' | 'frontend';
 export type CVLang = 'en' | 'id';
 
 // Role configurations for Page 1, Page 2, and Page 3
 const roleData = {
   // ==========================================
-  // 1. BACKEND & CLOUD SYSTEMS ROLE
+  // 1A. BACKEND ENGINEER (GO / GOLANG)
   // ==========================================
-  backend: {
+  'backend-go': {
     en: {
-      roleTitle: 'Backend & Cloud Systems Engineer',
-      roleSubtitle: 'Distributed Microservices • High-Concurrency Go & Java Spring Boot • ACID Ledgers',
+      roleTitle: 'Backend Engineer (Go / Golang)',
+      roleSubtitle: 'Distributed Go Microservices • gRPC & Kafka • Clean Architecture • ACID PostgreSQL',
       executiveSummaryTitle: 'Executive Summary',
-      executiveSummary: 'Backend & Cloud Systems Engineer with 2+ years of enterprise Application Support experience at PT PLN Icon+, maintaining >98% SLA compliance and authoring analytical SQL (PostgreSQL, Oracle, MySQL) for production reconciliation. Specializing in Go (Golang), Java Spring Boot 3.3, and Bun/Hono microservices built with Clean Architecture (DDD), ACID row-level locks, Redis caching, RabbitMQ, gRPC, and Docker across 20+ open-source repositories.',
-      skillsLanguages: 'Go (Golang 1.25/1.26), SQL (PostgreSQL, Oracle, MySQL), TypeScript, JavaScript (Node.js/Bun), Bash • Familiar: Java 17, Python 3',
-      skillsFrameworks: 'Go Clean Architecture (DDD), Gin, Echo, Fiber, gRPC (Protobuf), RESTful APIs, Express.js, Bun + Hono • Familiar: Java Spring Boot 3.3, FastAPI',
-      skillsDatabases: 'PostgreSQL (ACID Transactions, Row-Level Locks, Connection Pooling, GORM/Prisma), Redis (Cache-Aside, Distributed Rate Limiting), RabbitMQ, MySQL, MongoDB',
-      skillsAi: 'AI-Assisted System Architecture (Claude, Gemini, OpenAI APIs), Prompt Engineering, Agentic Coding Workflows, Automated API Unit Testing & Incident RCA',
-      skillsDevOps: 'Docker, Docker Compose, Linux Bash, Postman, Swagger / OpenAPI 3.0, Git & GitHub, CI/CD GitHub Actions',
-      page2Title: 'Backend & Cloud Systems Project Directory',
-      page2Subtitle: 'High-Performance Microservices, Distributed Systems & Database Engines',
-      page3Title: 'Backend Visual Annex: 12 Microservices & API Architectures',
-      page3Subtitle: 'Interactive API Contracts, Microservices Topologies & Schema Proofs',
+      executiveSummary: 'Backend Engineer (Go / Golang) with 2+ years of enterprise Application Support experience at PT PLN Icon+, maintaining >98% SLA compliance and authoring analytical SQL (PostgreSQL, Oracle, MySQL) for production reconciliation. Specializing in Go 1.25/1.26 microservices (Gin, Echo, gRPC/Protobuf) built with Clean Architecture (DDD), PostgreSQL ACID row-level locks, Redis caching, RabbitMQ, Kafka KRaft, OpenTelemetry, and Docker.',
+      skillsLanguages: 'Go (Golang 1.25/1.26), SQL (PostgreSQL, Oracle, MySQL), Bash • Familiar: TypeScript, Java 17',
+      skillsFrameworks: 'Go Clean Architecture (DDD), Gin, Echo, Fiber, gRPC (Protobuf v3), gRPC-Gateway, GORM, RESTful APIs • Familiar: Bun + Hono',
+      skillsDatabases: 'PostgreSQL (ACID Transactions, Row-Level Locks, Connection Pooling), Redis (Cache-Aside, Rate Limiting), RabbitMQ, Apache Kafka KRaft, MongoDB, SQLite',
+      skillsAi: 'AI-Assisted System Architecture (Claude, Gemini, OpenAI APIs), Prompt Engineering, Table-Driven Unit Testing & Incident RCA',
+      skillsDevOps: 'Docker, Docker Compose, Kubernetes / Helm, OpenTelemetry, Jaeger, Prometheus, Grafana, Swagger / OpenAPI, GitHub Actions CI/CD',
+      page2Title: 'Go Backend & Distributed Systems Directory',
+      page2Subtitle: 'Clean Architecture APIs, gRPC Microservices & Transactional Engines',
+      page3Title: 'Go Backend Visual Annex: 8 Microservices & API Architectures',
+      page3Subtitle: 'Interactive API Contracts, Distributed Topologies & Schema Proofs',
     },
     id: {
-      roleTitle: 'Backend & Cloud Systems Engineer',
-      roleSubtitle: 'Sistem Terdistribusi • Microservices Go & Java Spring Boot • Transaksi ACID',
+      roleTitle: 'Backend Engineer (Go / Golang)',
+      roleSubtitle: 'Microservices Go Terdistribusi • gRPC & Kafka • Clean Architecture • ACID PostgreSQL',
       executiveSummaryTitle: 'Ringkasan Eksekutif',
-      executiveSummary: 'Backend & Cloud Systems Engineer dengan 2+ tahun pengalaman Application Support Enterprise di PT PLN Icon+, menjaga kepatuhan SLA >98% serta menulis query SQL analitis (PostgreSQL, Oracle, MySQL) untuk rekonsiliasi data produksi. Berfokus pada layanan mikro Go (Golang), Java Spring Boot 3.3, dan Bun/Hono berbasis Clean Architecture (DDD), transaksi ACID, Redis, RabbitMQ, gRPC, dan Docker di 20+ repositori.',
-      skillsLanguages: 'Go (Golang 1.25/1.26), SQL (PostgreSQL, Oracle, MySQL), TypeScript, JavaScript (Node.js/Bun), Bash • Terbiasa: Java 17, Python 3',
-      skillsFrameworks: 'Go Clean Architecture (DDD), Gin, Echo, Fiber, gRPC (Protobuf), RESTful APIs, Express.js, Bun + Hono • Terbiasa: Java Spring Boot 3.3, FastAPI',
-      skillsDatabases: 'PostgreSQL (Transaksi Atomik ACID, Row-Level Locks, Connection Pooling, GORM/Prisma), Redis (Cache-Aside, Rate Limiting Terdistribusi), RabbitMQ, MySQL, MongoDB',
-      skillsAi: 'Arsitektur Sistem Berbasis AI (Claude, Gemini, OpenAI APIs), Prompt Engineering, Alur Kerja Agentic Coding, Otomasi Unit Test API & Analisis RCA Insiden',
-      skillsDevOps: 'Docker, Docker Compose, Linux Bash, Postman, Swagger / OpenAPI 3.0, Git & GitHub, CI/CD GitHub Actions',
-      page2Title: 'Direktori Proyek Sistem Backend & Cloud',
-      page2Subtitle: 'Layanan Mikro Kinerja Tinggi, Sistem Terdistribusi & Mesin Basis Data',
-      page3Title: 'Lampiran Visual Backend: 12 Arsitektur API & Microservices',
-      page3Subtitle: 'Dokumentasi Kontrak API Interaktif, Topologi Microservices & Pembuktian Skema',
+      executiveSummary: 'Backend Engineer (Go / Golang) dengan 2+ tahun pengalaman Application Support Enterprise di PT PLN Icon+, menjaga kepatuhan SLA >98% serta menulis query SQL analitis (PostgreSQL, Oracle, MySQL) untuk rekonsiliasi data produksi. Berfokus pada layanan mikro Go 1.25/1.26 (Gin, Echo, gRPC/Protobuf) berbasis Clean Architecture (DDD), transaksi atomik ACID PostgreSQL, Redis, RabbitMQ, Kafka KRaft, OpenTelemetry, dan Docker.',
+      skillsLanguages: 'Go (Golang 1.25/1.26), SQL (PostgreSQL, Oracle, MySQL), Bash • Terbiasa: TypeScript, Java 17',
+      skillsFrameworks: 'Go Clean Architecture (DDD), Gin, Echo, Fiber, gRPC (Protobuf v3), gRPC-Gateway, GORM, RESTful APIs • Terbiasa: Bun + Hono',
+      skillsDatabases: 'PostgreSQL (Transaksi Atomik ACID, Row-Level Locks, Connection Pooling), Redis (Cache-Aside, Rate Limiting), RabbitMQ, Apache Kafka KRaft, MongoDB, SQLite',
+      skillsAi: 'Arsitektur Sistem Berbasis AI (Claude, Gemini, OpenAI APIs), Prompt Engineering, Table-Driven Unit Testing & Analisis RCA Insiden',
+      skillsDevOps: 'Docker, Docker Compose, Kubernetes / Helm, OpenTelemetry, Jaeger, Prometheus, Grafana, Swagger / OpenAPI, GitHub Actions CI/CD',
+      page2Title: 'Direktori Proyek Backend Go & Sistem Terdistribusi',
+      page2Subtitle: 'API Clean Architecture, Microservices gRPC & Mesin Transaksional',
+      page3Title: 'Lampiran Visual Backend Go: 8 Arsitektur API & Microservices',
+      page3Subtitle: 'Dokumentasi Kontrak API Interaktif, Topologi Terdistribusi & Pembuktian Skema',
     },
     metrics: [
-      { num: '20+ Repos', labelEn: 'Backend Repositories', labelId: 'Repositori Backend' },
-      { num: '8 Services', labelEn: 'Go (Golang) Microservices', labelId: 'Layanan Mikro Go' },
-      { num: '4 Services', labelEn: 'Java Spring Boot', labelId: 'Java Spring Boot' },
-      { num: '7 Services', labelEn: 'Node.js / Bun / Python', labelId: 'Node.js / Bun / Python' },
+      { num: '9 Repos', labelEn: 'Go Backend & Fullstack', labelId: 'Repo Go Backend & Fullstack' },
+      { num: 'gRPC / Kafka', labelEn: 'Distributed Streaming', labelId: 'Streaming Terdistribusi' },
+      { num: 'ACID Locks', labelEn: 'PostgreSQL Concurrency', labelId: 'Konkurensi PostgreSQL' },
+      { num: '>98% SLA', labelEn: 'Enterprise App Support', labelId: 'Kepatuhan SLA Produksi' },
     ],
     visualCards: [
       {
-        title: '1. GoFinance Digital Wallet & Transfer API',
-        cat: 'Backend',
-        tech: 'Go • Echo • PostgreSQL • Redis • RabbitMQ • Docker',
-        descEn: 'Digital wallet REST API simulation exploring ACID transactional account transfers, Redis cache-aside ledger, and RabbitMQ message broker.',
-        descId: 'Simulasi REST API dompet digital untuk eksplorasi transfer saldo atomik berstandar ACID, Redis cache-aside, dan message broker RabbitMQ.',
+        title: '1. Distributed Microservices Ecosystem (gRPC & Kafka)',
+        cat: 'Go Backend',
+        tech: 'Go 1.26 • gRPC/Protobuf • Kafka KRaft • RabbitMQ • OTel • K8s',
+        descEn: 'Enterprise Go microservices combining gRPC-Gateway REST/Swagger, Redis cache, RabbitMQ, Kafka KRaft, OpenTelemetry, Jaeger, Prometheus & Grafana.',
+        descId: 'Ekosistem microservices Go dengan gRPC-Gateway REST/Swagger, Redis, RabbitMQ, Kafka KRaft, OpenTelemetry, Jaeger, Prometheus & Grafana.',
+        img: '/projects/goclean.png',
+        link: 'https://github.com/mazkev/grpc',
+        label: 'github.com/mazkev/grpc'
+      },
+      {
+        title: '2. Go-Pro Clean Architecture & Kanban API',
+        cat: 'Go Backend',
+        tech: 'Go 1.26 • Gin • GORM • 4-Layer Clean Arch • Table-Driven Tests',
+        descEn: '4-layer Clean Architecture REST API with relational Kanban engine, JWT/Bcrypt auth, goroutine workers, and ~15MB multi-stage Docker build.',
+        descId: 'REST API 4-layer Clean Architecture dengan engine Kanban relasional, autentikasi JWT/Bcrypt, goroutines, dan Docker multi-stage ~15MB.',
+        img: '/projects/trello.png',
+        link: 'https://github.com/mazkev/go-pro',
+        label: 'github.com/mazkev/go-pro'
+      },
+      {
+        title: '3. GoFinance Digital Wallet & ACID Ledger',
+        cat: 'Go Backend',
+        tech: 'Go • Echo • PostgreSQL Row-Level Locks • Bcrypt PIN • Swagger',
+        descEn: 'Digital wallet REST API simulation exploring ACID transactional account transfers, row-level locks (SELECT FOR UPDATE), and audit ledger logs.',
+        descId: 'Simulasi REST API dompet digital untuk eksplorasi transfer saldo atomik ACID, row-level locks (SELECT FOR UPDATE), dan buku besar audit.',
         img: '/projects/gofinance.png',
         link: 'https://github.com/mazkev/go-banking-core-system',
         label: 'github.com/mazkev/go-banking-core-system'
       },
       {
-        title: '2. Swagger Go API Gateway Engine',
-        cat: 'Backend',
-        tech: 'Go 1.26 • Gin • GORM • PostgreSQL • Swagger OpenAPI 3.0',
-        descEn: 'Modular API gateway with interactive Swagger OpenAPI contract documentation, connection pooling, and JWT authorization.',
-        descId: 'API gateway modular dengan dokumentasi kontrak OpenAPI Swagger interaktif, connection pooling, dan otorisasi JWT.',
+        title: '4. Swagger Go API Gateway Engine',
+        cat: 'Go Backend',
+        tech: 'Go 1.26 • Gin • MongoDB v2 • Reverse Proxy • Swagger OpenAPI',
+        descEn: 'Modular API gateway with interactive Swagger OpenAPI contract documentation, order lifecycle engine, and JWT authorization.',
+        descId: 'API gateway modular dengan dokumentasi kontrak OpenAPI Swagger interaktif, lifecycle order, dan otorisasi JWT.',
         img: '/projects/swagger-go.png',
         link: 'https://github.com/mazkev/go-ecommerce-gateway-engine',
         label: 'github.com/mazkev/go-ecommerce-gateway-engine'
       },
       {
-        title: '3. Java Spring Commerce Platform',
-        cat: 'Backend',
-        tech: 'Java 17 • Spring Boot 3.3 • Vue 3 • PostgreSQL',
-        descEn: 'Enterprise commerce and warehousing platform with Java 17, Spring Boot 3.3, Vue 3 Pinia, OpenPDF invoicing, and PostgreSQL.',
-        descId: 'Platform e-commerce dan pergudangan enterprise dengan Java 17, Spring Boot 3.3, Vue 3 Pinia, faktur OpenPDF, dan PostgreSQL.',
-        img: '/projects/nexus.png',
-        link: 'https://github.com/mazkev/java-spring-commerce-platform',
-        label: 'github.com/mazkev/java-spring-commerce-platform'
-      },
-      {
-        title: '4. Go Clean Architecture Engine',
-        cat: 'Backend',
-        tech: 'Go • Gin • Clean Architecture • Docker • Unit Tests',
+        title: '5. Go Clean Architecture Engine',
+        cat: 'Go Backend',
+        tech: 'Go • Gin • Clean Architecture (DDD) • PostgreSQL • Docker',
         descEn: 'Modular domain-driven design decoupling business logic, usecases, and repository data stores for maximum testability.',
         descId: 'Desain domain-driven modular yang memisahkan logika bisnis, usecase, dan repositori data untuk testability maksimal.',
         img: '/projects/goclean.png',
@@ -102,59 +112,93 @@ const roleData = {
         label: 'github.com/mazkev/go-clean-arch'
       },
       {
-        title: '5. Digital Wallet Swagger UI & Transfer Ledger',
-        cat: 'Backend',
+        title: '6. Digital Wallet Swagger UI & Transfer Suite',
+        cat: 'Go Backend',
         tech: 'Go • Echo • Swagger UI • Bcrypt PIN • Audit Logs',
-        descEn: 'Interactive API testing suite verifying balance inquiries, atomic debit/credit transactions, and audit ledger entries in a simulated wallet environment.',
-        descId: 'Suite pengujian API interaktif untuk verifikasi cek saldo, transaksi debit/kredit atomik, dan mutasi buku besar pada simulasi dompet digital.',
+        descEn: 'Interactive API testing suite verifying balance inquiries, atomic debit/credit transactions, and audit ledger entries.',
+        descId: 'Suite pengujian API interaktif untuk verifikasi cek saldo, transaksi debit/kredit atomik, dan mutasi buku besar.',
         img: '/projects/swagger-banking.png',
         link: 'https://github.com/mazkev/go-banking-core-system',
         label: 'github.com/mazkev/go-banking-core-system'
       },
       {
-        title: '6. Distributed Microservices Concurrency Lab',
-        cat: 'Backend',
-        tech: 'Go • gRPC • Protocol Buffers • RabbitMQ • Redis',
-        descEn: 'Binary inter-service communication pipeline with worker pool concurrency and decoupled background message queues.',
-        descId: 'Pipa komunikasi biner antar-service berkecepatan tinggi dengan worker pool concurrency dan antrean pesan background.',
-        img: '/projects/gofinance.png',
-        link: 'https://github.com/mazkev/go-distributed-microservices-lab',
-        label: 'github.com/mazkev/go-distributed-microservices-lab'
+        title: '7. Go Enterprise REST API Boilerplate',
+        cat: 'Go Backend',
+        tech: 'Go • Gin • GORM • Redis Cache • Uber Zap • Graceful Shutdown',
+        descEn: 'Go REST API boilerplate featuring Gin router, GORM ORM, Redis cache-aside, Uber Zap structured logging, and Swagger UI.',
+        descId: 'Boilerplate Go REST API dengan Gin router, GORM ORM, caching Redis cache-aside, structured logging Uber Zap, dan Swagger UI.',
+        img: '/projects/swagger-go.png',
+        link: 'https://github.com/mazkev/go-rest-api-enterprise',
+        label: 'github.com/mazkev/go-rest-api-enterprise'
       },
       {
-        title: '7. Bun Hono Ultra-Fast REST API Engine',
-        cat: 'Backend',
-        tech: 'Bun • Hono v4 • Drizzle ORM • TypeScript • WebSocket',
-        descEn: 'Sub-millisecond REST API engine running on Bun runtime with Drizzle ORM, live WebSocket chat, and coupon discount logic.',
-        descId: 'Engine REST API sub-milidetik berbasis Bun runtime dengan Drizzle ORM, live chat WebSocket, dan kupon diskon.',
-        img: '/projects/mazmarket.png',
-        link: 'https://github.com/mazkev/hono-ecommerce-engine',
-        label: 'github.com/mazkev/hono-ecommerce-engine'
-      },
-      {
-        title: '8. AI API Manager & Rate-Limiter Gateway',
-        cat: 'Backend',
-        tech: 'Node.js • Express • Redis • Token Quotas • React Console',
-        descEn: 'Reverse proxy API gateway with API key authentication, distributed rate limiting, token quota tracking, and latency analytics.',
-        descId: 'API gateway reverse proxy dengan otentikasi API key, rate limiting terdistribusi, pelacakan kuota token, dan analitik latensi.',
-        img: '/projects/mazcloud.png',
-        link: 'https://github.com/mazkev/AI-api-manager',
-        label: 'github.com/mazkev/AI-api-manager'
-      },
-      {
-        title: '9. Midtrans Payment Gateway & Invoicing API',
-        cat: 'Backend',
-        tech: 'Node.js • Express v5 • Prisma ORM • Midtrans • PDFKit',
-        descEn: 'Payment processing backend with Midtrans webhook verification, automated digital PDF invoice rendering, and email notifications.',
-        descId: 'Backend pembayaran dengan webhook Midtrans, pembuatan invoice PDF otomatis dengan PDFKit, dan notifikasi email.',
+        title: '8. SE Marketplace C2C (Go & React Fullstack)',
+        cat: 'Go + React',
+        tech: 'Go Clean Arch • Gin • GORM • PostgreSQL • React 19',
+        descEn: 'Fullstack C2C escrow marketplace pairing a Go Clean Architecture REST API with PostgreSQL and React 19 live on Vercel.',
+        descId: 'Platform e-commerce C2C memadukan REST API Go Clean Architecture dengan PostgreSQL, sistem escrow, dan React 19 di Vercel.',
         img: '/projects/semarketplace.jpg',
-        link: 'https://github.com/mazkev/express-prisma-payment-api',
-        label: 'github.com/mazkev/express-prisma-payment-api'
+        link: 'https://semarketplace.vercel.app',
+        label: 'semarketplace.vercel.app'
+      }
+    ]
+  },
+
+  // ==========================================
+  // 1B. BACKEND ENGINEER (JAVA / SPRING BOOT)
+  // ==========================================
+  'backend-java': {
+    en: {
+      roleTitle: 'Backend Engineer (Java / Spring Boot)',
+      roleSubtitle: 'Java 17/21 Virtual Threads • Spring Boot 3.3 • Spring Security JWT • Oracle & PostgreSQL',
+      executiveSummaryTitle: 'Executive Summary',
+      executiveSummary: 'Backend Engineer (Java / Spring Boot) with 2+ years of enterprise Application Support experience at PT PLN Icon+, maintaining >98% SLA compliance and authoring analytical SQL (Oracle, PostgreSQL, MySQL) for production reconciliation. Specializing in Java 17/21 Virtual Threads and Spring Boot 3.3 microservices with Spring Security 6 JWT/RBAC, Oracle 23ai, Redis 7, RabbitMQ, Bucket4j, OpenZipkin APM, and Docker.',
+      skillsLanguages: 'Java (JDK 17 / 21 Virtual Threads), SQL (Oracle, PostgreSQL, MySQL), Bash • Familiar: Go, TypeScript',
+      skillsFrameworks: 'Spring Boot 3.3, Spring Security 6 (JWT & RBAC), Spring Data JPA / Hibernate, Spring Data MongoDB, AOP Logging, OpenAPI 3.0',
+      skillsDatabases: 'Oracle 23ai, PostgreSQL (ACID Transactions), Redis 7 (Distributed Cache), RabbitMQ (AMQP Broker), MongoDB, MySQL',
+      skillsAi: 'AI-Assisted System Architecture (Claude, Gemini, OpenAI APIs), Prompt Engineering, Automated API Testing & Incident RCA',
+      skillsDevOps: 'Docker, Docker Compose, OpenZipkin APM, Bucket4j Rate Limiting, Maven, Postman, Swagger UI, GitHub Actions CI/CD',
+      page2Title: 'Java Spring Boot & Enterprise Backend Directory',
+      page2Subtitle: 'High-Concurrency Java 21 Services, Security Gateways & Messaging Systems',
+      page3Title: 'Java Backend Visual Annex: 6 Enterprise Systems & APIs',
+      page3Subtitle: 'Spring Boot Microservices, Distributed Tracing & Database Architectures',
+    },
+    id: {
+      roleTitle: 'Backend Engineer (Java / Spring Boot)',
+      roleSubtitle: 'Java 17/21 Virtual Threads • Spring Boot 3.3 • Spring Security JWT • Oracle & PostgreSQL',
+      executiveSummaryTitle: 'Ringkasan Eksekutif',
+      executiveSummary: 'Backend Engineer (Java / Spring Boot) dengan 2+ tahun pengalaman Application Support Enterprise di PT PLN Icon+, menjaga kepatuhan SLA >98% serta menulis query SQL analitis (Oracle, PostgreSQL, MySQL) untuk rekonsiliasi data produksi. Berfokus pada Java 17/21 Virtual Threads dan Spring Boot 3.3 dengan Spring Security 6 JWT/RBAC, Oracle 23ai, Redis 7, RabbitMQ, Bucket4j, OpenZipkin APM, dan Docker.',
+      skillsLanguages: 'Java (JDK 17 / 21 Virtual Threads), SQL (Oracle, PostgreSQL, MySQL), Bash • Terbiasa: Go, TypeScript',
+      skillsFrameworks: 'Spring Boot 3.3, Spring Security 6 (JWT & RBAC), Spring Data JPA / Hibernate, Spring Data MongoDB, AOP Logging, OpenAPI 3.0',
+      skillsDatabases: 'Oracle 23ai, PostgreSQL (Transaksi ACID), Redis 7 (Cache Terdistribusi), RabbitMQ (Message Broker), MongoDB, MySQL',
+      skillsAi: 'Arsitektur Sistem Berbasis AI (Claude, Gemini, OpenAI APIs), Prompt Engineering, Otomasi Pengujian API & Analisis RCA Insiden',
+      skillsDevOps: 'Docker, Docker Compose, OpenZipkin APM, Bucket4j Rate Limiting, Maven, Postman, Swagger UI, GitHub Actions CI/CD',
+      page2Title: 'Direktori Proyek Java Spring Boot & Sistem Enterprise',
+      page2Subtitle: 'Layanan Konkurensi Tinggi Java 21, Security Gateway & Sistem Messaging',
+      page3Title: 'Lampiran Visual Backend Java: 6 Sistem Enterprise & API',
+      page3Subtitle: 'Microservices Spring Boot, Distributed Tracing & Arsitektur Basis Data',
+    },
+    metrics: [
+      { num: 'Java 21', labelEn: 'Virtual Threads & Boot 3.3', labelId: 'Virtual Threads & Boot 3.3' },
+      { num: 'Oracle 23ai', labelEn: 'Enterprise SQL & JPA', labelId: 'SQL Enterprise & JPA' },
+      { num: 'OpenZipkin', labelEn: 'APM & Correlation Tracing', labelId: 'APM & Correlation Tracing' },
+      { num: '>98% SLA', labelEn: 'Enterprise App Support', labelId: 'Kepatuhan SLA Produksi' },
+    ],
+    visualCards: [
+      {
+        title: '1. Enterprise Marketplace Backend (Java 21)',
+        cat: 'Java Backend',
+        tech: 'Java 21 Virtual Threads • Spring Boot 3.3 • Oracle 23ai • Redis 7 • Zipkin',
+        descEn: 'High-concurrency marketplace API featuring Java 21 Virtual Threads, Spring Security 6 JWT, Token Bucket rate limiting, RabbitMQ & OpenZipkin APM.',
+        descId: 'REST API marketplace konkurensi tinggi dengan Java 21 Virtual Threads, Spring Security 6 JWT, Token Bucket, Oracle 23ai, RabbitMQ & OpenZipkin.',
+        img: '/projects/swagger-go.png',
+        link: 'https://github.com/mazkev/test-java',
+        label: 'github.com/mazkev/test-java'
       },
       {
-        title: '10. Spring Boot Enterprise Platform',
-        cat: 'Backend',
-        tech: 'Java 17 • Spring Boot 3.3 • JWT • Bucket4j • MongoDB',
+        title: '2. Spring Boot Enterprise Platform',
+        cat: 'Java Backend',
+        tech: 'Java 17 • Spring Boot 3.3 • JWT • AOP • Bucket4j • MongoDB',
         descEn: 'Enterprise platform with Spring Security JWT, AOP audit logging, async event-driven mailers, Bucket4j rate limiting, and Docker.',
         descId: 'Platform enterprise dengan Spring Security JWT, audit logging AOP, emailer asinkron event-driven, dan rate limiting Bucket4j.',
         img: '/projects/marketinvent.png',
@@ -162,24 +206,44 @@ const roleData = {
         label: 'github.com/mazkev/spring-boot-enterprise-platform'
       },
       {
-        title: '11. Spring Boot Book Catalog API',
-        cat: 'Backend',
-        tech: 'Java 17 • Spring Boot 3.3 • MongoDB • OpenAPI 3.0',
-        descEn: 'Enterprise book catalog service with Spring Data MongoDB, automated OpenAPI documentation, and containerized deployment.',
-        descId: 'Layanan katalog buku enterprise dengan Spring Data MongoDB, dokumentasi otomatis OpenAPI, dan kontainerisasi Docker.',
+        title: '3. Java Spring Commerce & Warehousing Platform',
+        cat: 'Java Fullstack',
+        tech: 'Java 17 • Spring Boot 3.3 • Vue 3 Pinia • OpenPDF • PostgreSQL',
+        descEn: 'Enterprise commerce and warehousing platform with Java 17, Spring Boot 3.3, Vue 3 Pinia, OpenPDF invoicing, Apache POI Excel export & PostgreSQL.',
+        descId: 'Platform e-commerce dan pergudangan enterprise dengan Java 17, Spring Boot 3.3, Vue 3 Pinia, faktur OpenPDF, ekspor Excel POI & PostgreSQL.',
+        img: '/projects/nexus.png',
+        link: 'https://github.com/mazkev/java-spring-commerce-platform',
+        label: 'github.com/mazkev/java-spring-commerce-platform'
+      },
+      {
+        title: '4. Spring Boot Book Catalog Service',
+        cat: 'Java Backend',
+        tech: 'Java 17 • Spring Boot 3.3 • Spring Data MongoDB • OpenAPI 3.0',
+        descEn: 'Modular book catalog service with Spring Data MongoDB, multi-field pagination search, automated OpenAPI documentation, and Docker.',
+        descId: 'Layanan katalog buku modular dengan Spring Data MongoDB, pencarian multi-field, dokumentasi otomatis OpenAPI, dan Docker.',
         img: '/projects/marketinvent.png',
         link: 'https://github.com/mazkev/spring-boot-book-manager-api',
         label: 'github.com/mazkev/spring-boot-book-manager-api'
       },
       {
-        title: '12. Go Enterprise REST API Boilerplate',
-        cat: 'Backend',
-        tech: 'Go • Gin • GORM • Redis Cache • Uber Zap • Swagger UI',
-        descEn: 'Enterprise Go REST API boilerplate featuring Gin router, GORM ORM, Redis cache-aside, Uber Zap structured logging, and Swagger UI documentation.',
-        descId: 'Boilerplate Go REST API enterprise dengan Gin router, GORM ORM, caching Redis cache-aside, structured logging Uber Zap, dan dokumentasi Swagger UI.',
-        img: '/projects/swagger-go.png',
-        link: 'https://github.com/mazkev/go-rest-api-enterprise',
-        label: 'github.com/mazkev/go-rest-api-enterprise'
+        title: '5. AI API Manager & Rate-Limiter Gateway',
+        cat: 'API Gateway',
+        tech: 'Reverse Proxy • Redis Rate Limiting • Token Quotas • Analytics',
+        descEn: 'Reverse proxy API gateway supporting API key validation, distributed rate limiting, token quota tracking, and latency analytics.',
+        descId: 'API gateway reverse proxy dengan validasi API key, rate limiting terdistribusi, pelacakan kuota token, dan analitik latensi.',
+        img: '/projects/mazcloud.png',
+        link: 'https://github.com/mazkev/AI-api-manager',
+        label: 'github.com/mazkev/AI-api-manager'
+      },
+      {
+        title: '6. Midtrans Payment Gateway & Invoicing API',
+        cat: 'Payment API',
+        tech: 'Webhook Verification • PDFKit Invoicing • Redis • Nodemailer',
+        descEn: 'Payment processing backend with Midtrans webhook signature verification, automated digital PDF invoice rendering, and email notifications.',
+        descId: 'Backend pemrosesan pembayaran dengan verifikasi webhook Midtrans, pembuatan invoice PDF otomatis, dan notifikasi email.',
+        img: '/projects/semarketplace.jpg',
+        link: 'https://github.com/mazkev/express-prisma-payment-api',
+        label: 'github.com/mazkev/express-prisma-payment-api'
       }
     ]
   },
@@ -545,47 +609,72 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
   const t = commonText[lang];
 
   // Dynamic PDF download path matching role and language
-  const pdfDownloadPath = activeRole === 'fullstack'
+  const pdfRoleSlug = activeRole.startsWith('backend') ? 'backend' : activeRole;
+  const pdfDownloadPath = pdfRoleSlug === 'fullstack'
     ? (lang === 'id' ? '/resume-id.pdf' : '/resume.pdf')
-    : (lang === 'id' ? `/resume-${activeRole}-id.pdf` : `/resume-${activeRole}.pdf`);
+    : (lang === 'id' ? `/resume-${pdfRoleSlug}-id.pdf` : `/resume-${pdfRoleSlug}.pdf`);
 
   const job2Title = lang === 'en'
-    ? (activeRole === 'backend' ? 'Backend Systems Engineer (Independent Projects)' : activeRole === 'frontend' ? 'Frontend & Mobile Engineer (Independent Projects)' : 'Software Engineer (Independent Projects)')
-    : (activeRole === 'backend' ? 'Backend Systems Engineer (Proyek Rekayasa Mandiri)' : activeRole === 'frontend' ? 'Frontend & Mobile Engineer (Proyek Mandiri)' : 'Software Engineer (Proyek Rekayasa Mandiri)');
+    ? (activeRole === 'backend-go'
+      ? 'Backend Engineer — Go / Golang (Independent Projects)'
+      : activeRole === 'backend-java'
+      ? 'Backend Engineer — Java / Spring Boot (Independent Projects)'
+      : activeRole === 'frontend'
+      ? 'Frontend & Mobile Engineer (Independent Projects)'
+      : 'Software Engineer (Independent Projects)')
+    : (activeRole === 'backend-go'
+      ? 'Backend Engineer — Go / Golang (Proyek Rekayasa Mandiri)'
+      : activeRole === 'backend-java'
+      ? 'Backend Engineer — Java / Spring Boot (Proyek Rekayasa Mandiri)'
+      : activeRole === 'frontend'
+      ? 'Frontend & Mobile Engineer (Proyek Mandiri)'
+      : 'Software Engineer (Proyek Rekayasa Mandiri)');
 
   const job2Bullets = lang === 'en' ? [
     'Independently architected, developed, and tested modular software systems, establishing clean code practices and automated test suites.',
-    activeRole === 'backend'
-      ? 'Independently architected and built 20+ open-source backend microservices applying Clean Architecture (DDD) and Docker containerization.'
+    activeRole === 'backend-go'
+      ? 'Independently architected and built 9+ Go backend services and fullstack platforms applying 4-layer Clean Architecture (DDD), gRPC/Protobuf, and Docker multi-stage builds.'
+      : activeRole === 'backend-java'
+      ? 'Independently architected and built Java 17/21 Spring Boot 3.3 backend services featuring Virtual Threads, Spring Security 6 JWT/RBAC, and Docker Compose orchestration.'
       : activeRole === 'frontend'
       ? 'Independently architected and built 20+ open-source frontend web and mobile applications with reactive state management and 60 FPS canvas graphics.'
       : 'Independently architected and built 20+ open-source software repositories applying Clean Architecture (DDD) and Docker containerization.',
     'Architected normalized relational database schemas with structured foreign keys, strict server-side schema validation, and decoupled domain layers (handler, service, repository) for long-term maintainability.',
-    activeRole === 'backend'
+    activeRole === 'backend-go'
       ? 'Developed a digital wallet simulation lab exploring concurrency safety and preventing double-spending via PostgreSQL row-level locks (SELECT FOR UPDATE) and Redis caching.'
+      : activeRole === 'backend-java'
+      ? 'Integrated Oracle 23ai, PostgreSQL, and MongoDB persistence paired with Redis 7 distributed caching, RabbitMQ async consumers, and OpenPDF/Apache POI reporting.'
       : activeRole === 'frontend'
       ? 'Engineered interactive user interfaces featuring dual-layer 60 FPS graphics (React-Konva), video editing timelines (Canvas/Web Audio), and cross-platform mobile apps (React Native Expo, Flutter).'
       : 'Engineered responsive fullstack architectures with PostgreSQL ACID transactions, Redis cache-aside caching, and real-time WebSocket communication.',
-    activeRole === 'backend'
-      ? 'Implemented microservice security contracts, Token Bucket distributed rate limiting, OpenTelemetry/Jaeger tracing, and containerized orchestration.'
+    activeRole === 'backend-go'
+      ? 'Implemented OpenTelemetry/Jaeger distributed tracing, Prometheus/Grafana metrics, Kafka KRaft streaming, and automated table-driven unit tests.'
+      : activeRole === 'backend-java'
+      ? 'Implemented Token Bucket (Bucket4j) rate limiting, Correlation ID MDC logging, and OpenZipkin APM distributed tracing across microservice endpoints.'
       : activeRole === 'frontend'
       ? 'Deployed and maintained 26 interactive web applications live on Vercel with mobile-first responsiveness and accessible UI patterns.'
       : 'Deployed and maintained 26 interactive web applications live on Vercel with serverless database connectivity, Next.js 16 Server Components, and automated CI/CD pipelines.'
   ] : [
     'Merancang, membangun, dan menguji modul perangkat lunak secara mandiri dengan fokus pada arsitektur modular, clean code, serta automated test suite.',
-    activeRole === 'backend'
-      ? 'Secara mandiri merancang dan membangun 20+ layanan backend microservices open-source berstandar Clean Architecture (DDD) dan kontainerisasi Docker.'
+    activeRole === 'backend-go'
+      ? 'Secara mandiri merancang dan membangun 9+ layanan backend & fullstack Go berbasis 4-layer Clean Architecture (DDD), gRPC/Protobuf, dan Docker multi-stage build.'
+      : activeRole === 'backend-java'
+      ? 'Secara mandiri merancang dan membangun layanan backend Java 17/21 Spring Boot 3.3 dengan Virtual Threads, Spring Security 6 JWT/RBAC, dan orkestrasi Docker Compose.'
       : activeRole === 'frontend'
       ? 'Secara mandiri merancang dan membangun 20+ aplikasi frontend web dan mobile dengan state management reaktif dan kanvas grafis 60 FPS.'
       : 'Secara mandiri merancang dan membangun 20+ repositori perangkat lunak open-source berstandar Clean Architecture (DDD) dan kontainerisasi Docker.',
     'Merancang skema database relasional ternormalisasi, validasi skema input ketat di sisi API, dan pemisahan lapisan logika bisnis (handler, service, repository) untuk kemudahan pemeliharaan kode jangka panjang.',
-    activeRole === 'backend'
+    activeRole === 'backend-go'
       ? 'Membangun simulasi dompet digital sebagai proyek mandiri untuk mempelajari penanganan konkurensi dan pencegahan double-spending via row-level locks PostgreSQL (SELECT FOR UPDATE) dan caching Redis.'
+      : activeRole === 'backend-java'
+      ? 'Mengintegrasikan persistensi Oracle 23ai, PostgreSQL, dan MongoDB dengan distributed cache Redis 7, antrean asinkron RabbitMQ, serta pelaporan OpenPDF/Apache POI.'
       : activeRole === 'frontend'
       ? 'Membangun antarmuka interaktif berperforma tinggi dengan kanvas grafis 60 FPS (React-Konva), video editor in-browser (Canvas/Web Audio), dan mobile cross-platform (React Native Expo, Flutter).'
       : 'Merancang arsitektur aplikasi fullstack responsif dengan transaksi atomik ACID PostgreSQL, caching performa Redis cache-aside, dan komunikasi real-time WebSocket.',
-    activeRole === 'backend'
-      ? 'Menerapkan keamanan endpoint API, rate limiting terdistribusi Token Bucket, distributed tracing OpenTelemetry/Jaeger, dan orkestrasi Docker Compose.'
+    activeRole === 'backend-go'
+      ? 'Menerapkan distributed tracing OpenTelemetry/Jaeger, metrik Prometheus/Grafana, streaming Kafka KRaft, serta table-driven unit tests.'
+      : activeRole === 'backend-java'
+      ? 'Menerapkan rate limiting Token Bucket (Bucket4j), Correlation ID MDC logging, serta distributed tracing OpenZipkin APM pada endpoint microservices.'
       : activeRole === 'frontend'
       ? 'Men-deploy dan mengelola 26 aplikasi web live demo di cloud Vercel dengan tampilan responsif mobile-first dan waktu muat cepat.'
       : 'Men-deploy dan mengelola 26 aplikasi web live demo di cloud Vercel dengan integrasi database serverless, Server Components Next.js 16, dan pipeline deployment otomatis.'
@@ -680,15 +769,26 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                 <Layers size={13} /> Fullstack
               </button>
               <button
-                onClick={() => setActiveRole('backend')}
+                onClick={() => setActiveRole('backend-go')}
                 className={`px-3 py-1 text-xs font-bold rounded-lg transition-all flex items-center gap-1 cursor-pointer ${
-                  activeRole === 'backend'
-                    ? 'bg-sky-600 text-white shadow'
+                  activeRole === 'backend-go'
+                    ? 'bg-cyan-600 text-white shadow'
                     : 'text-slate-700 dark:text-slate-300 hover:text-black dark:hover:text-white'
                 }`}
-                title="Tampilkan CV Khusus Backend (3 Halaman)"
+                title="Tampilkan CV Khusus Backend Go (3 Halaman)"
               >
-                <Server size={13} /> Back End
+                <Server size={13} /> Backend (Go)
+              </button>
+              <button
+                onClick={() => setActiveRole('backend-java')}
+                className={`px-3 py-1 text-xs font-bold rounded-lg transition-all flex items-center gap-1 cursor-pointer ${
+                  activeRole === 'backend-java'
+                    ? 'bg-amber-600 text-white shadow'
+                    : 'text-slate-700 dark:text-slate-300 hover:text-black dark:hover:text-white'
+                }`}
+                title="Tampilkan CV Khusus Backend Java Spring Boot (3 Halaman)"
+              >
+                <Server size={13} /> Backend (Java)
               </button>
               <button
                 onClick={() => setActiveRole('frontend')}
@@ -893,19 +993,19 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                   
                   <div className="space-y-1 text-xs print:text-[9px] text-slate-800 leading-relaxed font-medium">
                     <p>
-                      <strong>{activeRole === 'backend' ? (lang === 'id' ? 'Bahasa Backend & Sistem:' : 'Backend Languages:') : activeRole === 'frontend' ? (lang === 'id' ? 'Bahasa Pemrograman Web:' : 'Frontend Languages:') : (lang === 'id' ? 'Bahasa Pemrograman:' : 'Programming Languages:')}</strong> {currentRole.skillsLanguages}
+                      <strong>{activeRole.startsWith('backend') ? (lang === 'id' ? 'Bahasa Backend & Sistem:' : 'Backend Languages:') : activeRole === 'frontend' ? (lang === 'id' ? 'Bahasa Pemrograman Web:' : 'Frontend Languages:') : (lang === 'id' ? 'Bahasa Pemrograman:' : 'Programming Languages:')}</strong> {currentRole.skillsLanguages}
                     </p>
                     <p>
-                      <strong>{activeRole === 'backend' ? (lang === 'id' ? 'Framework & Microservices:' : 'Frameworks & Microservices:') : activeRole === 'frontend' ? (lang === 'id' ? 'Framework UI & Mobile:' : 'UI Frameworks & Mobile:') : (lang === 'id' ? 'Framework & Platform:' : 'Frameworks & Web Platforms:')}</strong> {currentRole.skillsFrameworks}
+                      <strong>{activeRole.startsWith('backend') ? (lang === 'id' ? 'Framework & Microservices:' : 'Frameworks & Microservices:') : activeRole === 'frontend' ? (lang === 'id' ? 'Framework UI & Mobile:' : 'UI Frameworks & Mobile:') : (lang === 'id' ? 'Framework & Platform:' : 'Frameworks & Web Platforms:')}</strong> {currentRole.skillsFrameworks}
                     </p>
                     <p>
-                      <strong>{activeRole === 'backend' ? (lang === 'id' ? 'Database, Cache & Queue:' : 'Databases, Caching & Queues:') : activeRole === 'frontend' ? (lang === 'id' ? 'State & Grafis Interaktif:' : 'State & Interactive Graphics:') : (lang === 'id' ? 'Database & Penyimpanan Data:' : 'Databases & Data Integration:')}</strong> {currentRole.skillsDatabases}
+                      <strong>{activeRole.startsWith('backend') ? (lang === 'id' ? 'Database, Cache & Queue:' : 'Databases, Caching & Queues:') : activeRole === 'frontend' ? (lang === 'id' ? 'State & Grafis Interaktif:' : 'State & Interactive Graphics:') : (lang === 'id' ? 'Database & Penyimpanan Data:' : 'Databases & Data Integration:')}</strong> {currentRole.skillsDatabases}
                     </p>
                     <p>
-                      <strong>{activeRole === 'frontend' ? (lang === 'id' ? 'AI & Rekayasa UI:' : 'AI & UI Engineering:') : activeRole === 'backend' ? (lang === 'id' ? 'AI & Arsitektur Sistem:' : 'AI & Systems Engineering:') : (lang === 'id' ? 'Rekayasa Berbasis AI:' : 'AI-Assisted Engineering:')}</strong> {currentRole.skillsAi}
+                      <strong>{activeRole === 'frontend' ? (lang === 'id' ? 'AI & Rekayasa UI:' : 'AI & UI Engineering:') : activeRole.startsWith('backend') ? (lang === 'id' ? 'AI & Arsitektur Sistem:' : 'AI & Systems Engineering:') : (lang === 'id' ? 'Rekayasa Berbasis AI:' : 'AI-Assisted Engineering:')}</strong> {currentRole.skillsAi}
                     </p>
                     <p>
-                      <strong>{activeRole === 'frontend' ? (lang === 'id' ? 'Tooling, Build & Deployment:' : 'Tooling, Build & Deployments:') : activeRole === 'backend' ? (lang === 'id' ? 'DevOps & Infrastruktur:' : 'DevOps & Infrastructure:') : (lang === 'id' ? 'DevOps & Deployment Cloud:' : 'DevOps & Cloud Deployments:')}</strong> {currentRole.skillsDevOps}
+                      <strong>{activeRole === 'frontend' ? (lang === 'id' ? 'Tooling, Build & Deployment:' : 'Tooling, Build & Deployments:') : activeRole.startsWith('backend') ? (lang === 'id' ? 'DevOps & Infrastruktur:' : 'DevOps & Infrastructure:') : (lang === 'id' ? 'DevOps & Deployment Cloud:' : 'DevOps & Cloud Deployments:')}</strong> {currentRole.skillsDevOps}
                     </p>
                   </div>
                 </div>
@@ -1010,57 +1110,99 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                 </div>
 
                 {/* ROLE-SPECIFIC REPOSITORY DIRECTORY */}
-                {activeRole === 'backend' && (
+                {activeRole === 'backend-go' && (
                   <div className="space-y-2.5 print:space-y-1.5">
-                    {/* PILLAR 1: Distributed Go & Java High-Throughput Engines */}
+                    {/* PILLAR 1: Distributed Go & Clean Architecture Engines */}
                     <div className="space-y-1.5 print:space-y-0.5 print:break-inside-avoid">
                       <div className="border-b border-slate-800 pb-0.5">
                         <h3 className="font-extrabold text-slate-900 text-xs print:text-[9.5px] uppercase tracking-wide">
-                          {lang === 'en' ? 'Pillar 1: Distributed Go & Java Systems' : 'Pilar 1: Sistem Terdistribusi Go & Java'}
+                          {lang === 'en' ? 'Pillar 1: Go Microservices & Clean Architecture Systems' : 'Pilar 1: Microservices Go & Sistem Clean Architecture'}
                         </h3>
                       </div>
                       <div className="space-y-1.5 print:space-y-0.5 text-slate-700">
                         <RepoItem name="grpc" url="https://github.com/mazkev/grpc" tech="Go 1.26, gRPC/Protobuf, Kafka KRaft, RabbitMQ, Redis, OTel, Jaeger, K8s/Helm" lang={lang} />
-                        <RepoItem name="test-java" url="https://github.com/mazkev/test-java" tech="Java 21 Virtual Threads, Spring Boot 3.3, Oracle 23ai, Redis, RabbitMQ, Zipkin" lang={lang} />
                         <RepoItem name="go-pro" url="https://github.com/mazkev/go-pro" tech="Go 1.26, Gin, GORM, 4-Layer Clean Arch, JWT, Table-Driven Tests, Docker" lang={lang} />
                         <RepoItem name="go-banking-core-system" url="https://github.com/mazkev/go-banking-core-system" tech="Go, Echo, PostgreSQL, ACID Row-Level Locks, Bcrypt PIN, Swagger UI" lang={lang} />
-                        <RepoItem name="go-ecommerce-gateway-engine" url="https://github.com/mazkev/go-ecommerce-gateway-engine" tech="Go 1.26, Gin, MongoDB, Reverse Proxy, Swagger OpenAPI" lang={lang} />
+                        <RepoItem name="go-distributed-microservices-lab" url="https://github.com/mazkev/go-distributed-microservices-lab" tech="Go, gRPC, Protobuf, RabbitMQ, Redis, Worker Pools, Docker" lang={lang} />
                         <RepoItem name="go-clean-arch" url="https://github.com/mazkev/go-clean-arch" tech="Go, Clean Architecture (DDD), Domain/Usecase/Repository, PostgreSQL" lang={lang} />
+                        <RepoItem name="go-ecommerce-gateway-engine" url="https://github.com/mazkev/go-ecommerce-gateway-engine" tech="Go 1.26, Gin, MongoDB, Reverse Proxy, Swagger OpenAPI" lang={lang} />
+                        <RepoItem name="go-rest-api-enterprise" url="https://github.com/mazkev/go-rest-api-enterprise" tech="Go, Gin, GORM, Redis Cache-Aside, Zap Structured Logging, Docker" lang={lang} />
                       </div>
                     </div>
 
-                    {/* PILLAR 2: Cloud APIs & TypeScript Microservices */}
+                    {/* PILLAR 2: Go Fullstack Platforms */}
                     <div className="space-y-1.5 print:space-y-0.5 print:break-inside-avoid">
                       <div className="border-b border-slate-800 pb-0.5">
                         <h3 className="font-extrabold text-slate-900 text-xs print:text-[9.5px] uppercase tracking-wide">
-                          {lang === 'en' ? 'Pillar 2: Cloud APIs & TypeScript Microservices' : 'Pilar 2: API Cloud & Microservices TypeScript'}
+                          {lang === 'en' ? 'Pillar 2: Go + React Fullstack Commerce Platforms' : 'Pilar 2: Platform Fullstack Go + React'}
                         </h3>
                       </div>
                       <div className="space-y-1.5 print:space-y-0.5 text-slate-700">
-                        <RepoItem name="hono-ecommerce-engine" url="https://github.com/mazkev/hono-ecommerce-engine" tech="Bun Runtime, Hono v4, Drizzle ORM, WebSocket Live Chat, SQLite" lang={lang} />
-                        <RepoItem name="express-prisma-realworld-api" url="https://github.com/mazkev/express-prisma-realworld-api" tech="Express.js, TypeScript, Prisma ORM, Nx Monorepo, JWT, Jest Suite" lang={lang} />
-                        <RepoItem name="express-typescript-prisma-api" url="https://github.com/mazkev/express-typescript-prisma-api" tech="Express v5, TypeScript, Prisma 7 ORM, LibSQL Adapter, tsx" lang={lang} />
-                        <RepoItem name="express-prisma-product-api" url="https://github.com/mazkev/express-prisma-product-api" tech="Express v5, TypeScript, Prisma ORM, JWT Auth, Multer, Zod Validation" lang={lang} />
-                        <RepoItem name="express-sqlite-ecommerce-api" url="https://github.com/mazkev/express-sqlite-ecommerce-api" tech="Express v5, SQLite Prepared Statements, ACID Transactions, Swagger UI" lang={lang} />
-                        <RepoItem name="express-realtime-api-service" url="https://github.com/mazkev/express-realtime-api-service" tech="Express v5, Socket.IO, Dual DB (MongoDB + MySQL), Winston, Zod" lang={lang} />
+                        <RepoItem name="go-react-c2c-marketplace" url="https://github.com/mazkev/go-react-c2c-marketplace" tech="Go Clean Arch, Gin, GORM, PostgreSQL, React 19, Escrow Checkout" lang={lang} />
+                        <RepoItem name="go-clean-marketplace-fullstack" url="https://github.com/mazkev/go-clean-marketplace-fullstack" tech="Go 1.25, Gin, Clean Architecture, MongoDB NoSQL, React 19, Docker Compose" lang={lang} />
+                        <RepoItem name="tokopedia-react-storefront" url="https://github.com/mazkev/tokopedia-react-storefront" tech="Go REST API Backend, PostgreSQL, React 19, TypeScript" lang={lang} />
                       </div>
                     </div>
 
-                    {/* PILLAR 3: Specialized Microservices, Webhooks & Data Pipelines */}
+                    {/* PILLAR 3: Supporting Cloud APIs & Gateways */}
                     <div className="space-y-1.5 print:space-y-0.5 print:break-inside-avoid">
                       <div className="border-b border-slate-800 pb-0.5">
                         <h3 className="font-extrabold text-slate-900 text-xs print:text-[9.5px] uppercase tracking-wide">
-                          {lang === 'en' ? 'Pillar 3: Specialized Microservices, Webhooks & Data Pipelines' : 'Pilar 3: Layanan Mikro Khusus, Webhook & Pipeline Data'}
+                          {lang === 'en' ? 'Pillar 3: Supporting Cloud APIs, Gateways & Webhooks' : 'Pilar 3: API Cloud Pendukung, Gateway & Webhook'}
                         </h3>
                       </div>
                       <div className="space-y-1.5 print:space-y-0.5 text-slate-700">
-                        <RepoItem name="express-prisma-payment-api" url="https://github.com/mazkev/express-prisma-payment-api" tech="Express.js, Midtrans Webhook, PDFKit Invoicing, Nodemailer" lang={lang} />
-                        <RepoItem name="AI-api-manager" url="https://github.com/mazkev/AI-api-manager" tech="Node.js, Reverse Proxy Gateway, Redis Rate Limiting, API Key Auth, React UI" lang={lang} />
-                        <RepoItem name="spring-boot-book-manager-api" url="https://github.com/mazkev/spring-boot-book-manager-api" tech="Java 17, Spring Boot 3.3, Spring Data MongoDB, OpenAPI 3.0" lang={lang} />
-                        <RepoItem name="express-book-catalog-api" url="https://github.com/mazkev/express-book-catalog-api" tech="Express v5, Prisma 7, Socket.IO Real-time, Redis Rate Limiter, Jest" lang={lang} />
-                        <RepoItem name="express-redis-url-shortener" url="https://github.com/mazkev/express-redis-url-shortener" tech="Express, Redis Cache-Aside, Sub-millisecond Redirects, MongoDB" lang={lang} />
-                        <RepoItem name="express-mongo-content-api" url="https://github.com/mazkev/express-mongo-content-api" tech="Express, MongoDB Mongoose, Redis Caching, Socket.IO, Cron Jobs" lang={lang} />
-                        <RepoItem name="express-mongodb-starter-api" url="https://github.com/mazkev/express-mongodb-starter-api" tech="Express, MongoDB Mongoose, JWT Auth, Redis Cache, Docker Compose" lang={lang} />
+                        <RepoItem name="AI-api-manager" url="https://github.com/mazkev/AI-api-manager" tech="Reverse Proxy Gateway, Redis Rate Limiting, API Key Auth, Token Quotas" lang={lang} />
+                        <RepoItem name="hono-ecommerce-engine" url="https://github.com/mazkev/hono-ecommerce-engine" tech="Bun Runtime, Hono v4, Drizzle ORM, WebSocket Live Chat, OpenAPI" lang={lang} />
+                        <RepoItem name="express-prisma-payment-api" url="https://github.com/mazkev/express-prisma-payment-api" tech="Midtrans Webhook Verification, PDFKit Invoicing, Redis, Nodemailer" lang={lang} />
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {activeRole === 'backend-java' && (
+                  <div className="space-y-2.5 print:space-y-1.5">
+                    {/* PILLAR 1: Java & Spring Boot Enterprise Systems */}
+                    <div className="space-y-1.5 print:space-y-0.5 print:break-inside-avoid">
+                      <div className="border-b border-slate-800 pb-0.5">
+                        <h3 className="font-extrabold text-slate-900 text-xs print:text-[9.5px] uppercase tracking-wide">
+                          {lang === 'en' ? 'Pillar 1: Java 17/21 & Spring Boot 3.3 Systems' : 'Pilar 1: Sistem Java 17/21 & Spring Boot 3.3'}
+                        </h3>
+                      </div>
+                      <div className="space-y-1.5 print:space-y-0.5 text-slate-700">
+                        <RepoItem name="test-java" url="https://github.com/mazkev/test-java" tech="Java 21 Virtual Threads, Spring Boot 3.3, Spring Security 6, Oracle 23ai, Redis 7, RabbitMQ, Zipkin" lang={lang} />
+                        <RepoItem name="spring-boot-enterprise-platform" url="https://github.com/mazkev/spring-boot-enterprise-platform" tech="Java 17, Spring Boot 3.3, Spring Security JWT, AOP Logging, Bucket4j, MongoDB, Docker" lang={lang} />
+                        <RepoItem name="java-spring-commerce-platform" url="https://github.com/mazkev/java-spring-commerce-platform" tech="Java 17, Spring Boot 3.3, Vue 3 Pinia, OpenPDF, Apache POI, PostgreSQL" lang={lang} />
+                        <RepoItem name="spring-boot-book-manager-api" url="https://github.com/mazkev/spring-boot-book-manager-api" tech="Java 17, Spring Boot 3.3, Spring Data MongoDB, Multi-field Search, OpenAPI 3.0" lang={lang} />
+                      </div>
+                    </div>
+
+                    {/* PILLAR 2: Supporting Enterprise APIs, Gateways & Messaging */}
+                    <div className="space-y-1.5 print:space-y-0.5 print:break-inside-avoid">
+                      <div className="border-b border-slate-800 pb-0.5">
+                        <h3 className="font-extrabold text-slate-900 text-xs print:text-[9.5px] uppercase tracking-wide">
+                          {lang === 'en' ? 'Pillar 2: API Gateways, Payment Webhooks & Caching Services' : 'Pilar 2: API Gateway, Payment Webhook & Layanan Cache'}
+                        </h3>
+                      </div>
+                      <div className="space-y-1.5 print:space-y-0.5 text-slate-700">
+                        <RepoItem name="AI-api-manager" url="https://github.com/mazkev/AI-api-manager" tech="Reverse Proxy Gateway, Redis Rate Limiting, API Key Auth, Latency Analytics" lang={lang} />
+                        <RepoItem name="express-prisma-payment-api" url="https://github.com/mazkev/express-prisma-payment-api" tech="Midtrans Webhook Verification, PDFKit Invoicing, Redis, Nodemailer" lang={lang} />
+                        <RepoItem name="express-realtime-api-service" url="https://github.com/mazkev/express-realtime-api-service" tech="Socket.IO Broadcasting, Dual DB (MongoDB + MySQL), Structured Logging" lang={lang} />
+                        <RepoItem name="express-redis-url-shortener" url="https://github.com/mazkev/express-redis-url-shortener" tech="Redis Cache-Aside Pattern, Sub-millisecond Redirects, MongoDB" lang={lang} />
+                      </div>
+                    </div>
+
+                    {/* PILLAR 3: Distributed Systems & Concurrency Reference */}
+                    <div className="space-y-1.5 print:space-y-0.5 print:break-inside-avoid">
+                      <div className="border-b border-slate-800 pb-0.5">
+                        <h3 className="font-extrabold text-slate-900 text-xs print:text-[9.5px] uppercase tracking-wide">
+                          {lang === 'en' ? 'Pillar 3: Distributed Systems & Concurrency Reference' : 'Pilar 3: Referensi Sistem Terdistribusi & Konkurensi'}
+                        </h3>
+                      </div>
+                      <div className="space-y-1.5 print:space-y-0.5 text-slate-700">
+                        <RepoItem name="grpc" url="https://github.com/mazkev/grpc" tech="gRPC/Protobuf, Kafka KRaft, RabbitMQ, Redis, OpenTelemetry, Jaeger, Prometheus" lang={lang} />
+                        <RepoItem name="go-banking-core-system" url="https://github.com/mazkev/go-banking-core-system" tech="PostgreSQL ACID Transactions, Row-Level Locks (SELECT FOR UPDATE), Audit Ledger" lang={lang} />
+                        <RepoItem name="hono-ecommerce-engine" url="https://github.com/mazkev/hono-ecommerce-engine" tech="Bun Runtime, Hono v4, Drizzle ORM, WebSocket Live Chat, OpenAPI" lang={lang} />
                       </div>
                     </div>
                   </div>
