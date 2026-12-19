@@ -137,8 +137,8 @@ const roleData = {
         descEn: 'Fullstack C2C escrow marketplace pairing a Go Clean Architecture REST API with PostgreSQL and React 19 live on Vercel.',
         descId: 'Platform e-commerce C2C memadukan REST API Go Clean Architecture dengan PostgreSQL, sistem escrow, dan React 19 di Vercel.',
         img: '/projects/semarketplace.jpg',
-        link: 'https://semarketplace.vercel.app',
-        label: 'semarketplace.vercel.app'
+        link: 'https://github.com/mazkev/go-react-c2c-marketplace',
+        label: 'github.com/mazkev/go-react-c2c-marketplace'
       }
     ]
   },
@@ -423,7 +423,7 @@ const roleData = {
       skillsLanguages: 'Go (Golang), TypeScript, JavaScript (Node.js), SQL (PostgreSQL, Oracle, MySQL), HTML5/CSS3 • Familiar: Java 17, Python 3, PHP 8',
       skillsFrameworks: 'Next.js 16 (App Router), React 19, Go (Gin/Echo, Clean Architecture), Tailwind CSS v4, RESTful APIs, WebSocket • Familiar: Java Spring Boot 3.3, Vue 3, Bun/Hono',
       skillsDatabases: 'PostgreSQL (ACID Transactions, Connection Pooling, Row Locks, Prisma/GORM), MySQL, Redis (Cache-Aside), MongoDB, SQLite',
-      skillsAi: 'AI-Assisted Software Engineering (Claude, Gemini, OpenAI APIs), Agentic Coding Workflows, Prompt Engineering, Automated Unit Test Generation',
+      skillsAi: 'Claude, Gemini, OpenAI APIs, Agentic Coding Workflows, Prompt Engineering, Automated Unit Test Generation',
       skillsDevOps: 'Docker, Docker Compose, Git & GitHub, Postman, Swagger / OpenAPI 3.0, Linux Bash, Vercel Edge Deployments',
       page2Title: 'Software Engineering Project Directory',
       page2Subtitle: 'Curated Open-Source Production Projects Grouped by Engineering Pillars',
@@ -438,7 +438,7 @@ const roleData = {
       skillsLanguages: 'Go (Golang), TypeScript, JavaScript (Node.js), SQL (PostgreSQL, Oracle, MySQL), HTML5/CSS3 • Terbiasa: Java 17, Python 3, PHP 8',
       skillsFrameworks: 'Next.js 16 (App Router), React 19, Go (Gin/Echo, Clean Architecture), Tailwind CSS v4, RESTful APIs, WebSocket • Terbiasa: Java Spring Boot 3.3, Vue 3, Bun/Hono',
       skillsDatabases: 'PostgreSQL (Transaksi Atomik ACID, Connection Pooling, Row Locks, Prisma/GORM), MySQL, Redis (Cache-Aside), MongoDB, SQLite',
-      skillsAi: 'Rekayasa Berbasis AI (AI-Assisted Engineering: Claude, Gemini, OpenAI APIs), Alur Kerja Agentic Coding, Prompt Engineering, Otomasi Unit Test',
+      skillsAi: 'Claude, Gemini, OpenAI APIs, Alur Kerja Agentic Coding, Prompt Engineering, Otomasi Unit Test',
       skillsDevOps: 'Docker, Docker Compose, Git & GitHub, Postman, Swagger / OpenAPI 3.0, Linux Bash, Deployment Vercel',
       page2Title: 'Direktori Proyek Rekayasa Perangkat Lunak',
       page2Subtitle: 'Katalog Proyek Produksi Terverifikasi Berdasarkan Pilar Rekayasa',
@@ -469,15 +469,15 @@ const roleData = {
         descEn: 'Fullstack C2C commerce platform pairing a Go Clean Architecture REST API with React 19 frontend, PostgreSQL transactions, and escrow fund protection.',
         descId: 'Platform e-commerce C2C memadukan backend Go Clean Architecture dengan frontend React 19, transaksi atomik PostgreSQL, dan rekening bersama.',
         img: '/projects/semarketplace.jpg',
-        link: 'https://semarketplace.vercel.app',
-        label: 'semarketplace.vercel.app'
+        link: 'https://github.com/mazkev/go-react-c2c-marketplace',
+        label: 'github.com/mazkev/go-react-c2c-marketplace'
       },
       {
         title: '3. Java Spring Commerce & Warehousing Platform',
         cat: 'Fullstack',
-        tech: 'Java 17 • Spring Boot 3.3 • Vue 3 Pinia • OpenPDF • PostgreSQL',
-        descEn: 'Enterprise fullstack commerce and inventory platform with Spring Boot 3.3, Vue 3 Pinia client, OpenPDF billing invoices, and Apache POI Excel export.',
-        descId: 'Platform e-commerce dan pergudangan inventaris enterprise dengan Spring Boot 3.3, klien Vue 3 Pinia, faktur OpenPDF, dan laporan Excel Apache POI.',
+        tech: 'Java 17 • Spring Boot 3.3 • Vue 3 Pinia • OpenPDF • SQLite JDBC',
+        descEn: 'Enterprise fullstack commerce and inventory platform with Spring Boot 3.3, Vue 3 Pinia client, OpenPDF billing invoices, Apache POI Excel export & SQLite JDBC.',
+        descId: 'Platform e-commerce dan pergudangan inventaris enterprise dengan Spring Boot 3.3, klien Vue 3 Pinia, faktur OpenPDF, laporan Excel Apache POI & SQLite JDBC.',
         img: '/projects/marketinvent.png',
         link: 'https://github.com/mazkev/java-spring-commerce-platform',
         label: 'github.com/mazkev/java-spring-commerce-platform'
@@ -622,7 +622,7 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
       ? 'Independently architected and built Java 17/21 Spring Boot 3.3 backend services featuring Virtual Threads, Spring Security 6 JWT/RBAC, and Docker Compose orchestration.'
       : activeRole === 'frontend'
       ? 'Independently architected and built 20+ open-source frontend web and mobile applications with reactive state management and 60 FPS canvas graphics.'
-      : 'Independently architected and built 20+ open-source software repositories applying Clean Architecture (DDD) and Docker containerization.',
+      : 'Independently architected modular software systems applying Clean Architecture (DDD), strict API validation, and Docker containerization.',
     'Architected normalized relational database schemas with structured foreign keys, strict server-side schema validation, and decoupled domain layers (handler, service, repository) for long-term maintainability.',
     activeRole === 'backend-go'
       ? 'Developed a digital wallet simulation lab exploring concurrency safety and preventing double-spending via PostgreSQL row-level locks (SELECT FOR UPDATE) and Redis caching.'
@@ -646,7 +646,7 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
       ? 'Secara mandiri merancang dan membangun layanan backend Java 17/21 Spring Boot 3.3 dengan Virtual Threads, Spring Security 6 JWT/RBAC, dan orkestrasi Docker Compose.'
       : activeRole === 'frontend'
       ? 'Secara mandiri merancang dan membangun 20+ aplikasi frontend web dan mobile dengan state management reaktif dan kanvas grafis 60 FPS.'
-      : 'Secara mandiri merancang dan membangun 20+ repositori perangkat lunak open-source berstandar Clean Architecture (DDD) dan kontainerisasi Docker.',
+      : 'Secara mandiri merancang modul perangkat lunak berstandar Clean Architecture (DDD), validasi skema API, serta kontainerisasi Docker.',
     'Merancang skema database relasional ternormalisasi, validasi skema input ketat di sisi API, dan pemisahan lapisan logika bisnis (handler, service, repository) untuk kemudahan pemeliharaan kode jangka panjang.',
     activeRole === 'backend-go'
       ? 'Membangun simulasi dompet digital sebagai proyek mandiri untuk mempelajari penanganan konkurensi dan pencegahan double-spending via row-level locks PostgreSQL (SELECT FOR UPDATE) dan caching Redis.'
