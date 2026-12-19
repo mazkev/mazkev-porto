@@ -1080,12 +1080,8 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                         </a>
                       </div>
 
-                      {/* Screen & Print: Crisp Certificate Image Grid (2x2 for Go/Java/Frontend, compact 4-col on Fullstack print) */}
-                      <div
-                        className={`grid grid-cols-2 gap-3 print:gap-1.5 ${
-                          activeRole === 'fullstack' ? 'print:grid-cols-4' : 'print:grid-cols-2'
-                        }`}
-                      >
+                      {/* Screen & Print: Crisp 2x2 Certificate Image Grid for all roles */}
+                      <div className="grid grid-cols-2 gap-3 print:gap-1.5">
                         {roleCerts.map((cert) => (
                           <a
                             key={cert.label}
@@ -1096,7 +1092,7 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                           >
                             <div
                               className={`relative aspect-[4/3] w-full bg-slate-50 overflow-hidden ${
-                                activeRole === 'fullstack' ? 'print:h-[64px] print:aspect-auto' : 'print:h-[108px] print:aspect-auto'
+                                activeRole === 'fullstack' ? 'print:h-[82px] print:aspect-auto' : 'print:h-[108px] print:aspect-auto'
                               }`}
                             >
                               <Image
