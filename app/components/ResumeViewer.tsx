@@ -5,10 +5,9 @@ import { motion } from 'framer-motion';
 import {
   X, Printer, Download, Mail, Phone, MapPin, Code, Briefcase,
   GraduationCap, LayoutGrid, Globe, Github, Linkedin, Layers, Server, Cpu,
-  FileText, User, ExternalLink, Award
+  User, ExternalLink, Award
 } from 'lucide-react';
 import Image from 'next/image';
-import { repoDescriptions } from './repoDescriptions';
 
 interface ResumeViewerProps {
   isOpen: boolean;
@@ -582,21 +581,6 @@ const commonText = {
   }
 };
 
-const RepoItem = ({ name, url, tech, lang }: { name: string; url: string; tech: string; lang: CVLang }) => {
-  const desc = repoDescriptions[name] ? repoDescriptions[name][lang] : '';
-  return (
-    <div className="space-y-0.5 print:space-y-0">
-      <div className="text-xs print:text-[8pt] font-sans leading-tight">
-        <span className="font-mono font-bold text-slate-900">• <a href={url} target="_blank" rel="noreferrer" className="underline hover:text-sky-700">{name}</a></span>
-        {desc && <span className="text-slate-600 text-[11px] print:text-[7.4pt] font-medium"> — {desc}</span>}
-      </div>
-      <div className="pl-3.5 print:pl-2 text-[10.5px] print:text-[6.8pt] font-mono text-slate-500 leading-tight">
-        <span className="font-bold text-slate-700">{lang === 'en' ? 'Tech Stack:' : 'Teknologi:'}</span> {tech}
-      </div>
-    </div>
-  );
-};
-
 export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
   const [lang, setLang] = useState<CVLang>('id');
   const [activeRole, setActiveRole] = useState<ResumeRole>('fullstack');
@@ -764,7 +748,7 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                     ? 'bg-slate-900 text-white dark:bg-white dark:text-black shadow'
                     : 'text-slate-700 dark:text-slate-300 hover:text-black dark:hover:text-white'
                 }`}
-                title="Tampilkan CV Khusus Fullstack (3 Halaman)"
+                title="Tampilkan CV Khusus Fullstack (2 Halaman)"
               >
                 <Layers size={13} /> Fullstack
               </button>
@@ -775,7 +759,7 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                     ? 'bg-cyan-600 text-white shadow'
                     : 'text-slate-700 dark:text-slate-300 hover:text-black dark:hover:text-white'
                 }`}
-                title="Tampilkan CV Khusus Backend Go (3 Halaman)"
+                title="Tampilkan CV Khusus Backend Go (2 Halaman)"
               >
                 <Server size={13} /> Backend (Go)
               </button>
@@ -786,7 +770,7 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                     ? 'bg-amber-600 text-white shadow'
                     : 'text-slate-700 dark:text-slate-300 hover:text-black dark:hover:text-white'
                 }`}
-                title="Tampilkan CV Khusus Backend Java Spring Boot (3 Halaman)"
+                title="Tampilkan CV Khusus Backend Java Spring Boot (2 Halaman)"
               >
                 <Server size={13} /> Backend (Java)
               </button>
@@ -797,7 +781,7 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                     ? 'bg-emerald-600 text-white shadow'
                     : 'text-slate-700 dark:text-slate-300 hover:text-black dark:hover:text-white'
                 }`}
-                title="Tampilkan CV Khusus Frontend & Mobile (3 Halaman)"
+                title="Tampilkan CV Khusus Frontend & Mobile (2 Halaman)"
               >
                 <Cpu size={13} /> Front End & Mobile
               </button>
@@ -924,7 +908,7 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                       <User size={14} className="text-slate-900 print:w-3 print:h-3" /> {currentRole.executiveSummaryTitle}
                     </h2>
                     <span className="text-[10px] print:text-[7.5px] font-mono font-bold text-slate-500 uppercase">
-                      {lang === 'en' ? `Target: ${activeRole.toUpperCase()} (Page 1 of ${activeRole === 'fullstack' ? '2' : '3'})` : `Target: ${activeRole.toUpperCase()} (Halaman 1 dari ${activeRole === 'fullstack' ? '2' : '3'})`}
+                      {lang === 'en' ? `Target: ${activeRole.toUpperCase()} (Page 1 of 2)` : `Target: ${activeRole.toUpperCase()} (Halaman 1 dari 2)`}
                     </span>
                   </div>
                   <p className="text-slate-800 text-xs sm:text-sm print:text-[9.5px] leading-relaxed print:leading-normal font-medium text-justify">
@@ -1090,11 +1074,7 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                             rel="noreferrer"
                             className="group rounded-lg border border-slate-300 bg-white overflow-hidden hover:border-sky-600 transition-colors flex flex-col print:break-inside-avoid"
                           >
-                            <div
-                              className={`relative aspect-[4/3] w-full bg-slate-50 overflow-hidden ${
-                                activeRole === 'fullstack' ? 'print:h-[82px] print:aspect-auto' : 'print:h-[108px] print:aspect-auto'
-                              }`}
-                            >
+                            <div className="relative aspect-[4/3] w-full bg-slate-50 overflow-hidden print:h-[108px] print:aspect-auto">
                               <Image
                                 src={cert.img}
                                 alt={cert.label}
@@ -1112,28 +1092,6 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                     </div>
                   );
                 })()}
-
-                {/* PILLAR 1 FOR FULLSTACK */}
-                {activeRole === 'fullstack' && (
-                  <div className="space-y-1.5 print:space-y-0.5 print:break-inside-avoid">
-                    <div className="flex items-center justify-between border-b border-slate-800 pb-0.5">
-                      <h3 className="font-extrabold text-slate-900 text-xs print:text-[9.5px] uppercase tracking-wide">
-                        {lang === 'en' ? 'Pillar 1: Backend Systems & Distributed Services' : 'Pilar 1: Sistem Backend & Arsitektur Cloud'}
-                      </h3>
-                      <span className="text-[9px] print:text-[7.5px] font-mono font-bold text-slate-500 uppercase">
-                        6 Repos
-                      </span>
-                    </div>
-                    <div className="space-y-1.5 print:space-y-0.5 text-slate-700">
-                      <RepoItem name="grpc" url="https://github.com/mazkev/grpc" tech="Go 1.26, gRPC/Protobuf, Kafka KRaft, RabbitMQ, Redis, OTel, Jaeger, K8s/Helm" lang={lang} />
-                      <RepoItem name="test-java" url="https://github.com/mazkev/test-java" tech="Java 21 Virtual Threads, Spring Boot 3.3, Oracle 23ai, Redis, RabbitMQ, Zipkin" lang={lang} />
-                      <RepoItem name="go-pro" url="https://github.com/mazkev/go-pro" tech="Go 1.26, Gin, GORM, 4-Layer Clean Arch, JWT, Table-Driven Tests, Docker" lang={lang} />
-                      <RepoItem name="go-banking-core-system" url="https://github.com/mazkev/go-banking-core-system" tech="Go, Echo, PostgreSQL, ACID Row Locks, Bcrypt PIN, Swagger UI" lang={lang} />
-                      <RepoItem name="go-ecommerce-gateway-engine" url="https://github.com/mazkev/go-ecommerce-gateway-engine" tech="Go 1.26, Gin, MongoDB, Reverse Proxy, Swagger OpenAPI" lang={lang} />
-                      <RepoItem name="hono-ecommerce-engine" url="https://github.com/mazkev/hono-ecommerce-engine" tech="Bun Runtime, Hono v4, Drizzle ORM, WebSocket Live Chat, SQLite" lang={lang} />
-                    </div>
-                  </div>
-                )}
               </div>
 
               {/* FOOTER PAGE 1 */}
@@ -1141,9 +1099,7 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                 <span>Kevin Eka Pratama • {currentRole.roleTitle}</span>
                 <span>kevinekapratama@gmail.com • +62 (813) 2661-2344</span>
                 <span className="font-bold">
-                  {lang === 'en' 
-                    ? `Page 1 of ${activeRole === 'fullstack' ? '2' : '3'} (${activeRole === 'fullstack' ? 'Executive Profile & Pillar 1 Architecture' : 'Executive Profile'})` 
-                    : `Halaman 1 dari ${activeRole === 'fullstack' ? '2' : '3'} (${activeRole === 'fullstack' ? 'Profil Eksekutif & Arsitektur Pilar 1' : 'Profil Eksekutif'})`}
+                  {lang === 'en' ? 'Page 1 of 2' : 'Halaman 1 dari 2'}
                 </span>
               </div>
             </div>
@@ -1152,38 +1108,31 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
             <div className="no-print my-8 py-3 border-y-2 border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-between text-xs font-mono text-slate-500">
               <span className="font-bold uppercase tracking-wider flex items-center gap-2 text-slate-900 dark:text-white">
                 <LayoutGrid size={15} className="text-sky-600 dark:text-sky-400" />
-                {activeRole === 'fullstack'
-                  ? (lang === 'id' ? 'Halaman 2: Pilar 2 & 3 + Showcase 8 Platform Fullstack' : 'Page 2: Pillars 2 & 3 + 8 Flagship Fullstack Systems')
-                  : (lang === 'id' ? `Halaman 2: Direktori Proyek Khusus (${activeRole.toUpperCase()})` : `Page 2: Dedicated Project Directory (${activeRole.toUpperCase()})`)}
+                {lang === 'id'
+                  ? `Halaman 2: 6 Proyek Unggulan (${currentRole.roleTitle})`
+                  : `Page 2: 6 Selected Flagship Projects (${currentRole.roleTitle})`}
               </span>
               <span className="bg-slate-200 dark:bg-slate-800 px-2 py-0.5 rounded text-[10px] font-bold text-slate-700 dark:text-slate-300">
-                Page 2 of {activeRole === 'fullstack' ? '2' : '3'}
+                Page 2 of 2
               </span>
             </div>
 
             <div className="page-break" />
 
             {/* ========================================================= */}
-            {/* PAGE 2: TECHNICAL PROJECT & REPOSITORY DIRECTORY          */}
-            {/* ========================================================= */}
-            {/* ========================================================= */}
-            {/* PAGE 2: TECHNICAL PROJECT & REPOSITORY DIRECTORY          */}
+            {/* PAGE 2: 6 SELECTED FLAGSHIP PROJECTS (NO DUPLICATION)     */}
             {/* ========================================================= */}
             <div className="print-page flex flex-col justify-between pt-2 print:pt-0">
-              <div className="space-y-3.5 print:space-y-2">
+              <div className="space-y-4 print:space-y-2.5">
                 {/* PAGE 2 HEADER */}
-                <div className="border-b-2 border-slate-900 pb-2 print:pb-1 flex justify-between items-baseline gap-2">
+                <div className="border-b-2 border-slate-900 pb-2 print:pb-1.5 flex justify-between items-baseline gap-2">
                   <div>
                     <h2 className="text-sm md:text-base print:text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
                       <LayoutGrid size={16} className="text-slate-900 print:w-3 print:h-3" />
-                      {activeRole === 'fullstack'
-                        ? (lang === 'en' ? 'Fullstack Platforms, Frontend Workstations & Showcase' : 'Platform Fullstack, Aplikasi Web & Showcase Sistem')
-                        : currentRole.page2Title}
+                      {lang === 'en' ? 'Selected Flagship Projects (Top 6)' : '6 Proyek Unggulan Terpilih'}
                     </h2>
                     <p className="text-[11px] print:text-[8px] font-bold text-slate-600">
-                      {activeRole === 'fullstack'
-                        ? (lang === 'en' ? 'Pillars 2 & 3 Engineering Catalog + 8 Flagship Live Platforms' : 'Katalog Rekayasa Pilar 2 & 3 + 8 Platform Produksi Unggulan')
-                        : currentRole.page2Subtitle}
+                      {currentRole.page2Subtitle}
                     </p>
                   </div>
                   <span className="text-[10px] print:text-[7.5px] font-mono font-bold text-slate-500 uppercase">
@@ -1191,374 +1140,68 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                   </span>
                 </div>
 
-                {/* ROLE-SPECIFIC REPOSITORY DIRECTORY */}
-                {activeRole === 'backend-go' && (
-                  <div className="space-y-2.5 print:space-y-1.5">
-                    {/* PILLAR 1: Distributed Go & Clean Architecture Engines */}
-                    <div className="space-y-1.5 print:space-y-0.5 print:break-inside-avoid">
-                      <div className="border-b border-slate-800 pb-0.5">
-                        <h3 className="font-extrabold text-slate-900 text-xs print:text-[9.5px] uppercase tracking-wide">
-                          {lang === 'en' ? 'Pillar 1: Go Microservices & Clean Architecture Systems' : 'Pilar 1: Microservices Go & Sistem Clean Architecture'}
-                        </h3>
+                {/* 2x3 FLAGSHIP PROJECTS GRID */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 print:gap-2.5">
+                  {roleData[activeRole].visualCards.slice(0, 6).map((p, idx) => (
+                    <div
+                      key={idx}
+                      className="border border-slate-300 rounded-xl overflow-hidden bg-white flex flex-col justify-between print:break-inside-avoid shadow-sm print:shadow-none"
+                    >
+                      <div>
+                        <div className="w-full bg-slate-100 border-b border-slate-200 relative overflow-hidden h-32 sm:h-36 print:h-[115px]">
+                          <Image
+                            src={p.img}
+                            alt={p.title}
+                            width={520}
+                            height={260}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <div className="p-3 print:p-2 space-y-1">
+                          <div className="flex justify-between items-center gap-1.5">
+                            <span className="font-extrabold text-slate-900 text-xs sm:text-[13px] print:text-[9px] leading-tight truncate">
+                              {p.title}
+                            </span>
+                            <span className="text-[8.5px] print:text-[6.8px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 text-slate-800 uppercase flex-shrink-0">
+                              {p.cat}
+                            </span>
+                          </div>
+                          <div className="text-[10px] print:text-[7.3px] font-mono font-bold text-sky-800 truncate">
+                            {p.tech}
+                          </div>
+                          <p className="text-[11px] print:text-[7.8px] text-slate-700 font-medium leading-relaxed print:leading-snug line-clamp-3">
+                            {lang === 'en' ? p.descEn : p.descId}
+                          </p>
+                        </div>
                       </div>
-                      <div className="space-y-1.5 print:space-y-0.5 text-slate-700">
-                        <RepoItem name="grpc" url="https://github.com/mazkev/grpc" tech="Go 1.26, gRPC/Protobuf, Kafka KRaft, RabbitMQ, Redis, OTel, Jaeger, K8s/Helm" lang={lang} />
-                        <RepoItem name="go-pro" url="https://github.com/mazkev/go-pro" tech="Go 1.26, Gin, GORM, 4-Layer Clean Arch, JWT, Table-Driven Tests, Docker" lang={lang} />
-                        <RepoItem name="go-banking-core-system" url="https://github.com/mazkev/go-banking-core-system" tech="Go, Echo, PostgreSQL, ACID Row-Level Locks, Bcrypt PIN, Swagger UI" lang={lang} />
-                        <RepoItem name="go-distributed-microservices-lab" url="https://github.com/mazkev/go-distributed-microservices-lab" tech="Go, gRPC, Protobuf, RabbitMQ, Redis, Worker Pools, Docker" lang={lang} />
-                        <RepoItem name="go-clean-arch" url="https://github.com/mazkev/go-clean-arch" tech="Go, Clean Architecture (DDD), Domain/Usecase/Repository, PostgreSQL" lang={lang} />
-                        <RepoItem name="go-ecommerce-gateway-engine" url="https://github.com/mazkev/go-ecommerce-gateway-engine" tech="Go 1.26, Gin, MongoDB, Reverse Proxy, Swagger OpenAPI" lang={lang} />
-                        <RepoItem name="go-rest-api-enterprise" url="https://github.com/mazkev/go-rest-api-enterprise" tech="Go, Gin, GORM, Redis Cache-Aside, Zap Structured Logging, Docker" lang={lang} />
+                      <div className="px-3 py-2 print:px-2 print:py-1 border-t border-slate-200 bg-slate-50 flex items-center justify-between text-[10px] print:text-[7px] font-mono">
+                        <a
+                          href={p.link}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-sky-700 hover:text-sky-900 hover:underline flex items-center gap-1 truncate font-bold"
+                        >
+                          <span className="truncate">{p.label}</span>
+                          <ExternalLink size={10} className="opacity-80 flex-shrink-0" />
+                        </a>
                       </div>
                     </div>
+                  ))}
+                </div>
 
-                    {/* PILLAR 2: Go Fullstack Platforms */}
-                    <div className="space-y-1.5 print:space-y-0.5 print:break-inside-avoid">
-                      <div className="border-b border-slate-800 pb-0.5">
-                        <h3 className="font-extrabold text-slate-900 text-xs print:text-[9.5px] uppercase tracking-wide">
-                          {lang === 'en' ? 'Pillar 2: Go + React Fullstack Commerce Platforms' : 'Pilar 2: Platform Fullstack Go + React'}
-                        </h3>
-                      </div>
-                      <div className="space-y-1.5 print:space-y-0.5 text-slate-700">
-                        <RepoItem name="go-react-c2c-marketplace" url="https://github.com/mazkev/go-react-c2c-marketplace" tech="Go Clean Arch, Gin, GORM, PostgreSQL, React 19, Escrow Checkout" lang={lang} />
-                        <RepoItem name="go-clean-marketplace-fullstack" url="https://github.com/mazkev/go-clean-marketplace-fullstack" tech="Go 1.25, Gin, Clean Architecture, MongoDB NoSQL, React 19, Docker Compose" lang={lang} />
-                        <RepoItem name="tokopedia-react-storefront" url="https://github.com/mazkev/tokopedia-react-storefront" tech="Go REST API Backend, PostgreSQL, React 19, TypeScript" lang={lang} />
-                      </div>
-                    </div>
-
-                    {/* PILLAR 3: Supporting Cloud APIs & Gateways */}
-                    <div className="space-y-1.5 print:space-y-0.5 print:break-inside-avoid">
-                      <div className="border-b border-slate-800 pb-0.5">
-                        <h3 className="font-extrabold text-slate-900 text-xs print:text-[9.5px] uppercase tracking-wide">
-                          {lang === 'en' ? 'Pillar 3: Supporting Cloud APIs, Gateways & Webhooks' : 'Pilar 3: API Cloud Pendukung, Gateway & Webhook'}
-                        </h3>
-                      </div>
-                      <div className="space-y-1.5 print:space-y-0.5 text-slate-700">
-                        <RepoItem name="AI-api-manager" url="https://github.com/mazkev/AI-api-manager" tech="Reverse Proxy Gateway, Redis Rate Limiting, API Key Auth, Token Quotas" lang={lang} />
-                        <RepoItem name="hono-ecommerce-engine" url="https://github.com/mazkev/hono-ecommerce-engine" tech="Bun Runtime, Hono v4, Drizzle ORM, WebSocket Live Chat, OpenAPI" lang={lang} />
-                        <RepoItem name="express-prisma-payment-api" url="https://github.com/mazkev/express-prisma-payment-api" tech="Midtrans Webhook Verification, PDFKit Invoicing, Redis, Nodemailer" lang={lang} />
-                      </div>
-                    </div>
+                {/* PORTFOLIO DIRECTORY CTA */}
+                <div className="p-3 print:p-2 rounded-lg bg-slate-50 border border-slate-300 text-[11px] print:text-[8px] text-slate-800 font-medium leading-relaxed flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                  <div>
+                    <strong>{lang === 'en' ? 'More Projects & Credentials: ' : 'Portofolio & Sertifikat Lengkap: '}</strong>
+                    {lang === 'en'
+                      ? 'Explore 87 curated repositories, 26 live Vercel demos, and 36 verified certificates online.'
+                      : 'Jelajahi 87 repositori terkurasi, 26 live demo Vercel, dan 36 sertifikat terverifikasi secara online.'}
                   </div>
-                )}
-
-                {activeRole === 'backend-java' && (
-                  <div className="space-y-2.5 print:space-y-1.5">
-                    {/* PILLAR 1: Java & Spring Boot Enterprise Systems */}
-                    <div className="space-y-1.5 print:space-y-0.5 print:break-inside-avoid">
-                      <div className="border-b border-slate-800 pb-0.5">
-                        <h3 className="font-extrabold text-slate-900 text-xs print:text-[9.5px] uppercase tracking-wide">
-                          {lang === 'en' ? 'Pillar 1: Java 17/21 & Spring Boot 3.3 Systems' : 'Pilar 1: Sistem Java 17/21 & Spring Boot 3.3'}
-                        </h3>
-                      </div>
-                      <div className="space-y-1.5 print:space-y-0.5 text-slate-700">
-                        <RepoItem name="test-java" url="https://github.com/mazkev/test-java" tech="Java 21 Virtual Threads, Spring Boot 3.3, Spring Security 6, Oracle 23ai, Redis 7, RabbitMQ, Zipkin" lang={lang} />
-                        <RepoItem name="spring-boot-enterprise-platform" url="https://github.com/mazkev/spring-boot-enterprise-platform" tech="Java 17, Spring Boot 3.3, Spring Security JWT, AOP Logging, Bucket4j, MongoDB, Docker" lang={lang} />
-                        <RepoItem name="java-spring-commerce-platform" url="https://github.com/mazkev/java-spring-commerce-platform" tech="Java 17, Spring Boot 3.3, Vue 3 Pinia, OpenPDF, Apache POI, PostgreSQL" lang={lang} />
-                        <RepoItem name="spring-boot-book-manager-api" url="https://github.com/mazkev/spring-boot-book-manager-api" tech="Java 17, Spring Boot 3.3, Spring Data MongoDB, Multi-field Search, OpenAPI 3.0" lang={lang} />
-                      </div>
-                    </div>
-
-                    {/* PILLAR 2: Supporting Enterprise APIs, Gateways & Messaging */}
-                    <div className="space-y-1.5 print:space-y-0.5 print:break-inside-avoid">
-                      <div className="border-b border-slate-800 pb-0.5">
-                        <h3 className="font-extrabold text-slate-900 text-xs print:text-[9.5px] uppercase tracking-wide">
-                          {lang === 'en' ? 'Pillar 2: API Gateways, Payment Webhooks & Caching Services' : 'Pilar 2: API Gateway, Payment Webhook & Layanan Cache'}
-                        </h3>
-                      </div>
-                      <div className="space-y-1.5 print:space-y-0.5 text-slate-700">
-                        <RepoItem name="AI-api-manager" url="https://github.com/mazkev/AI-api-manager" tech="Reverse Proxy Gateway, Redis Rate Limiting, API Key Auth, Latency Analytics" lang={lang} />
-                        <RepoItem name="express-prisma-payment-api" url="https://github.com/mazkev/express-prisma-payment-api" tech="Midtrans Webhook Verification, PDFKit Invoicing, Redis, Nodemailer" lang={lang} />
-                        <RepoItem name="express-realtime-api-service" url="https://github.com/mazkev/express-realtime-api-service" tech="Socket.IO Broadcasting, Dual DB (MongoDB + MySQL), Structured Logging" lang={lang} />
-                        <RepoItem name="express-redis-url-shortener" url="https://github.com/mazkev/express-redis-url-shortener" tech="Redis Cache-Aside Pattern, Sub-millisecond Redirects, MongoDB" lang={lang} />
-                      </div>
-                    </div>
-
-                    {/* PILLAR 3: Distributed Systems & Concurrency Reference */}
-                    <div className="space-y-1.5 print:space-y-0.5 print:break-inside-avoid">
-                      <div className="border-b border-slate-800 pb-0.5">
-                        <h3 className="font-extrabold text-slate-900 text-xs print:text-[9.5px] uppercase tracking-wide">
-                          {lang === 'en' ? 'Pillar 3: Distributed Systems & Concurrency Reference' : 'Pilar 3: Referensi Sistem Terdistribusi & Konkurensi'}
-                        </h3>
-                      </div>
-                      <div className="space-y-1.5 print:space-y-0.5 text-slate-700">
-                        <RepoItem name="grpc" url="https://github.com/mazkev/grpc" tech="gRPC/Protobuf, Kafka KRaft, RabbitMQ, Redis, OpenTelemetry, Jaeger, Prometheus" lang={lang} />
-                        <RepoItem name="go-banking-core-system" url="https://github.com/mazkev/go-banking-core-system" tech="PostgreSQL ACID Transactions, Row-Level Locks (SELECT FOR UPDATE), Audit Ledger" lang={lang} />
-                        <RepoItem name="hono-ecommerce-engine" url="https://github.com/mazkev/hono-ecommerce-engine" tech="Bun Runtime, Hono v4, Drizzle ORM, WebSocket Live Chat, OpenAPI" lang={lang} />
-                      </div>
-                    </div>
+                  <div className="flex flex-wrap gap-3 font-mono font-bold text-sky-700 flex-shrink-0">
+                    <a href="https://mazkev.vercel.app" target="_blank" rel="noreferrer" className="hover:underline">mazkev.vercel.app</a>
+                    <a href="https://github.com/mazkev" target="_blank" rel="noreferrer" className="hover:underline">github.com/mazkev</a>
+                    <a href="https://mazkev.vercel.app/certificates" target="_blank" rel="noreferrer" className="hover:underline">/certificates</a>
                   </div>
-                )}
-
-                {activeRole === 'frontend' && (
-                  <div className="space-y-2.5 print:space-y-1.5">
-                    <div className="space-y-1.5 print:space-y-0.5 print:break-inside-avoid">
-                      <div className="border-b border-slate-800 pb-0.5">
-                        <h3 className="font-extrabold text-slate-900 text-xs print:text-[9.5px] uppercase tracking-wide">
-                          {lang === 'en' ? 'Flagship Frontend Web Applications & Interactive Workstations' : 'Aplikasi Web Unggulan & Workstation Grafis'}
-                        </h3>
-                      </div>
-                      <div className="space-y-1.5 print:space-y-0.5 text-slate-700">
-                        <RepoItem name="openeditpro" url="https://github.com/mazkev/openeditpro" tech="React 19, TypeScript, HTML5 Canvas, Web Audio API, MediaRecorder" lang={lang} />
-                        <RepoItem name="react-canva-design-studio" url="https://github.com/mazkev/react-canva-design-studio" tech="React 19, TypeScript, React-Konva (60 FPS Infinite Canvas), Tailwind CSS" lang={lang} />
-                        <RepoItem name="react-psiko-app" url="https://github.com/mazkev/react-psiko-app" tech="React, Vite, JavaScript, SVG Figural Tests, Auto Scoring & PDF/JSON Export" lang={lang} />
-                        <RepoItem name="angular-marketplace-storefront" url="https://github.com/mazkev/angular-marketplace-storefront" tech="Angular 19, TypeScript, Reactive Signals, RxJS Event Streams, Tailwind CSS" lang={lang} />
-                        <RepoItem name="nextjs-spotify-music-player" url="https://github.com/mazkev/nextjs-spotify-music-player" tech="Next.js 16, TypeScript, Web Audio API, Canvas Visualizer, Tailwind CSS" lang={lang} />
-                        <RepoItem name="nextjs-nexus-workspace-studio" url="https://github.com/mazkev/nextjs-nexus-workspace-studio" tech="Next.js 16, React 19, dnd-kit Kanban, TanStack Table, Konva 2D" lang={lang} />
-                      </div>
-                    </div>
-
-                    <div className="space-y-1.5 print:space-y-0.5 print:break-inside-avoid">
-                      <div className="border-b border-slate-800 pb-0.5">
-                        <h3 className="font-extrabold text-slate-900 text-xs print:text-[9.5px] uppercase tracking-wide">
-                          {lang === 'en' ? 'Cross-Platform Mobile Applications' : 'Aplikasi Mobile Cross-Platform'}
-                        </h3>
-                      </div>
-                      <div className="space-y-1.5 print:space-y-0.5 text-slate-700">
-                        <RepoItem name="treveloka-react-native-expo" url="https://github.com/mazkev/treveloka-react-native-expo" tech="React Native 0.85, Expo Router, TypeScript, Gemini AI API Assistant" lang={lang} />
-                        <RepoItem name="tiktok-clone-react-native-expo" url="https://github.com/mazkev/tiktok-clone-react-native-expo" tech="React Native, Expo Video Autoplay, Camera API, Interactive UI" lang={lang} />
-                        <RepoItem name="flutter-grab-superapp-clone" url="https://github.com/mazkev/flutter-grab-superapp-clone" tech="Flutter 3, Dart, Riverpod 3, OpenStreetMap Live Driver Tracking" lang={lang} />
-                      </div>
-                    </div>
-
-                    {/* 12 LIVE DEPLOYMENTS TABLE */}
-                    <div className="space-y-1 print:space-y-0.5 print:break-inside-avoid">
-                      <div className="flex items-center justify-between border-b border-slate-800 pb-0.5">
-                        <h3 className="text-xs print:text-[9.5px] font-extrabold uppercase tracking-wide text-slate-900">
-                          {lang === 'en' ? '12 Verified Cloud Deployments (HTTP 200 OK on Vercel)' : '12 Aplikasi Aktif Terverifikasi di Cloud (Vercel)'}
-                        </h3>
-                        <span className="text-[9px] print:text-[7.5px] font-mono font-bold text-emerald-700 uppercase">
-                          {lang === 'en' ? 'Clickable Live Demos' : 'Dapat Diuji Langsung'}
-                        </span>
-                      </div>
-                      <div className="grid grid-cols-2 gap-1 text-[10px] print:text-[8px] font-mono">
-                        <div className="p-1 rounded bg-slate-50 border border-slate-200 flex justify-between items-center">
-                          <strong>1. SE Marketplace C2C:</strong>
-                          <a href="https://semarketplace.vercel.app" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">semarketplace.vercel.app</a>
-                        </div>
-                        <div className="p-1 rounded bg-slate-50 border border-slate-200 flex justify-between items-center">
-                          <strong>2. Nexus Workspace Studio:</strong>
-                          <a href="https://nexus-project-mu.vercel.app" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">nexus-project-mu.vercel.app</a>
-                        </div>
-                        <div className="p-1 rounded bg-slate-50 border border-slate-200 flex justify-between items-center">
-                          <strong>3. Spotify Music Player:</strong>
-                          <a href="https://spotify-clonez.vercel.app" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">spotify-clonez.vercel.app</a>
-                        </div>
-                        <div className="p-1 rounded bg-slate-50 border border-slate-200 flex justify-between items-center">
-                          <strong>4. Indofooty Match Hub:</strong>
-                          <a href="https://indofooty.vercel.app" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">indofooty.vercel.app</a>
-                        </div>
-                        <div className="p-1 rounded bg-slate-50 border border-slate-200 flex justify-between items-center">
-                          <strong>5. Canva Design Studio:</strong>
-                          <a href="https://canva-clone-fawn.vercel.app" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">canva-clone-fawn.vercel.app</a>
-                        </div>
-                        <div className="p-1 rounded bg-slate-50 border border-slate-200 flex justify-between items-center">
-                          <strong>6. Trello Kanban Suite:</strong>
-                          <a href="https://trello-azure-five.vercel.app" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">trello-azure-five.vercel.app</a>
-                        </div>
-                        <div className="p-1 rounded bg-slate-50 border border-slate-200 flex justify-between items-center">
-                          <strong>7. MarketX Angular Store:</strong>
-                          <a href="https://market-x-angular.vercel.app" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">market-x-angular.vercel.app</a>
-                        </div>
-                        <div className="p-1 rounded bg-slate-50 border border-slate-200 flex justify-between items-center">
-                          <strong>8. HubSpot Enterprise CRM:</strong>
-                          <a href="https://hub-spot-clone-five.vercel.app" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">hub-spot-clone-five.vercel.app</a>
-                        </div>
-                        <div className="p-1 rounded bg-slate-50 border border-slate-200 flex justify-between items-center">
-                          <strong>9. Tokopedia React Store:</strong>
-                          <a href="https://tokopedia-react.vercel.app" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">tokopedia-react.vercel.app</a>
-                        </div>
-                        <div className="p-1 rounded bg-slate-50 border border-slate-200 flex justify-between items-center">
-                          <strong>10. Vue 3 Luxury E-Commerce:</strong>
-                          <a href="https://aplikasi-vue.vercel.app" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">aplikasi-vue.vercel.app</a>
-                        </div>
-                        <div className="p-1 rounded bg-slate-50 border border-slate-200 flex justify-between items-center">
-                          <strong>11. Learn Go Code Sandbox:</strong>
-                          <a href="https://learn-go-app-swart.vercel.app" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">learn-go-app-swart.vercel.app</a>
-                        </div>
-                        <div className="p-1 rounded bg-slate-50 border border-slate-200 flex justify-between items-center">
-                          <strong>12. Developer Portfolio:</strong>
-                          <a href="https://mazkev.vercel.app" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">mazkev.vercel.app</a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {activeRole === 'fullstack' && (
-                  <div className="space-y-2 print:space-y-1">
-                    {/* PILLARS 2 & 3 SIDE-BY-SIDE IN 2 COLUMNS */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 print:gap-2">
-                      {/* PILLAR 2 */}
-                      <div className="bg-slate-50 border border-slate-300 print:border-slate-400 rounded-md p-2 print:p-1.5 space-y-1 print:space-y-0.5 print:break-inside-avoid flex flex-col justify-between shadow-sm print:shadow-none">
-                        <div>
-                          <div className="border-b border-slate-800 pb-0.5 flex justify-between items-center mb-1">
-                            <h3 className="font-extrabold text-slate-900 text-xs print:text-[8.8px] uppercase tracking-wide">
-                              {lang === 'en' ? 'Pillar 2: Fullstack & Mobile Platforms' : 'Pilar 2: Platform Fullstack & Mobile'}
-                            </h3>
-                            <span className="text-[9px] print:text-[7px] font-mono font-bold text-slate-700 uppercase bg-slate-200 px-1 py-0.2 rounded border border-slate-300">6 Repos</span>
-                          </div>
-                          <div className="space-y-1 print:space-y-0.5 text-slate-800">
-                            <RepoItem name="baye-ecommerce-marketplace" url="https://github.com/mazkev/baye-ecommerce-marketplace" tech="Next.js 16, React 19, LibSQL Serverless, QR Invoices" lang={lang} />
-                            <RepoItem name="tokopedia-react-storefront" url="https://github.com/mazkev/tokopedia-react-storefront" tech="React 19, TypeScript, Go REST API Backend, PostgreSQL" lang={lang} />
-                            <RepoItem name="laravel-hrms-platform" url="https://github.com/mazkev/laravel-hrms-platform" tech="Laravel 12, PHP 8.3, MySQL, GPS Attendance, Payroll" lang={lang} />
-                            <RepoItem name="java-spring-commerce-platform" url="https://github.com/mazkev/java-spring-commerce-platform" tech="Java 17, Spring Boot 3.3, Vue 3, Pinia, PostgreSQL" lang={lang} />
-                            <RepoItem name="treveloka-react-native-expo" url="https://github.com/mazkev/treveloka-react-native-expo" tech="React Native 0.85, Expo Router, Gemini AI Assistant" lang={lang} />
-                            <RepoItem name="flutter-grab-superapp-clone" url="https://github.com/mazkev/flutter-grab-superapp-clone" tech="Flutter 3, Dart, Riverpod 3, Driver Tracking" lang={lang} />
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* PILLAR 3 */}
-                      <div className="bg-slate-50 border border-slate-300 print:border-slate-400 rounded-md p-2 print:p-1.5 space-y-1 print:space-y-0.5 print:break-inside-avoid flex flex-col justify-between shadow-sm print:shadow-none">
-                        <div>
-                          <div className="border-b border-slate-800 pb-0.5 flex justify-between items-center mb-1">
-                            <h3 className="font-extrabold text-slate-900 text-xs print:text-[8.8px] uppercase tracking-wide">
-                              {lang === 'en' ? 'Pillar 3: Modern Frontend Workstations' : 'Pilar 3: Aplikasi Frontend Modern'}
-                            </h3>
-                            <span className="text-[9px] print:text-[7px] font-mono font-bold text-slate-700 uppercase bg-slate-200 px-1 py-0.2 rounded border border-slate-300">6 Repos</span>
-                          </div>
-                          <div className="space-y-1 print:space-y-0.5 text-slate-800">
-                            <RepoItem name="openeditpro" url="https://github.com/mazkev/openeditpro" tech="React 19, TypeScript, HTML5 Canvas, Web Audio API, MediaRecorder" lang={lang} />
-                            <RepoItem name="react-canva-design-studio" url="https://github.com/mazkev/react-canva-design-studio" tech="React 19, TypeScript, React-Konva 60 FPS, Canvas Export" lang={lang} />
-                            <RepoItem name="react-psiko-app" url="https://github.com/mazkev/react-psiko-app" tech="React, Vite, SVG Figural Tests, Auto Scoring, PDF/JSON Export" lang={lang} />
-                            <RepoItem name="angular-marketplace-storefront" url="https://github.com/mazkev/angular-marketplace-storefront" tech="Angular 19, TypeScript, Signals, RxJS Event Streams" lang={lang} />
-                            <RepoItem name="nextjs-spotify-music-player" url="https://github.com/mazkev/nextjs-spotify-music-player" tech="Next.js 16, TypeScript, Web Audio API Canvas Visualizer" lang={lang} />
-                            <RepoItem name="react-trello-kanban-suite" url="https://github.com/mazkev/react-trello-kanban-suite" tech="React 19, TypeScript, Zustand, Multi-axis Drag & Drop" lang={lang} />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* SHOWCASE 8 PLATFORM FULLSTACK UNGGULAN */}
-                    <div className="space-y-2 print:space-y-1 print:break-inside-avoid">
-                      <div className="border-b border-slate-800 pb-1 flex justify-between items-center">
-                        <h3 className="font-extrabold text-slate-900 text-xs sm:text-sm print:text-[9.8px] uppercase tracking-wide">
-                          {lang === 'en' ? 'Flagship Fullstack Systems Showcase (8 Selected Architectures)' : 'Showcase 8 Platform Fullstack Unggulan'}
-                        </h3>
-                        <span className="text-[10px] print:text-[7.5px] font-mono font-bold text-slate-500 uppercase">
-                          {lang === 'en' ? 'Live Deployments & Monorepos' : 'Aplikasi Live & Monorepo'}
-                        </span>
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 print:gap-2">
-                        {roleData.fullstack.visualCards.map((p, idx) => (
-                          <div
-                            key={idx}
-                            className="border border-slate-300 print:border-slate-400 rounded-lg p-2.5 print:p-1.5 bg-white flex flex-col justify-between print:break-inside-avoid shadow-sm print:shadow-none hover:border-slate-400 transition-colors h-full"
-                          >
-                            <div className="flex gap-2.5 items-start">
-                              <div className="w-20 h-16 sm:w-24 sm:h-16 print:w-16 print:h-12 bg-slate-100 rounded-md overflow-hidden flex-shrink-0 border border-slate-300">
-                                <Image
-                                  src={p.img}
-                                  alt={p.title}
-                                  width={120}
-                                  height={80}
-                                  className="w-full h-full object-cover"
-                                />
-                              </div>
-                              <div className="flex-1 min-w-0 space-y-0.5">
-                                <div className="flex justify-between items-center gap-1">
-                                  <span className="font-extrabold text-slate-900 text-xs sm:text-[13px] print:text-[8.8px] leading-tight truncate">
-                                    {p.title}
-                                  </span>
-                                  <span className="text-[8px] print:text-[6.8px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-200 border border-slate-300 text-slate-900 uppercase flex-shrink-0">
-                                    {p.cat}
-                                  </span>
-                                </div>
-                                <div className="text-[9.5px] print:text-[7.2px] font-mono font-bold text-sky-800 truncate">
-                                  {p.tech}
-                                </div>
-                                <p className="text-[10.5px] print:text-[7.4px] text-slate-800 font-medium leading-normal line-clamp-3">
-                                  {lang === 'en' ? p.descEn : p.descId}
-                                </p>
-                              </div>
-                            </div>
-                            <div className="pt-1.5 mt-auto border-t border-slate-200 flex items-center justify-between text-[9px] print:text-[7px] font-mono">
-                              <a
-                                href={p.link}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="text-sky-700 hover:text-sky-900 hover:underline flex items-center gap-1 truncate font-bold"
-                              >
-                                <span>{p.label}</span>
-                                <ExternalLink size={9} className="opacity-80 flex-shrink-0" />
-                              </a>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* 12 LIVE DEPLOYMENTS TABLE */}
-                    <div className="space-y-1.5 print:space-y-0.5 print:break-inside-avoid">
-                      <div className="flex items-center justify-between border-b border-slate-800 pb-0.5">
-                        <h3 className="text-xs print:text-[9.2px] font-extrabold uppercase tracking-wide text-slate-900">
-                          {lang === 'en' ? '12 Verified Cloud Deployments (HTTP 200 OK on Vercel)' : '12 Aplikasi Aktif Terverifikasi di Cloud (Vercel)'}
-                        </h3>
-                        <span className="text-[9.5px] print:text-[7.5px] font-mono font-bold text-emerald-700 uppercase">
-                          {lang === 'en' ? 'Clickable Live Demos' : 'Dapat Diuji Langsung'}
-                        </span>
-                      </div>
-                      <div className="grid grid-cols-2 gap-1 text-[10px] print:text-[7.5px] font-mono">
-                        <div className="p-1 px-1.5 rounded bg-slate-50 border border-slate-200 flex justify-between items-center">
-                          <strong>1. SE Marketplace C2C:</strong>
-                          <a href="https://semarketplace.vercel.app" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">semarketplace.vercel.app</a>
-                        </div>
-                        <div className="p-1 px-1.5 rounded bg-slate-50 border border-slate-200 flex justify-between items-center">
-                          <strong>2. Nexus Workspace Studio:</strong>
-                          <a href="https://nexus-project-mu.vercel.app" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">nexus-project-mu.vercel.app</a>
-                        </div>
-                        <div className="p-1 px-1.5 rounded bg-slate-50 border border-slate-200 flex justify-between items-center">
-                          <strong>3. Spotify Music Player:</strong>
-                          <a href="https://spotify-clonez.vercel.app" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">spotify-clonez.vercel.app</a>
-                        </div>
-                        <div className="p-1 px-1.5 rounded bg-slate-50 border border-slate-200 flex justify-between items-center">
-                          <strong>4. Indofooty Match Hub:</strong>
-                          <a href="https://indofooty.vercel.app" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">indofooty.vercel.app</a>
-                        </div>
-                        <div className="p-1 px-1.5 rounded bg-slate-50 border border-slate-200 flex justify-between items-center">
-                          <strong>5. Canva Visual Design Studio:</strong>
-                          <a href="https://canva-clone-fawn.vercel.app" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">canva-clone-fawn.vercel.app</a>
-                        </div>
-                        <div className="p-1 px-1.5 rounded bg-slate-50 border border-slate-200 flex justify-between items-center">
-                          <strong>6. Trello Kanban Workspace:</strong>
-                          <a href="https://trello-azure-five.vercel.app" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">trello-azure-five.vercel.app</a>
-                        </div>
-                        <div className="p-1 px-1.5 rounded bg-slate-50 border border-slate-200 flex justify-between items-center">
-                          <strong>7. MarketX Angular Store:</strong>
-                          <a href="https://market-x-angular.vercel.app" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">market-x-angular.vercel.app</a>
-                        </div>
-                        <div className="p-1 px-1.5 rounded bg-slate-50 border border-slate-200 flex justify-between items-center">
-                          <strong>8. HubSpot Enterprise CRM:</strong>
-                          <a href="https://hub-spot-clone-five.vercel.app" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">hub-spot-clone-five.vercel.app</a>
-                        </div>
-                        <div className="p-1 px-1.5 rounded bg-slate-50 border border-slate-200 flex justify-between items-center">
-                          <strong>9. Tokopedia React Store:</strong>
-                          <a href="https://tokopedia-react.vercel.app" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">tokopedia-react.vercel.app</a>
-                        </div>
-                        <div className="p-1 px-1.5 rounded bg-slate-50 border border-slate-200 flex justify-between items-center">
-                          <strong>10. Vue 3 Luxury E-Commerce:</strong>
-                          <a href="https://aplikasi-vue.vercel.app" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">aplikasi-vue.vercel.app</a>
-                        </div>
-                        <div className="p-1 px-1.5 rounded bg-slate-50 border border-slate-200 flex justify-between items-center">
-                          <strong>11. Learn Go Code Sandbox:</strong>
-                          <a href="https://learn-go-app-swart.vercel.app" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">learn-go-app-swart.vercel.app</a>
-                        </div>
-                        <div className="p-1 px-1.5 rounded bg-slate-50 border border-slate-200 flex justify-between items-center">
-                          <strong>12. Developer Portfolio:</strong>
-                          <a href="https://mazkev.vercel.app" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">mazkev.vercel.app</a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* AUDIT NOTE */}
-                <div className="p-2 print:p-1.5 rounded bg-slate-100 border border-slate-300 text-[10px] print:text-[8px] text-slate-800 font-medium leading-tight">
-                  <strong>{lang === 'en' ? 'Directory Audit Note: ' : 'Catatan Audit Direktori: '}</strong>
-                  {lang === 'en' 
-                    ? 'Full source code, commit history, and test suites for all repositories are publicly available at github.com/mazkev and interactive web workstation at mazkev.vercel.app.'
-                    : 'Seluruh source code, riwayat komit, dan dokumentasi arsitektur untuk seluruh repositori terverifikasi dapat diaudit publik pada github.com/mazkev dan workstation mazkev.vercel.app.'}
                 </div>
               </div>
 
@@ -1567,115 +1210,10 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                 <span>Kevin Eka Pratama • {currentRole.roleTitle}</span>
                 <span>mazkev.vercel.app • github.com/mazkev</span>
                 <span className="font-bold">
-                  {activeRole === 'fullstack'
-                    ? (lang === 'en' ? 'Page 2 of 2 (Pillars 2-3, Fullstack Showcase & Deployments)' : 'Halaman 2 dari 2 (Pilar 2-3, Showcase Fullstack & Deployment)')
-                    : (lang === 'en' ? 'Page 2 of 3 (Dedicated Directory)' : 'Halaman 2 dari 3 (Direktori Terdedikasi)')}
+                  {lang === 'en' ? 'Page 2 of 2' : 'Halaman 2 dari 2'}
                 </span>
               </div>
             </div>
-
-            {/* PAGE 3: VISUAL ANNEX FOR BACKEND & FRONTEND */}
-            {activeRole !== 'fullstack' && (
-              <>
-                {/* SCREEN DIVIDER */}
-                <div className="no-print my-8 py-3 border-y-2 border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-between text-xs font-mono text-slate-500">
-                  <span className="font-bold uppercase tracking-wider flex items-center gap-2 text-slate-900 dark:text-white">
-                    <FileText size={15} className="text-emerald-600 dark:text-emerald-400" />
-                    {lang === 'id' ? `Halaman 3: Lampiran Visual Portofolio (${activeRole.toUpperCase()})` : `Page 3: Dedicated Visual Project Annex (${activeRole.toUpperCase()})`}
-                  </span>
-                  <span className="bg-slate-200 dark:bg-slate-800 px-2 py-0.5 rounded text-[10px] font-bold text-slate-700 dark:text-slate-300">
-                    Page 3 of 3
-                  </span>
-                </div>
-
-                <div className="page-break" />
-
-                {/* ========================================================= */}
-                {/* PAGE 3: VISUAL PROJECT ANNEX (SHOWCASE GALLERY)           */}
-                {/* ========================================================= */}
-                <div className="print-page flex flex-col justify-between pt-2 print:pt-0">
-                  <div className="space-y-3 print:space-y-2">
-                    {/* PAGE 3 HEADER */}
-                    <div className="border-b-2 border-slate-900 pb-2 print:pb-1.5 flex justify-between items-baseline gap-2">
-                      <div>
-                        <h2 className="text-sm md:text-base print:text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
-                          <FileText size={16} className="text-slate-900 print:w-3 print:h-3" />
-                          {currentRole.page3Title}
-                        </h2>
-                        <p className="text-[11px] print:text-[8px] font-bold text-slate-600">
-                          {currentRole.page3Subtitle}
-                        </p>
-                      </div>
-                      <span className="text-[10px] print:text-[7.5px] font-mono font-bold text-slate-500 uppercase">
-                        mazkev.vercel.app
-                      </span>
-                    </div>
-
-                    {/* VISUAL CARDS GRID */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 print:gap-1">
-                      {roleData[activeRole].visualCards.map((p, idx) => (
-                        <div
-                          key={idx}
-                          className="border border-slate-300 rounded-lg overflow-hidden bg-white flex flex-col justify-between print:break-inside-avoid shadow-sm print:shadow-none"
-                        >
-                          <div className="w-full bg-slate-100 border-b border-slate-200 relative overflow-hidden h-20 sm:h-24 print:h-[44px]">
-                            <Image
-                              src={p.img}
-                              alt={p.title}
-                              width={400}
-                              height={180}
-                              className="w-full h-full object-cover"
-                            />
-                          </div>
-                          <div className="p-1.5 print:p-1 space-y-0.5">
-                            <div className="flex justify-between items-center gap-1">
-                              <span className="font-extrabold text-slate-900 text-xs print:text-[8.5px] leading-tight truncate">
-                                {p.title}
-                              </span>
-                              <span className="text-[8px] print:text-[6.8px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-800 uppercase flex-shrink-0">
-                                {p.cat}
-                              </span>
-                            </div>
-                            <div className="text-[8.5px] print:text-[6.8px] font-mono font-bold text-slate-600 truncate">
-                              {p.tech}
-                            </div>
-                            <p className="text-[10px] print:text-[7.2px] text-slate-700 font-medium leading-tight">
-                              {lang === 'en' ? p.descEn : p.descId}
-                            </p>
-                            <div className="pt-0.5 border-t border-slate-100 flex items-center gap-1 text-[9px] print:text-[6.8px] font-mono">
-                              <a
-                                href={p.link}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="text-sky-700 hover:underline flex items-center gap-0.5"
-                              >
-                                <span>{p.label}</span>
-                                <ExternalLink size={9} className="opacity-70" />
-                              </a>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* AUDIT NOTICE */}
-                    <div className="p-2 print:p-1.5 rounded bg-slate-100 border border-slate-300 text-[10px] print:text-[8px] text-slate-800 font-medium leading-tight">
-                      <strong>{lang === 'en' ? 'Interactive Demonstration & Source Code Audit: ' : 'Demonstrasi Interaktif & Audit Kode Sumber: '}</strong>
-                      {lang === 'en'
-                        ? 'Live deployments, interactive case studies, architectural documentation, and full source code are accessible at mazkev.vercel.app and github.com/mazkev.'
-                        : 'Seluruh demo aplikasi langsung, studi kasus interaktif, dokumentasi arsitektur, dan kode sumber dapat diakses publik pada mazkev.vercel.app dan github.com/mazkev.'}
-                    </div>
-                  </div>
-
-                  {/* FOOTER PAGE 3 */}
-                  <div className="border-t border-slate-300 pt-1.5 flex justify-between items-center text-[10px] print:text-[8px] font-mono text-slate-500 mt-2">
-                    <span>Kevin Eka Pratama • {currentRole.roleTitle}</span>
-                    <span>mazkev.vercel.app • github.com/mazkev</span>
-                    <span className="font-bold">Page 3 of 3 (Visual Project Annex)</span>
-                  </div>
-                </div>
-              </>
-            )}
 
           </div>
         </div>
