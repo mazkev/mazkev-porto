@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -37,6 +37,122 @@ const CATEGORIES: ('All' | CertificateCategory)[] = [
 
 function isPdfPath(path?: string): boolean {
   return Boolean(path && path.toLowerCase().endsWith('.pdf'));
+}
+
+function isEmbeddableUrl(url?: string): boolean {
+  return Boolean(url && url.includes('hackerrank.com/certificates/iframe/'));
+}
+
+function LazyCertificateIframe({
+  url,
+  title,
+  fallback,
+}: {
+  url: string;
+  title: string;
+  fallback: React.ReactNode;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || shouldLoad) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '250px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldLoad]);
+
+  return (
+    <div ref={containerRef} className="relative w-full h-full overflow-hidden">
+      {/* Cached fallback card visible until iframe finishes loading */}
+      <div
+        className={cn(
+          'absolute inset-0 transition-opacity duration-500',
+          loaded ? 'opacity-0 pointer-events-none' : 'opacity-100'
+        )}
+      >
+        {fallback}
+      </div>
+
+      {shouldLoad && (
+        <iframe
+          src={url}
+          title={title}
+          loading="lazy"
+          sandbox="allow-scripts allow-same-origin"
+          onLoad={() => setLoaded(true)}
+          className={cn(
+            'absolute top-0 left-0 border-0 bg-white pointer-events-none origin-top-left transition-opacity duration-500',
+            loaded ? 'opacity-100' : 'opacity-0'
+          )}
+          style={{
+            width: '250%',
+            height: '250%',
+            transform: 'scale(0.4)',
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+function getIssuerTheme(issuer: string): {
+  bg: string;
+  accent: string;
+  badge: string;
+  shortName: string;
+} {
+  const lower = issuer.toLowerCase();
+  if (lower.includes('hackerrank')) {
+    return {
+      bg: 'from-emerald-950 via-slate-900 to-emerald-900/80',
+      accent: 'text-emerald-400',
+      badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+      shortName: 'HackerRank',
+    };
+  }
+  if (lower.includes('dicoding')) {
+    return {
+      bg: 'from-slate-900 via-sky-950 to-blue-950',
+      accent: 'text-sky-400',
+      badge: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+      shortName: 'Dicoding',
+    };
+  }
+  if (lower.includes('skilvul')) {
+    return {
+      bg: 'from-amber-950/90 via-slate-900 to-yellow-950/70',
+      accent: 'text-amber-400',
+      badge: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+      shortName: 'Skilvul',
+    };
+  }
+  if (lower.includes('always ngoding')) {
+    return {
+      bg: 'from-indigo-950 via-slate-900 to-violet-950/80',
+      accent: 'text-indigo-400',
+      badge: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+      shortName: 'Always Ngoding',
+    };
+  }
+  return {
+    bg: 'from-slate-900 via-slate-800 to-slate-900',
+    accent: 'text-emerald-400',
+    badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+    shortName: issuer,
+  };
 }
 
 export default function CertificatesPage() {
@@ -248,32 +364,83 @@ export default function CertificatesPage() {
               >
                 <div>
                   {/* Thumbnail */}
-                  <div className="relative h-44 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-center overflow-hidden">
-                    {cert.image && !isPdfPath(cert.image) ? (
-                      <Image
-                        src={cert.image}
-                        alt={cert.title}
-                        width={600}
-                        height={360}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    ) : (
-                      <div className="flex flex-col items-center gap-2 text-slate-400">
-                        {isPdfPath(cert.image) ? (
-                          <FileText size={40} className="text-primary" />
-                        ) : (
-                          <Award size={40} className="text-primary" />
+                  {(() => {
+                    const theme = getIssuerTheme(cert.issuer);
+                    const isEmbed = isEmbeddableUrl(cert.credentialUrl);
+                    const canPreview = Boolean(cert.image || isEmbed);
+                    const fallbackCard = (
+                      <div className="relative w-full h-full p-5 flex flex-col justify-between text-white">
+                        {/* Subtle decorative grid */}
+                        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
+                        <div className="relative flex items-center justify-between gap-2">
+                          <span className={cn('inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[9px] font-mono font-bold uppercase tracking-wider border backdrop-blur-sm', theme.badge)}>
+                            <BadgeCheck size={12} />
+                            {theme.shortName}
+                          </span>
+                        </div>
+
+                        <div className="relative space-y-1">
+                          <div className="flex items-center gap-2">
+                            {isPdfPath(cert.image) ? (
+                              <FileText size={16} className={theme.accent} />
+                            ) : (
+                              <Award size={16} className={theme.accent} />
+                            )}
+                            <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-slate-300">
+                              Certificate of Accomplishment
+                            </span>
+                          </div>
+                          <p className="text-sm font-black font-geist text-white leading-snug line-clamp-2">
+                            {cert.title}
+                          </p>
+                        </div>
+
+                        <div className="relative flex items-center justify-between text-[9px] font-mono text-slate-300/90 border-t border-white/10 pt-2">
+                          <span className="truncate max-w-[65%]">
+                            {cert.credentialId ? `ID: ${cert.credentialId}` : cert.issuedDate}
+                          </span>
+                          <span className="uppercase tracking-wider text-white/80">
+                            {cert.issuedDate}
+                          </span>
+                        </div>
+                      </div>
+                    );
+
+                    return (
+                      <div
+                        onClick={canPreview ? () => setPreviewCert(cert) : undefined}
+                        className={cn(
+                          'relative h-48 border-b border-slate-200 dark:border-slate-800 flex items-center justify-center overflow-hidden',
+                          canPreview && 'cursor-pointer',
+                          cert.image && !isPdfPath(cert.image)
+                            ? 'bg-slate-100 dark:bg-slate-900'
+                            : `bg-gradient-to-br ${theme.bg}`
                         )}
-                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider">
-                          {isPdfPath(cert.image) ? 'PDF Certificate' : 'Credential'}
+                      >
+                        {cert.image && !isPdfPath(cert.image) ? (
+                          <Image
+                            src={cert.image}
+                            alt={cert.title}
+                            width={600}
+                            height={360}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                        ) : isEmbed && cert.credentialUrl ? (
+                          <LazyCertificateIframe
+                            url={cert.credentialUrl}
+                            title={cert.title}
+                            fallback={fallbackCard}
+                          />
+                        ) : (
+                          fallbackCard
+                        )}
+
+                        <span className="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-full text-[9px] font-mono font-extrabold uppercase tracking-wider bg-black/60 text-emerald-300 border border-emerald-500/30 backdrop-blur-md">
+                          {cert.category}
                         </span>
                       </div>
-                    )}
-
-                    <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[9px] font-mono font-extrabold uppercase tracking-wider bg-slate-900/80 text-emerald-300 border border-emerald-500/30 backdrop-blur-md">
-                      {cert.category}
-                    </span>
-                  </div>
+                    );
+                  })()}
 
                   {/* Body */}
                   <div className="p-5 space-y-3">
@@ -323,7 +490,7 @@ export default function CertificatesPage() {
 
                 {/* Footer Actions */}
                 <div className="px-5 py-3.5 border-t border-slate-200/70 dark:border-slate-800/70 flex items-center justify-between gap-2">
-                  {cert.image ? (
+                  {cert.image || isEmbeddableUrl(cert.credentialUrl) ? (
                     <button
                       onClick={() => setPreviewCert(cert)}
                       className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 hover:text-primary transition-colors cursor-pointer"
@@ -331,7 +498,7 @@ export default function CertificatesPage() {
                       <Eye size={14} /> Preview
                     </button>
                   ) : (
-                    <span className="text-[10px] font-mono text-slate-400 uppercase">No preview</span>
+                    <span className="text-[10px] font-mono text-slate-400 uppercase">External link</span>
                   )}
 
                   {cert.credentialUrl && (
@@ -412,6 +579,12 @@ export default function CertificatesPage() {
                     width={1200}
                     height={850}
                     className="max-w-full h-auto rounded-xl shadow-lg"
+                  />
+                ) : isEmbeddableUrl(previewCert.credentialUrl) ? (
+                  <iframe
+                    src={previewCert.credentialUrl}
+                    title={previewCert.title}
+                    className="w-full h-[70vh] rounded-xl border border-slate-200 dark:border-slate-800 bg-white"
                   />
                 ) : null}
               </div>
