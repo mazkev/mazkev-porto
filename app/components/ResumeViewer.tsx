@@ -255,7 +255,7 @@ const roleData = {
       roleTitle: 'Frontend & Mobile Engineer',
       roleSubtitle: 'Next.js 16 • React 19 • React Native (Expo) • Angular 19 • 60 FPS Canvas',
       executiveSummaryTitle: 'Executive Summary',
-      executiveSummary: 'Frontend & Mobile Engineer with 3+ years of enterprise Application Support experience at PT PLN Icon+, maintaining >98% SLA compliance and resolving production UI/workflow issues. Specializing in Next.js 16, React 19, TypeScript, Angular 19, Vue 3, 60 FPS Canvas (React-Konva), and cross-platform mobile (React Native Expo, Flutter) across 85+ curated repositories and 26 live Vercel apps.',
+      executiveSummary: 'Frontend & Mobile Engineer with 3+ years of enterprise Application Support experience at PT PLN Icon+, maintaining >98% SLA compliance and resolving production UI/workflow issues. Specializing in Next.js 16, React 19, TypeScript, Angular 19, Vue 3, 60 FPS Canvas (React-Konva), and cross-platform mobile (React Native Expo, Flutter) across 87 curated repositories and 26 live Vercel apps.',
       skillsLanguages: 'TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS v4 • Familiar: Dart, SQL',
       skillsFrameworks: 'Next.js 16 (App Router), React 19, Tailwind CSS v4, Vue 3 (Pinia), Angular 19 (Signals) • Mobile: React Native (Expo SDK 56), Flutter (Riverpod 3)',
       skillsDatabases: 'Zustand, TanStack Query/Table, React-Konva (60 FPS Canvas), Web Audio API, Recharts, Responsive UI & A11y',
@@ -270,7 +270,7 @@ const roleData = {
       roleTitle: 'Frontend & Mobile Engineer',
       roleSubtitle: 'Next.js 16 • React 19 • React Native (Expo) • Angular 19 • Kanvas 60 FPS',
       executiveSummaryTitle: 'Ringkasan Eksekutif',
-      executiveSummary: 'Frontend & Mobile Engineer dengan 3+ tahun pengalaman Application Support Enterprise di PT PLN Icon+, menjaga kepatuhan SLA >98% serta menangani stabilitas antarmuka dan alur kerja pengguna produksi. Berfokus pada Next.js 16, React 19, TypeScript, Angular 19, Vue 3, kanvas 60 FPS (React-Konva), serta mobile cross-platform (React Native Expo, Flutter) pada 85+ repositori terkurasi dan 26 live demo Vercel.',
+      executiveSummary: 'Frontend & Mobile Engineer dengan 3+ tahun pengalaman Application Support Enterprise di PT PLN Icon+, menjaga kepatuhan SLA >98% serta menangani stabilitas antarmuka dan alur kerja pengguna produksi. Berfokus pada Next.js 16, React 19, TypeScript, Angular 19, Vue 3, kanvas 60 FPS (React-Konva), serta mobile cross-platform (React Native Expo, Flutter) pada 87 repositori terkurasi dan 26 live demo Vercel.',
       skillsLanguages: 'TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS v4 • Terbiasa: Dart, SQL',
       skillsFrameworks: 'Next.js 16 (App Router), React 19, Tailwind CSS v4, Vue 3 (Pinia), Angular 19 (Signals) • Mobile: React Native (Expo SDK 56), Flutter (Riverpod 3)',
       skillsDatabases: 'Zustand, TanStack Query/Table, React-Konva (Kanvas 60 FPS), Web Audio API, Recharts, Desain UI Responsif & Aksesibilitas',
@@ -419,7 +419,7 @@ const roleData = {
       roleTitle: 'Fullstack Software Engineer',
       roleSubtitle: 'Backend Systems • Fullstack Platforms • Cloud Architecture',
       executiveSummaryTitle: 'Executive Summary',
-      executiveSummary: 'Fullstack Software Engineer with 3+ years of enterprise Application Support experience at PT PLN Icon+, maintaining >98% SLA compliance and authoring analytical SQL (PostgreSQL, Oracle, MySQL) in production environments. Combining operational reliability with full-cycle engineering in Go, TypeScript, Next.js 16, React 19, and PostgreSQL across 85+ curated repositories and 26 live Vercel apps.',
+      executiveSummary: 'Fullstack Software Engineer with 3+ years of enterprise Application Support experience at PT PLN Icon+, maintaining >98% SLA compliance and authoring analytical SQL (PostgreSQL, Oracle, MySQL) in production environments. Combining operational reliability with full-cycle engineering in Go, TypeScript, Next.js 16, React 19, and PostgreSQL across 87 curated repositories and 26 live Vercel apps.',
       skillsLanguages: 'Go (Golang), TypeScript, JavaScript (Node.js), SQL (PostgreSQL, Oracle, MySQL), HTML5/CSS3 • Familiar: Java 17, Python 3, PHP 8',
       skillsFrameworks: 'Next.js 16 (App Router), React 19, Go (Gin/Echo, Clean Architecture), Tailwind CSS v4, RESTful APIs, WebSocket • Familiar: Java Spring Boot 3.3, Vue 3, Bun/Hono',
       skillsDatabases: 'PostgreSQL (ACID Transactions, Connection Pooling, Row Locks, Prisma/GORM), MySQL, Redis (Cache-Aside), MongoDB, SQLite',
@@ -434,7 +434,7 @@ const roleData = {
       roleTitle: 'Fullstack Software Engineer',
       roleSubtitle: 'Sistem Backend • Platform Fullstack • Arsitektur Cloud',
       executiveSummaryTitle: 'Ringkasan Eksekutif',
-      executiveSummary: 'Fullstack Software Engineer dengan 3+ tahun pengalaman Application Support Enterprise di PT PLN Icon+, menjaga kepatuhan SLA >98% serta menulis query SQL analitis (PostgreSQL, Oracle, MySQL) di lingkungan produksi. Menggabungkan keandalan operasional dengan rekayasa full-cycle menggunakan Go, TypeScript, Next.js 16, React 19, dan PostgreSQL pada 85+ repositori terkurasi serta 26 aplikasi aktif di Vercel.',
+      executiveSummary: 'Fullstack Software Engineer dengan 3+ tahun pengalaman Application Support Enterprise di PT PLN Icon+, menjaga kepatuhan SLA >98% serta menulis query SQL analitis (PostgreSQL, Oracle, MySQL) di lingkungan produksi. Menggabungkan keandalan operasional dengan rekayasa full-cycle menggunakan Go, TypeScript, Next.js 16, React 19, dan PostgreSQL pada 87 repositori terkurasi serta 26 aplikasi aktif di Vercel.',
       skillsLanguages: 'Go (Golang), TypeScript, JavaScript (Node.js), SQL (PostgreSQL, Oracle, MySQL), HTML5/CSS3 • Terbiasa: Java 17, Python 3, PHP 8',
       skillsFrameworks: 'Next.js 16 (App Router), React 19, Go (Gin/Echo, Clean Architecture), Tailwind CSS v4, RESTful APIs, WebSocket • Terbiasa: Java Spring Boot 3.3, Vue 3, Bun/Hono',
       skillsDatabases: 'PostgreSQL (Transaksi Atomik ACID, Connection Pooling, Row Locks, Prisma/GORM), MySQL, Redis (Cache-Aside), MongoDB, SQLite',
@@ -498,7 +498,7 @@ const roleData = {
         tech: 'PHP • Laravel 11 • SQLite • Selfie GPS • Automated Payroll',
         descEn: 'Human resources and payroll management platform featuring selfie camera GPS attendance verification, shift scheduling, and salary calculation.',
         descId: 'Sistem manajemen SDM & payroll dengan absensi kamera selfie GPS, manajemen shift kerja, dan kalkulasi otomatis slip gaji karyawan.',
-        img: '/projects/marketx.png',
+        img: '/projects/hubspot.png',
         link: 'https://github.com/mazkev/laravel-hrms-platform',
         label: 'github.com/mazkev/laravel-hrms-platform'
       },
@@ -723,14 +723,13 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
       : 'Software Engineer (Proyek Rekayasa Mandiri)');
 
   const job2Bullets = lang === 'en' ? [
-    'Independently architected, developed, and tested modular software systems, establishing clean code practices and automated test suites.',
     activeRole === 'backend-go'
       ? 'Independently architected and built 9+ Go backend services and fullstack platforms applying 4-layer Clean Architecture (DDD), gRPC/Protobuf, and Docker multi-stage builds.'
       : activeRole === 'backend-java'
       ? 'Independently architected and built Java 17/21 Spring Boot 3.3 backend services featuring Virtual Threads, Spring Security 6 JWT/RBAC, and Docker Compose orchestration.'
       : activeRole === 'frontend'
       ? 'Independently architected and built 20+ open-source frontend web and mobile applications with reactive state management and 60 FPS canvas graphics.'
-      : 'Independently architected modular software systems applying Clean Architecture (DDD), strict API validation, and Docker containerization.',
+      : 'Independently architected modular software systems applying Clean Architecture (DDD), strict API validation, automated test suites, and Docker containerization.',
     'Architected normalized relational database schemas with structured foreign keys, strict server-side schema validation, and decoupled domain layers (handler, service, repository) for long-term maintainability.',
     activeRole === 'backend-go'
       ? 'Developed a digital wallet simulation lab exploring concurrency safety and preventing double-spending via PostgreSQL row-level locks (SELECT FOR UPDATE) and Redis caching.'
@@ -751,14 +750,13 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
       ? 'Deployed and maintained 26 interactive web applications live on Vercel with mobile-first responsiveness and accessible UI patterns.'
       : 'Deployed and maintained 26 interactive web applications live on Vercel with serverless database connectivity, Next.js 16 Server Components, and automated CI/CD pipelines.'
   ] : [
-    'Merancang, membangun, dan menguji modul perangkat lunak secara mandiri dengan fokus pada arsitektur modular, clean code, serta automated test suite.',
     activeRole === 'backend-go'
       ? 'Secara mandiri merancang dan membangun 9+ layanan backend & fullstack Go berbasis 4-layer Clean Architecture (DDD), gRPC/Protobuf, dan Docker multi-stage build.'
       : activeRole === 'backend-java'
       ? 'Secara mandiri merancang dan membangun layanan backend Java 17/21 Spring Boot 3.3 dengan Virtual Threads, Spring Security 6 JWT/RBAC, dan orkestrasi Docker Compose.'
       : activeRole === 'frontend'
       ? 'Secara mandiri merancang dan membangun 20+ aplikasi frontend web dan mobile dengan state management reaktif dan kanvas grafis 60 FPS.'
-      : 'Secara mandiri merancang modul perangkat lunak berstandar Clean Architecture (DDD), validasi skema API, serta kontainerisasi Docker.',
+      : 'Secara mandiri merancang modul perangkat lunak berstandar Clean Architecture (DDD), validasi skema API, automated test suite, serta kontainerisasi Docker.',
     'Merancang skema database relasional ternormalisasi, validasi skema input ketat di sisi API, dan pemisahan lapisan logika bisnis (handler, service, repository) untuk kemudahan pemeliharaan kode jangka panjang.',
     activeRole === 'backend-go'
       ? 'Membangun simulasi dompet digital sebagai proyek mandiri untuk mempelajari penanganan konkurensi dan pencegahan double-spending via row-level locks PostgreSQL (SELECT FOR UPDATE) dan caching Redis.'
@@ -1034,9 +1032,6 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                     <h2 className="text-xs sm:text-sm print:text-[10px] font-extrabold uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
                       <User size={14} className="text-slate-900 print:w-3 print:h-3" /> {currentRole.executiveSummaryTitle}
                     </h2>
-                    <span className="text-[10px] print:text-[7.5px] font-mono font-bold text-slate-500 uppercase">
-                      {lang === 'en' ? `Target: ${activeRole.toUpperCase()} (Page 1 of 2)` : `Target: ${activeRole.toUpperCase()} (Halaman 1 dari 2)`}
-                    </span>
                   </div>
                   <p className="text-slate-800 text-xs sm:text-sm print:text-[9.5px] leading-relaxed print:leading-normal font-medium text-justify">
                     {currentRole.executiveSummary}
