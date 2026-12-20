@@ -1,39 +1,24 @@
 'use client';
 
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
   Code2,
   Play,
   CheckCircle2,
   XCircle,
-  AlertTriangle,
   RotateCcw,
   Search,
   ChevronRight,
-  ChevronLeft,
   Award,
   Sparkles,
   Terminal,
   BookOpen,
-  FileCode2,
   History,
-  Layers,
   Check,
-  Flame,
-  ArrowLeft,
-  Clock,
-  Zap,
-  Filter,
-  Sliders,
-  Maximize2
+  ArrowLeft
 } from 'lucide-react';
 import {
-  CodingChallenge,
-  ChallengeDifficulty,
-  ChallengeTopic,
   ChallengeLanguage,
-  TestCase,
   SubmissionRecord,
   codingChallenges,
   getStoredSubmissions,
@@ -51,8 +36,7 @@ type LeftPaneTab = 'problem' | 'solution' | 'history';
 
 export default function CodingChallengeFeature({
   lang,
-  onChallengeCompleted,
-  onNavigateToDashboard
+  onChallengeCompleted
 }: CodingChallengeFeatureProps) {
   // Navigation State
   const [selectedChallengeId, setSelectedChallengeId] = useState<string | null>(null);
@@ -80,7 +64,6 @@ export default function CodingChallengeFeature({
   const [runVerdict, setRunVerdict] = useState<'IDLE' | 'PASSED' | 'FAILED' | 'ERROR'>('IDLE');
   const [submissions, setSubmissions] = useState<SubmissionRecord[]>([]);
   const [showHint, setShowHint] = useState<boolean>(false);
-  const [copiedCode, setCopiedCode] = useState<boolean>(false);
 
   const editorTextareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -192,7 +175,7 @@ export default function CodingChallengeFeature({
         codeTrimmed.includes('// TODO') ||
         codeTrimmed.includes('/* TODO */');
 
-      const results = casesToRun.map((tc, idx) => {
+      const results = casesToRun.map((tc) => {
         const runtime = Math.floor(Math.random() * 8) + 6; // 6ms - 14ms
 
         if (isStarterUntouched || codeTrimmed.length < 35) {
@@ -400,7 +383,7 @@ export default function CodingChallengeFeature({
 
           {/* Challenges Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {filteredChallenges.map((item, idx) => {
+            {filteredChallenges.map((item) => {
               const isSolved = solvedChallengeIds.has(item.id);
 
               return (

@@ -5,38 +5,27 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   History,
   Search,
-  Filter,
-  Calendar,
   CheckCircle2,
   XCircle,
   AlertTriangle,
-  Clock,
   Award,
   ChevronRight,
   X,
   Code2,
-  Terminal,
   BookOpen,
   User,
   ShieldCheck,
   Zap,
-  Sparkles,
   Copy,
   Check,
   RotateCcw,
-  LayoutDashboard,
-  Layers,
-  Flame,
-  FileCheck2,
   Play
 } from 'lucide-react';
 import {
   HistoryItem,
-  ActivityType,
   getAggregatedHistory,
   HistoryDetailPractice,
-  HistoryDetailCoding,
-  HistoryDetailMock
+  HistoryDetailCoding
 } from '../../lib/data/historyData';
 
 interface HistoryFeatureProps {
@@ -49,8 +38,7 @@ interface HistoryFeatureProps {
 export default function HistoryFeature({
   lang,
   onNavigateToPractice,
-  onNavigateToCoding,
-  onNavigateToDashboard
+  onNavigateToCoding
 }: HistoryFeatureProps) {
   // State
   const [historyItems, setHistoryItems] = useState<HistoryItem[]>([]);

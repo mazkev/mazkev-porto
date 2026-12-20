@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   UserCheck,
   Play,
@@ -14,18 +13,12 @@ import {
   Mic,
   MicOff,
   ChevronRight,
-  ChevronLeft,
-  Sparkles,
   ShieldCheck,
   Zap,
   Target,
-  BookOpen,
   Save,
   LayoutDashboard,
   Check,
-  Flame,
-  ArrowRight,
-  HelpCircle,
   FileText
 } from 'lucide-react';
 import {

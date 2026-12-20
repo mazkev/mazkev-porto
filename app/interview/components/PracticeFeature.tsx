@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Play,
@@ -19,13 +19,9 @@ import {
   Code2,
   Check,
   Save,
-  Layers,
-  Flame,
-  ArrowRight,
   FileCheck2,
   BookOpen,
-  LayoutDashboard,
-  Filter
+  LayoutDashboard
 } from 'lucide-react';
 import {
   PracticeRole,
@@ -35,8 +31,6 @@ import {
   interviewQuestions
 } from '../../lib/data/interviewData';
 import {
-  PracticeStats,
-  SkillProgress,
   ActivityItem
 } from '../../lib/data/dashboardData';
 
