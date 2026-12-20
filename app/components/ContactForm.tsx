@@ -95,12 +95,12 @@ export default function ContactForm() {
     const email = formData.get('email') as string;
     const message = formData.get('message') as string;
     
-    // Format the message for WhatsApp
-    const phoneNumber = '6281326612344';
-    const text = `Hello Kevin! My name is ${name} (${email}).\n\n${message}`;
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(text)}`;
+    // Open email client so phone number stays private on the public site
+    const subject = `Portfolio Inquiry from ${name}`;
+    const body = `Hello Kevin! My name is ${name} (${email}).\n\n${message}`;
+    const mailtoUrl = `mailto:kevinekapratama@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     
-    window.open(whatsappUrl, '_blank');
+    window.open(mailtoUrl, '_blank');
 
     setIsSubmitting(false);
     setIsSuccessAnimating(true);
@@ -127,7 +127,7 @@ export default function ContactForm() {
           <div className="space-y-6 mb-12">
             {[
               { icon: Mail, label: 'Email', value: 'kevinekapratama@gmail.com' },
-              { icon: Phone, label: 'Phone', value: '+62 (813) 2661-2344' },
+              { icon: Phone, label: 'Phone', value: '+62 (813) ****-2344 (via Email)' },
               { icon: MapPin, label: 'Location', value: 'Jakarta, INDONESIA' },
             ].map((item) => (
               <div key={item.label} className="flex items-center gap-4 group">

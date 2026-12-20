@@ -4,7 +4,7 @@ A modern, responsive portfolio web application built with **Next.js 16 App Route
 
 [![Live Portfolio](https://img.shields.io/badge/Live_Demo-mazkev.vercel.app-059669?style=for-the-badge&logo=vercel)](https://mazkev.vercel.app)
 [![GitHub](https://img.shields.io/badge/GitHub-mazkev-181717?style=for-the-badge&logo=github)](https://github.com/mazkev)
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-Chat_Me-25D366?style=for-the-badge&logo=whatsapp)](https://wa.me/6281326612344?text=Halo%20Kevin,%20saya%20tertarik%20dengan%20portofolio%20Anda)
+[![Contact](https://img.shields.io/badge/Contact-Email_Me-25D366?style=for-the-badge&logo=gmail&logoColor=white)](mailto:kevinekapratama@gmail.com)
 
 ---
 
@@ -65,6 +65,6 @@ A modern, responsive portfolio web application built with **Next.js 16 App Route
 ## 📬 Contact & Hire
 
 - **Email**: [kevinekapratama@gmail.com](mailto:kevinekapratama@gmail.com)
-- **WhatsApp**: [+](https://wa.me/6)
+- **Contact Form**: [mazkev.vercel.app/#contact](https://mazkev.vercel.app/#contact)
 - **Portfolio**: [mazkev.vercel.app](https://mazkev.vercel.app)
 - **GitHub**: [github.com/mazkev](https://github.com/mazkev)

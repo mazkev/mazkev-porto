@@ -168,7 +168,7 @@ export default function CoverLetterViewer({ isOpen, onClose }: CoverLetterViewer
                   <Mail size={12} /> kevinekapratama@gmail.com
                 </div>
                 <div className="flex items-center sm:justify-end gap-1.5">
-                  <Phone size={12} /> +62 (813) 2661-2344
+                  <Phone size={12} /> +62 (813) ****-2344
                 </div>
                 <div className="flex items-center sm:justify-end gap-1.5">
                   <Globe size={12} /> mazkev.vercel.app | <Github size={12} /> github.com/mazkev
