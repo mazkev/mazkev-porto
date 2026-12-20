@@ -688,6 +688,7 @@ const commonText = {
 export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
   const [lang, setLang] = useState<CVLang>('id');
   const [activeRole, setActiveRole] = useState<ResumeRole>('fullstack');
+  const [certDisplayMode, setCertDisplayMode] = useState<'grid' | 'ats'>('grid');
 
   const handlePrint = () => window.print();
 
@@ -935,6 +936,32 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                 title="English Version"
               >
                 🇬🇧 EN
+              </button>
+            </div>
+
+            {/* CERTIFICATE DISPLAY TOGGLE (VISUAL GRID vs ATS TEXT) */}
+            <div className="flex items-center bg-slate-200 dark:bg-slate-800 p-1 rounded-xl border border-slate-300 dark:border-slate-700">
+              <button
+                onClick={() => setCertDisplayMode('grid')}
+                className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all flex items-center gap-1 cursor-pointer ${
+                  certDisplayMode === 'grid'
+                    ? 'bg-slate-900 text-white dark:bg-white dark:text-black shadow'
+                    : 'text-slate-700 dark:text-slate-300 hover:text-black dark:hover:text-white'
+                }`}
+                title={lang === 'id' ? 'Tampilkan Sertifikat sebagai Grid Gambar 2×2 (Visual)' : 'Show Certificates as 2×2 Image Grid (Visual)'}
+              >
+                <LayoutGrid size={12} /> Grid
+              </button>
+              <button
+                onClick={() => setCertDisplayMode('ats')}
+                className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all flex items-center gap-1 cursor-pointer ${
+                  certDisplayMode === 'ats'
+                    ? 'bg-slate-900 text-white dark:bg-white dark:text-black shadow'
+                    : 'text-slate-700 dark:text-slate-300 hover:text-black dark:hover:text-white'
+                }`}
+                title={lang === 'id' ? 'Tampilkan Sertifikat sebagai Daftar Teks Ramah ATS' : 'Show Certificates as ATS-Friendly Text List'}
+              >
+                <Award size={12} /> ATS
               </button>
             </div>
 
@@ -1193,31 +1220,52 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                         </a>
                       </div>
 
-                      {/* Screen & Print: Crisp 2x2 Certificate Image Grid for all roles */}
-                      <div className="grid grid-cols-2 gap-3 print:gap-1.5">
-                        {roleCerts.map((cert) => (
-                          <a
-                            key={cert.label}
-                            href={cert.href}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="group rounded-lg border border-slate-300 bg-white overflow-hidden hover:border-sky-600 transition-colors flex flex-col print:break-inside-avoid"
-                          >
-                            <div className="relative aspect-[4/3] w-full bg-slate-50 overflow-hidden print:h-[108px] print:aspect-auto">
-                              <Image
-                                src={cert.img}
-                                alt={cert.label}
-                                width={480}
-                                height={360}
-                                className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300"
-                              />
-                            </div>
-                            <span className="px-2 py-1 print:px-1 print:py-0.5 text-[11px] print:text-[6.8pt] font-bold text-slate-800 text-center truncate border-t border-slate-200 bg-slate-50">
-                              {cert.label}
-                            </span>
-                          </a>
-                        ))}
-                      </div>
+                      {/* Screen & Print: Visual 2x2 Certificate Image Grid OR ATS-Friendly Text List */}
+                      {certDisplayMode === 'grid' ? (
+                        <div className="grid grid-cols-2 gap-3 print:gap-1.5">
+                          {roleCerts.map((cert) => (
+                            <a
+                              key={cert.label}
+                              href={cert.href}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="group rounded-lg border border-slate-300 bg-white overflow-hidden hover:border-sky-600 transition-colors flex flex-col print:break-inside-avoid"
+                            >
+                              <div className="relative aspect-[4/3] w-full bg-slate-50 overflow-hidden print:h-[108px] print:aspect-auto">
+                                <Image
+                                  src={cert.img}
+                                  alt={cert.label}
+                                  width={480}
+                                  height={360}
+                                  className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300"
+                                />
+                              </div>
+                              <span className="px-2 py-1 print:px-1 print:py-0.5 text-[11px] print:text-[6.8pt] font-bold text-slate-800 text-center truncate border-t border-slate-200 bg-slate-50">
+                                {cert.label}
+                              </span>
+                            </a>
+                          ))}
+                        </div>
+                      ) : (
+                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 print:gap-x-3 print:gap-y-1 text-xs print:text-[9px] text-slate-800 pt-0.5">
+                          {roleCerts.map((cert) => (
+                            <li key={cert.label} className="flex items-start gap-1.5 leading-snug">
+                              <span className="text-slate-900 font-bold select-none">•</span>
+                              <div className="min-w-0">
+                                <a
+                                  href={cert.href}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="font-bold text-slate-900 hover:text-sky-700 hover:underline"
+                                >
+                                  {cert.label}
+                                </a>
+                                <span className="text-slate-600 font-medium"> — {cert.issuer}</span>
+                              </div>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
                   );
                 })()}
